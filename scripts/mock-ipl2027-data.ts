@@ -3,7 +3,9 @@
 // convention as the real "IPL 2026 auction" having happened Dec 2025 — see
 // the plan file for the full research trail/sources). Built in real passes,
 // all zero-invented-data:
-// 1. ROSTER_PLAYERS (184 players): every team's COMPLETE real current roster
+// 1. ROSTER_PLAYERS (183 players — 184 real retentions/trades, minus Marco
+//    Jansen's Nov 30, 2026 IPL retirement, see the Punjab Kings section
+//    below): every team's COMPLETE real current roster
 //    — confirmed via the official iplt20.com retention announcement
 //    (https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced),
 //    cross-checked against mykhel.com's independent consolidated list. Name
@@ -12,12 +14,22 @@
 //    whose team changed via an earlier, already-settled trade before this
 //    cycle (e.g. Sanju Samson to CSK, Ravindra Jadeja to RR, Ravi Bishnoi to
 //    RR — all confirmed via a follow-up search, not assumed).
-// 2. OPEN_POOL_PLAYERS (76 players): real, named, registered-for-auction
-//    players across the 5 base-price tiers a cricket news source
-//    (cricketaddictor.com, sourced from the official BCCI register)
-//    published in full. 1,220 players registered total — these 76 are just
-//    the top 5 of however many tiers exist below them, which weren't
-//    published with full name lists.
+// 2. OPEN_POOL_PLAYERS (282 players): the REAL, FINAL IPL 2027 auction
+//    register — superseding this module's earlier 76-player draft (which was
+//    only the top 5 published base-price tiers of the original 1,220-player
+//    registration list). The official list released Dec 3, 2026; sourced via
+//    khelnow.com's full 282-row table (name, set, country, role, base price),
+//    cross-checked against cricketdream.in's independent breakdown — both
+//    agree on every named tier (all 25 Marquee names, all 7 Elite, both
+//    Premium, the 12 capped Indians, etc.). Real base-price tiers: 200/150/
+//    125/100/75/50/40/30 lakh (25/7/2/16/26/6/4/196 players) — matches this
+//    module's existing MINI_AUCTION_CATEGORIES ladder exactly once the
+//    (never-real) 20-lakh "Uncapped" tier is dropped, see below. A handful of
+//    players present in the OLD 76-name draft are NOT in the real final
+//    register (opted out/not registered this cycle) — e.g. David Warner,
+//    Jonny Bairstow, Rahmanullah Gurbaz, Jhye Richardson, Kyle Mayers — see
+//    TEAM_STRATEGIES below for how each affected team's mustHave/avoid was
+//    updated once its real target disappeared.
 //
 // Reuses TEAMS (slugs/names/logos unchanged) from the 2025-cycle module.
 // This cycle's own category ladder (MINI_AUCTION_CATEGORIES, below) is used
@@ -89,7 +101,6 @@ export const MINI_AUCTION_CATEGORIES = [
   { name: "C-Tier", basePrice: 50, bidIncrement: 10 },
   { name: "D-Tier", basePrice: 40, bidIncrement: 10 },
   { name: "E-Tier", basePrice: 30, bidIncrement: 5 },
-  { name: "Uncapped", basePrice: 20, bidIncrement: 5 },
 ];
 
 /** Each team's REAL reported remaining purse for the open-auction portion of
@@ -270,7 +281,7 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "dc", name: "KL Rahul", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal", photoUrl: IPLT20_ASSET("player/8903/1396/20451.png") },
   { teamSlug: "dc", name: "Axar Patel", position: "All-rounder", category: "A-Tier", costLakh: 1650, source: "2025-retention-cost", photoUrl: IPLT20_ASSET("player/8903/1396/17616.png") },
   { teamSlug: "dc", name: "Rishabh Pant", position: "Wicketkeeper", category: "Marquee", costLakh: 1500, source: "trade", tradedFrom: "lsg", photoUrl: IPLT20_ASSET("player/8903/2880/17617.png") },
-  { teamSlug: "dc", name: "Zeeshan Ansari", position: "Bowler", category: "Uncapped", costLakh: 40, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/20236.png") },
+  { teamSlug: "dc", name: "Zeeshan Ansari", position: "Bowler", category: "D-Tier", costLakh: 40, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/20236.png") },
   { teamSlug: "dc", name: "Tristan Stubbs", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost" },
   { teamSlug: "dc", name: "David Miller", position: "Batsman", category: "A-Tier", costLakh: 100, source: "nominal" },
   { teamSlug: "dc", name: "Kyle Jamieson", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
@@ -306,6 +317,17 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "lsg", name: "Prince Yadav", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
 
   // ===== Chennai Super Kings (19) =====
+  // Jamie Overton confirmed via outlookindia.com's Nov 17, 2026 CSK
+  // retention article (the 19th name — this file previously listed only 18
+  // and undercounted). That same article also names Spencer Johnson as a
+  // CSK retention, which conflicts with the later, more authoritative Dec 3
+  // official auction register (he's a free agent there, Set 12/₹2cr) and
+  // with MI's independently-sourced auction target coverage naming him — so
+  // he's kept as a free agent in OPEN_POOL_PLAYERS, not added here. That same
+  // article also omits Rahul Chahar (below) from both its retained and
+  // released lists — an unresolved loose end, not acted on without
+  // stronger evidence either way.
+  { teamSlug: "csk", name: "Jamie Overton", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
   { teamSlug: "csk", name: "Liam Livingstone", position: "All-rounder", category: "A-Tier", costLakh: 600, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/23875.png") },
   // Jack Edwards: no real photoUrl — same fallback-silhouette case as Ellis above.
   { teamSlug: "csk", name: "Jack Edwards", position: "All-rounder", category: "C-Tier", costLakh: 300, source: "trade", tradedFrom: "srh" },
@@ -329,7 +351,13 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "csk", name: "Kartik Sharma", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
   { teamSlug: "csk", name: "Ramakrishna Ghosh", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
 
-  // ===== Punjab Kings (19) =====
+  // ===== Punjab Kings (18 — see note) =====
+  // Marco Jansen (originally listed here at a nominal A-Tier cost) announced
+  // his full retirement from the IPL on Nov 30, 2026, just over two weeks
+  // after PBKS retained him for a real ₹7cr — confirmed by multiple
+  // independent sources (crictracker.com, khelnow.com, mykhel.com,
+  // outlookindia.com). No replacement had been named as of this research, so
+  // this slot is left genuinely vacant rather than guessing at a signing.
   { teamSlug: "pbks", name: "Hardik Pandya", position: "All-rounder", category: "Elite", costLakh: 1800, source: "trade", tradedFrom: "mi", photoUrl: IPLT20_ASSET("player/8903/1854/16093.png") },
   // Shreyas Iyer's real cost is his 2025 AUCTION price (not a retention) —
   // PBKS's captain, confirmed retained for this cycle too.
@@ -337,7 +365,6 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "pbks", name: "Shashank Singh", position: "All-rounder", category: "C-Tier", costLakh: 550, source: "2025-retention-cost" },
   { teamSlug: "pbks", name: "Prabhsimran Singh", position: "Wicketkeeper", category: "C-Tier", costLakh: 400, source: "2025-retention-cost" },
   { teamSlug: "pbks", name: "Marcus Stoinis", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "pbks", name: "Marco Jansen", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
   { teamSlug: "pbks", name: "Yuzvendra Chahal", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
   { teamSlug: "pbks", name: "Azmatullah Omarzai", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
   { teamSlug: "pbks", name: "Harpreet Brar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
@@ -457,99 +484,314 @@ export type OpenPoolPlayer = {
   nationality: string;
 };
 
-/** The real, named, registered-for-auction player pool — see the module
- * header for sourcing. None of these 76 overlap with ROSTER_PLAYERS above
+/** The real, FINAL, named IPL 2027 auction register — see the module header
+ * for sourcing (khelnow.com's 282-row table, cross-checked against
+ * cricketdream.in). None of these 282 overlap with ROSTER_PLAYERS above
  * (those are already-rostered via retention/trade; these are free agents
- * actually going under the hammer). Position is inferred from real-world
- * knowledge of each player's role where not explicitly stated by the
- * source — reasonable confidence for established internationals, lower
- * confidence for the less-known domestic names in the lower tiers. */
+ * actually going under the hammer on Dec 16, 2026) — confirmed by a direct
+ * name-collision check against ROSTER_PLAYERS, none found. Position and
+ * nationality are exactly as published (role is given per "set" in the
+ * source, nationality per player; unstated nationality within an
+ * all-domestic set defaults to India, as the source states explicitly). */
 export const OPEN_POOL_PLAYERS: OpenPoolPlayer[] = [
-  // ₹2 crore tier (Marquee)
-  { name: "Avesh Khan", position: "Bowler", category: "Marquee", nationality: "India" },
-  { name: "Deepak Chahar", position: "Bowler", category: "Marquee", nationality: "India" },
-  { name: "Ben Stokes", position: "All-rounder", category: "Marquee", nationality: "England" },
-  { name: "Fazalhaq Farooqi", position: "Bowler", category: "Marquee", nationality: "Afghanistan" },
-  { name: "Mujeeb Ur Rahman", position: "Bowler", category: "Marquee", nationality: "Afghanistan" },
-  { name: "Rahmanullah Gurbaz", position: "Wicketkeeper", category: "Marquee", nationality: "Afghanistan" },
-  { name: "David Warner", position: "Batsman", category: "Marquee", nationality: "Australia" },
-  { name: "Jake Fraser-McGurk", position: "Batsman", category: "Marquee", nationality: "Australia" },
-  { name: "Jhye Richardson", position: "Bowler", category: "Marquee", nationality: "Australia" },
-  { name: "Mahli Beardman", position: "Bowler", category: "Marquee", nationality: "Australia" },
-  { name: "Spencer Johnson", position: "Bowler", category: "Marquee", nationality: "Australia" },
-  { name: "Jonny Bairstow", position: "Wicketkeeper", category: "Marquee", nationality: "England" },
-  { name: "Sam Billings", position: "Wicketkeeper", category: "Marquee", nationality: "England" },
-  { name: "Sonny Baker", position: "Bowler", category: "Marquee", nationality: "England" },
-  { name: "Tom Curran", position: "All-rounder", category: "Marquee", nationality: "England" },
+  // ₹2 crore tier (Marquee) — 25
   { name: "Adam Milne", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
-  { name: "Ben Sears", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
-  { name: "Bevon Jacobs", position: "Batsman", category: "Marquee", nationality: "New Zealand" },
-  { name: "Daryl Mitchell", position: "Batsman", category: "Marquee", nationality: "New Zealand" },
-  { name: "Devon Conway", position: "Wicketkeeper", category: "Marquee", nationality: "New Zealand" },
-  { name: "Rachin Ravindra", position: "All-rounder", category: "Marquee", nationality: "New Zealand" },
-  { name: "Trent Boult", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
-  { name: "Will O'Rourke", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
   { name: "Anrich Nortje", position: "Bowler", category: "Marquee", nationality: "South Africa" },
+  { name: "Avesh Khan", position: "Bowler", category: "Marquee", nationality: "India" },
+  { name: "Ben Stokes", position: "All-rounder", category: "Marquee", nationality: "England" },
+  { name: "Bevon Jacobs", position: "Batsman", category: "Marquee", nationality: "New Zealand" },
+  { name: "Dan Lawrence", position: "All-rounder", category: "Marquee", nationality: "England" },
+  { name: "Daryl Mitchell", position: "Batsman", category: "Marquee", nationality: "New Zealand" },
+  { name: "Deepak Chahar", position: "Bowler", category: "Marquee", nationality: "India" },
+  { name: "Fazalhaq Farooqi", position: "Bowler", category: "Marquee", nationality: "Afghanistan" },
   { name: "Gerald Coetzee", position: "Bowler", category: "Marquee", nationality: "South Africa" },
+  { name: "Jake Fraser-McGurk", position: "Batsman", category: "Marquee", nationality: "Australia" },
+  { name: "Mahli Beardman", position: "Bowler", category: "Marquee", nationality: "Australia" },
   { name: "Matheesha Pathirana", position: "Bowler", category: "Marquee", nationality: "Sri Lanka" },
-  { name: "Wanindu Hasaranga", position: "All-rounder", category: "Marquee", nationality: "Sri Lanka" },
+  { name: "Michael Bracewell", position: "All-rounder", category: "Marquee", nationality: "New Zealand" },
+  { name: "Mujeeb Ur Rahman", position: "Bowler", category: "Marquee", nationality: "Afghanistan" },
+  { name: "Rachin Ravindra", position: "All-rounder", category: "Marquee", nationality: "New Zealand" },
   { name: "Shai Hope", position: "Wicketkeeper", category: "Marquee", nationality: "West Indies" },
   { name: "Shimron Hetmyer", position: "Batsman", category: "Marquee", nationality: "West Indies" },
+  { name: "Sonny Baker", position: "Bowler", category: "Marquee", nationality: "England" },
+  { name: "Spencer Johnson", position: "Bowler", category: "Marquee", nationality: "Australia" },
+  { name: "Tom Curran", position: "All-rounder", category: "Marquee", nationality: "England" },
+  { name: "Trent Boult", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
+  { name: "Wanindu Hasaranga", position: "All-rounder", category: "Marquee", nationality: "Sri Lanka" },
+  { name: "Wiaan Mulder", position: "All-rounder", category: "Marquee", nationality: "South Africa" },
+  { name: "Will O'Rourke", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
 
-  // ₹1.50 crore tier (Elite)
-  { name: "Allah Ghazanfar", position: "Bowler", category: "Elite", nationality: "Afghanistan" },
+  // ₹1.50 crore tier (Elite) — 7
+  { name: "Allah Mohammad Ghazanfar", position: "Bowler", category: "Elite", nationality: "Afghanistan" },
   { name: "Daniel Sams", position: "All-rounder", category: "Elite", nationality: "Australia" },
-  { name: "Riley Meredith", position: "Bowler", category: "Elite", nationality: "Australia" },
   { name: "David Wiese", position: "All-rounder", category: "Elite", nationality: "South Africa" },
-  { name: "Rassie van der Dussen", position: "Batsman", category: "Elite", nationality: "South Africa" },
   { name: "Jayden Seales", position: "Bowler", category: "Elite", nationality: "West Indies" },
   { name: "Keemo Paul", position: "All-rounder", category: "Elite", nationality: "West Indies" },
+  { name: "Richard Gleeson", position: "Bowler", category: "Elite", nationality: "England" },
+  { name: "Riley Meredith", position: "Bowler", category: "Elite", nationality: "Australia" },
 
-  // ₹1.25 crore tier (Premium)
-  { name: "Ashton Agar", position: "All-rounder", category: "Premium", nationality: "Australia" },
+  // ₹1.25 crore tier (Premium) — 2 (the whole real tier)
   { name: "Billy Stanlake", position: "Bowler", category: "Premium", nationality: "Australia" },
-  { name: "Kyle Mayers", position: "All-rounder", category: "Premium", nationality: "West Indies" },
   { name: "Matthew Forde", position: "Bowler", category: "Premium", nationality: "West Indies" },
 
-  // ₹1 crore tier (A-Tier)
-  { name: "Gulbadin Naib", position: "All-rounder", category: "A-Tier", nationality: "Afghanistan" },
-  { name: "Ibrahim Zadran", position: "Batsman", category: "A-Tier", nationality: "Afghanistan" },
-  { name: "Mohammad Nabi", position: "All-rounder", category: "A-Tier", nationality: "Afghanistan" },
-  { name: "Chris Lynn", position: "Batsman", category: "A-Tier", nationality: "Australia" },
-  { name: "Scott Boland", position: "Bowler", category: "A-Tier", nationality: "Australia" },
+  // ₹1 crore tier (A-Tier) — 16
   { name: "Akash Deep", position: "Bowler", category: "A-Tier", nationality: "India" },
   { name: "Blair Tickner", position: "Bowler", category: "A-Tier", nationality: "New Zealand" },
-  { name: "Matthew Fisher", position: "Bowler", category: "A-Tier", nationality: "England" },
-  { name: "Nathan Smith", position: "All-rounder", category: "A-Tier", nationality: "New Zealand" },
-  { name: "Zak Foulkes", position: "Bowler", category: "A-Tier", nationality: "New Zealand" },
   { name: "Duan Jansen", position: "All-rounder", category: "A-Tier", nationality: "South Africa" },
-  { name: "Marques Ackerman", position: "Batsman", category: "A-Tier", nationality: "South Africa" },
-  { name: "Matthew Breetzke", position: "Batsman", category: "A-Tier", nationality: "South Africa" },
-  { name: "Ottneil Baartman", position: "Bowler", category: "A-Tier", nationality: "South Africa" },
-  { name: "Charith Asalanka", position: "Batsman", category: "A-Tier", nationality: "Sri Lanka" },
+  { name: "Dunith Wellalage", position: "All-rounder", category: "A-Tier", nationality: "Sri Lanka" },
   { name: "Dushmantha Chameera", position: "Bowler", category: "A-Tier", nationality: "Sri Lanka" },
+  { name: "Jaydev Unadkat", position: "Bowler", category: "A-Tier", nationality: "India" },
   { name: "Kusal Mendis", position: "Wicketkeeper", category: "A-Tier", nationality: "Sri Lanka" },
   { name: "Maheesh Theekshana", position: "Bowler", category: "A-Tier", nationality: "Sri Lanka" },
-  { name: "Sonal Dinusha", position: "Bowler", category: "A-Tier", nationality: "Sri Lanka" },
-  { name: "Jaydev Unadkat", position: "Bowler", category: "A-Tier", nationality: "India" },
+  { name: "Matthew Fisher", position: "Bowler", category: "A-Tier", nationality: "New Zealand" },
+  { name: "Mohammad Nabi", position: "All-rounder", category: "A-Tier", nationality: "Afghanistan" },
+  { name: "Nathan Smith", position: "All-rounder", category: "A-Tier", nationality: "New Zealand" },
+  { name: "Nikhil Chaudhary", position: "All-rounder", category: "A-Tier", nationality: "Australia" },
+  { name: "Ottneil Baartman", position: "Bowler", category: "A-Tier", nationality: "South Africa" },
   { name: "Tushar Deshpande", position: "Bowler", category: "A-Tier", nationality: "India" },
   { name: "Umesh Yadav", position: "Bowler", category: "A-Tier", nationality: "India" },
-  { name: "Andre Fletcher", position: "Wicketkeeper", category: "A-Tier", nationality: "West Indies" },
-  { name: "John Campbell", position: "Batsman", category: "A-Tier", nationality: "West Indies" },
-  { name: "Matthew Kuhnemann", position: "Bowler", category: "A-Tier", nationality: "Australia" },
-  { name: "Nikhil Chaudhary", position: "Batsman", category: "A-Tier", nationality: "India" },
-  { name: "Tymal Mills", position: "Bowler", category: "A-Tier", nationality: "England" },
-  { name: "Newman Nyamhuri", position: "Bowler", category: "A-Tier", nationality: "Zimbabwe" },
+  { name: "Zak Foulkes", position: "All-rounder", category: "A-Tier", nationality: "New Zealand" },
 
-  // ₹75 lakh tier (B-Tier)
+  // ₹75 lakh tier (B-Tier) — 26
+  { name: "Arab Gul", position: "Bowler", category: "B-Tier", nationality: "Afghanistan" },
+  { name: "Blessing Muzarabani", position: "Bowler", category: "B-Tier", nationality: "Zimbabwe" },
+  { name: "Chris Green", position: "All-rounder", category: "B-Tier", nationality: "Australia" },
+  { name: "Connor Esterhuizen", position: "Wicketkeeper", category: "B-Tier", nationality: "South Africa" },
   { name: "Deepak Hooda", position: "All-rounder", category: "B-Tier", nationality: "India" },
+  { name: "Dian Forrester", position: "All-rounder", category: "B-Tier", nationality: "South Africa" },
+  { name: "Dilshan Madushanka", position: "Bowler", category: "B-Tier", nationality: "Sri Lanka" },
+  { name: "Eathan Bosch", position: "All-rounder", category: "B-Tier", nationality: "South Africa" },
+  { name: "James Coles", position: "All-rounder", category: "B-Tier", nationality: "England" },
+  { name: "Jason Smith", position: "All-rounder", category: "B-Tier", nationality: "South Africa" },
   { name: "Karun Nair", position: "Batsman", category: "B-Tier", nationality: "India" },
   { name: "Kuldeep Sen", position: "Bowler", category: "B-Tier", nationality: "India" },
-  { name: "Mayank Agarwal", position: "Batsman", category: "B-Tier", nationality: "India" },
-  { name: "Rahul Tripathi", position: "Batsman", category: "B-Tier", nationality: "India" },
-  { name: "Saransh Jain", position: "Bowler", category: "B-Tier", nationality: "India" },
+  { name: "Kwena Maphaka", position: "Bowler", category: "B-Tier", nationality: "South Africa" },
+  { name: "Lizaad Williams", position: "Bowler", category: "B-Tier", nationality: "South Africa" },
+  { name: "Matthew Potts", position: "Bowler", category: "B-Tier", nationality: "England" },
+  { name: "Nqobani Mokoena", position: "All-rounder", category: "B-Tier", nationality: "South Africa" },
+  { name: "Pathum Nissanka", position: "Batsman", category: "B-Tier", nationality: "Sri Lanka" },
+  { name: "Rahul Tripathi", position: "Wicketkeeper", category: "B-Tier", nationality: "India" },
+  { name: "Reece Topley", position: "Bowler", category: "B-Tier", nationality: "England" },
+  { name: "Roston Chase", position: "All-rounder", category: "B-Tier", nationality: "West Indies" },
+  { name: "Shamar Joseph", position: "Bowler", category: "B-Tier", nationality: "West Indies" },
+  { name: "Shamar Springer", position: "All-rounder", category: "B-Tier", nationality: "West Indies" },
   { name: "Shivam Mavi", position: "Bowler", category: "B-Tier", nationality: "India" },
+  { name: "Sineth Jayawardena", position: "Batsman", category: "B-Tier", nationality: "Sri Lanka" },
   { name: "Umran Malik", position: "Bowler", category: "B-Tier", nationality: "India" },
+  { name: "Will Sutherland", position: "All-rounder", category: "B-Tier", nationality: "Australia" },
+
+  // ₹50 lakh tier (C-Tier) — 6
+  { name: "Andries Gous", position: "Wicketkeeper", category: "C-Tier", nationality: "USA" },
+  { name: "Divansh Rawat", position: "Bowler", category: "C-Tier", nationality: "India" },
+  { name: "Ishant Sharma", position: "Bowler", category: "C-Tier", nationality: "India" },
+  { name: "Jordan Thompson", position: "All-rounder", category: "C-Tier", nationality: "England" },
+  { name: "Nitish Rana", position: "Batsman", category: "C-Tier", nationality: "India" },
+  { name: "Paul Walter", position: "Batsman", category: "C-Tier", nationality: "England" },
+
+  // ₹40 lakh tier (D-Tier) — 4
+  { name: "Abishek Porel", position: "Wicketkeeper", category: "D-Tier", nationality: "India" },
+  { name: "Amshi de Silva", position: "All-rounder", category: "D-Tier", nationality: "USA" },
+  { name: "Jakeem Pollard", position: "Bowler", category: "D-Tier", nationality: "West Indies" },
+  { name: "Mahipal Lomror", position: "Batsman", category: "D-Tier", nationality: "India" },
+
+  // ₹30 lakh tier (E-Tier) — 196, the uncapped domestic floor (nationality
+  // India unless noted; a handful of Associate/overseas uncapped names)
+  { name: "Aarya Desai", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Aaryavir Sehwhag", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Abhilash Shetty", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Abhinav Manohar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Abhishek Pathak", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Adarsh Singh", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Aditya Raval", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Ajay Mandal", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Ajay Yadav", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Aman Bhadoria", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Aman Khan", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Aman Mokhade", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Amit Kumar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Aniket Rahal", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Anirudh Singh", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Ankit Dabas", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ankit Kumar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Anmol Sharma", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Anmolpreet Singh", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Anshuman Hooda", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Arbind Rai", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Arjun Azad", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Arjun Rajput", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Aryaman Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Aryan Juyal", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Aryan Pandey", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ashish Siwach", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Ashwanth Valthapa", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ashwin Hebbar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Atharva Ankolekar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Atharva Taide", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Atif Mushtaq", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Atish SR", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Atit Sheth", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ayush Vartak", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Badal Rawat", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Balasubramaniam Sachin", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Balipaudi Yeswanth", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Bipin Saurabh", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Chetan Sakariya", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Chiragvir Dhindsa", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Daksh Kamra", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Danish Malewar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Deepesh Devendran", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Dev Lakra", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Dheeraj Kumar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Dinesh Bana", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Divyansh Joshi", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Eden Apple Tom", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Emanjot Singh Chahal", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ganesh Suthar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Gideon Peters", position: "Bowler", category: "E-Tier", nationality: "South Africa" },
+  { name: "Gurdeep Singh Sodhi", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Hardik Tamore", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Harsh Raj", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Harsh Tanna", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Harsh Tyagi", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Harvansh Pangalia", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Harvik Desai", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Himmat Singh", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Hrithik Shokeen", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Irfan Umair", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Irfan ul-Haq", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ishant Bhardwaj", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Jassinder Singh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Jay Jain", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Jhathavedh Subramanyan", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Jikku Bright", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Jishan Adil", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "JJ Basson", position: "Bowler", category: "E-Tier", nationality: "South Africa" },
+  { name: "Jitender Pal", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Jitender Rana", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Jonty Sidhu", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Karan Lal", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Kartik Chadha", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Kartik Siddhu", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Kartik Yadav", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Karthik B Nair", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Khairullah Nikmal", position: "Bowler", category: "E-Tier", nationality: "Afghanistan" },
+  { name: "Khilan Patel", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "KM Asif", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Kodimela Himateja", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Krish Bhagat", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Kuldip Yadav", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Kumar Kartikeya", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Kunal Chandela", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Kunal Singh Rathore", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Lalit Yadav", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Luckyraj Vaghela", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "M Hemanth Reddy", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "M Nidheesh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Madhav Singh Pathania", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Manan Vohra", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Mangesh Yadav", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Manit Jasrotia", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Manvanth Kumar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Matthew de Villiers", position: "Batsman", category: "E-Tier", nationality: "South Africa" },
+  { name: "Maxwell Swaminathan", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Mayank Markande", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Mayank Rawat", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Mayur Patel", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Md Kounain Quraishi", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Mohammed Azharuddeen", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Mohammed Izhar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Mohit Rathee", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Mohit Ulva", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Money Grewal", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Mopada Ravikiran", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Musaif Ajaz", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Nachiket Bhute", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Naman Tiwari", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Navpreet Singh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Nehal Wadhera", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Onkar Tarmale", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Parth Choudhary", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Parush Mandal", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Pavan Shankar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Pranav Ragavendra", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Prashant Veer", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Pratyush Kumar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Praveen Dubey", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Pugazhendi Akash", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Pukhraj Mann", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "R Rajkumar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "R S Ambrish", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Rahul Bhutra", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Rahul Kumar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Rahul Raj Namala", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Raj Limbani", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Rajandeep Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Rakshan Readdi", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Ramesh Kumar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Ravi Singh", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Rishabh Rajput", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Ritik Tada", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Rituraj Sharma", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Robin Minz", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Rohan Bhutra", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Rohan Kunnumal", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Rohan Rana", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Rohit Kumar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Ruchit Ahir", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "S Sooraj Varma", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Sachin Yadav", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Safyan Patel", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sahil Bhaskar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sahil Parakh", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Sairaj Patil", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Salman Nizar", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Samant Jakhar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Sammar Gajjar", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Sanvir Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Satvik Deswal", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Satyanarayana Raju", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sayan Ghosh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sayed Irfan Aftab", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "SDNV Prasad", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Shahrukh Khan", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Shikhar Mohan", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Shivam Shukla", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Shubham Khajuria", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Shubhang Hegde", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Siddharth Joon", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Siddhant Bansal", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Simarjeet Singh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sukhdeep Singh Bajwa", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Sumeir Zaveri", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Sumit Sharma", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Sunil Kumar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Sunny Sandhu", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Swapnil Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Tanush Kotian", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Tejasvi Dahiya", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Tejpreet Singh", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Tom Balkin", position: "Bowler", category: "E-Tier", nationality: "Australia" },
+  { name: "Tripuresh Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Tushar Raheja", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Uday Saharan", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Vanshaj Sharma", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Varun Bisht", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Vidwath Kaverappa", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Vignesh Puthur", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Vihaan Malhotra", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Vijay Kumar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Vikalp Tiwari", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Vishal Nishad", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Vivek Shelar", position: "Bowler", category: "E-Tier", nationality: "India" },
+  { name: "Yajas Sharma", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Yash Bhatia", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Yash Dabas", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Yash Dalal", position: "Wicketkeeper", category: "E-Tier", nationality: "India" },
+  { name: "Yash Dhull", position: "Batsman", category: "E-Tier", nationality: "India" },
+  { name: "Yash Kadam", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Yash Rathod", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Yudhvir Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
+  { name: "Yuvraj Chaudhary", position: "All-rounder", category: "E-Tier", nationality: "India" },
 ];
 
 /**
@@ -599,7 +841,10 @@ export const TEAM_STRATEGIES: TeamStrategySeed[] = [
     // the new ball with Bumrah.
     teamSlug: "mi",
     mustHaveNames: ["Wanindu Hasaranga", "Spencer Johnson"],
-    avoidNames: ["Jonny Bairstow"], // De Kock already covers the keeper slot
+    // Jonny Bairstow (the original avoid here — De Kock already covers the
+    // keeper slot) isn't in the real final 282-player register; dropped
+    // rather than invented a replacement avoid with no real backing.
+    avoidNames: [],
     budgetTargetsByCategory: { Marquee: 500, "A-Tier": 130 },
   },
   {
@@ -607,23 +852,31 @@ export const TEAM_STRATEGIES: TeamStrategySeed[] = [
     // pick has to do double duty as death-overs cover for David/Shepherd.
     teamSlug: "rcb",
     mustHaveNames: ["David Wiese", "Umesh Yadav"],
-    avoidNames: ["David Warner"], // another opener, not the finishing/all-round cover they need
+    // David Warner (the original avoid here) isn't in the real final
+    // 282-player register — dropped rather than invented a replacement.
+    avoidNames: [],
     budgetTargetsByCategory: { Elite: 180, "B-Tier": 90 },
   },
   {
     // Rahane's retirement plus Pathirana's release left two real gaps: death
-    // pace and a middle-order Indian finisher.
+    // pace and a middle-order Indian finisher. Rahmanullah Gurbaz (a third
+    // mustHave here originally) isn't in the real final 282-player register
+    // — dropped rather than invented a replacement keeper target.
     teamSlug: "kkr",
-    mustHaveNames: ["Trent Boult", "Rahmanullah Gurbaz", "Rahul Tripathi"],
+    mustHaveNames: ["Trent Boult", "Rahul Tripathi"],
     avoidNames: ["Umran Malik"], // a player KKR itself just released
     budgetTargetsByCategory: { Marquee: 480, "B-Tier": 100 },
   },
   {
     // Travis Head's opt-out leaves an opener-shaped hole; Hetmyer is also
     // explicitly named in coverage as an SRH target (not just RR's below).
+    // David Warner (the original pick for the opener gap) isn't in the real
+    // final 282-player register — Jake Fraser-McGurk fills the same opener
+    // role (he was already in this file as "a second opener once Warner's
+    // in"; with Warner gone that's no longer redundant, it's the real fit).
     teamSlug: "srh",
-    mustHaveNames: ["David Warner", "Shimron Hetmyer"],
-    avoidNames: ["Jake Fraser-McGurk"], // a second opener once Warner's in
+    mustHaveNames: ["Jake Fraser-McGurk", "Shimron Hetmyer"],
+    avoidNames: [],
     budgetTargetsByCategory: { Marquee: 520 },
   },
   {
@@ -640,7 +893,9 @@ export const TEAM_STRATEGIES: TeamStrategySeed[] = [
     // which also fits PBKS's more modest remaining purse.
     teamSlug: "pbks",
     mustHaveNames: ["Riley Meredith", "Deepak Hooda"],
-    avoidNames: ["Jhye Richardson"], // same role as Meredith, pricier tier
+    // Jhye Richardson (the original avoid here — same role as Meredith,
+    // pricier tier) isn't in the real final 282-player register; dropped.
+    avoidNames: [],
     budgetTargetsByCategory: { Elite: 190, "B-Tier": 90 },
   },
   {
@@ -649,23 +904,30 @@ export const TEAM_STRATEGIES: TeamStrategySeed[] = [
     // depth behind Archer/Shami.
     teamSlug: "rr",
     mustHaveNames: ["Shimron Hetmyer", "Tushar Deshpande"],
-    avoidNames: ["Kyle Mayers"], // a second finisher option once Hetmyer's the priority
+    // Kyle Mayers (the original avoid here) isn't in the real final
+    // 282-player register — dropped rather than invented a replacement.
+    avoidNames: [],
     budgetTargetsByCategory: { Marquee: 470, "A-Tier": 130 },
   },
   {
     // Smallest real remaining purse in the league — both picks sit in the
-    // same affordable Premium tier rather than reaching for Marquee.
+    // same affordable Premium tier rather than reaching for Marquee. Kyle
+    // Mayers (the original other Premium pick) isn't in the real final
+    // 282-player register — Billy Stanlake is the only other real player at
+    // the 125-lakh Premium tier (the register has exactly 2: Forde and him).
     teamSlug: "gt",
-    mustHaveNames: ["Kyle Mayers", "Matthew Forde"],
-    avoidNames: ["David Wiese"], // pricier Elite-tier alternative to Mayers
+    mustHaveNames: ["Billy Stanlake", "Matthew Forde"],
+    avoidNames: ["David Wiese"], // pricier Elite-tier alternative to this tier
     budgetTargetsByCategory: { Premium: 160 },
   },
   {
     // Largest remaining purse in the league, and it shows: both picks are
     // Marquee-tier, going after a frontline pacer (replacing Shami/Avesh/
-    // Nortje) and an overseas top-order anchor.
+    // Nortje) and an overseas top-order anchor. Jhye Richardson (the
+    // original pace pick) isn't in the real final 282-player register —
+    // Adam Milne (NZ express pace, also Marquee/200) fills the same need.
     teamSlug: "lsg",
-    mustHaveNames: ["Jhye Richardson", "Daryl Mitchell"],
+    mustHaveNames: ["Adam Milne", "Daryl Mitchell"],
     avoidNames: ["Rachin Ravindra"], // an opener-profile bat, not the anchor role they need
     budgetTargetsByCategory: { Marquee: 550 },
   },
