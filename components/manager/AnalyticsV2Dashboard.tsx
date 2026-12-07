@@ -18,6 +18,7 @@ import { RosterAffordabilityPanel } from "@/components/manager/RosterAffordabili
 import { WishlistAndPredictionsPicker } from "@/components/manager/WishlistAndPredictionsPicker";
 import { SavedStrategiesBar, type SavedStrategyOption } from "@/components/manager/SavedStrategiesBar";
 import { SimulationPanel, type SimulationPlanSummaryDisplay } from "@/components/manager/SimulationPanel";
+import { ChatAssistantPanel } from "@/components/manager/ChatAssistantPanel";
 import { useAuctionSocket } from "@/hooks/useAuctionSocket";
 import { computeRosterAffordability } from "@/lib/auction/rosterAffordability";
 import type { WishlistFeasibilitySummary } from "@/lib/auction-analytics/types";
@@ -29,10 +30,10 @@ type Tab = "live" | "strategy" | "rosters" | "estimates" | "simulate";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "live", label: "Live Analytics" },
+  { id: "rosters", label: "All Rosters" },
   { id: "estimates", label: "Set Budgets" },
   { id: "strategy", label: "Wish list & Predictions" },
   { id: "simulate", label: "Simulate" },
-  { id: "rosters", label: "All Rosters" },
 ];
 
 // v2's own copy of which statuses are still predictable — deliberately not
@@ -194,17 +195,29 @@ export function AnalyticsV2Dashboard({
                 />
               </section>
 
-              <section className="flex flex-col gap-2">
-                <h2 className="text-sm font-medium">Roster affordability</h2>
-                <RosterAffordabilityPanel
-                  rows={computeRosterAffordability(liveState.teams, liveState.players)}
-                  myTeamId={myTeamEntryId}
-                />
-              </section>
+              <details className={card}>
+                <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
+                  Roster affordability
+                </summary>
+                <div className="px-4 pb-4">
+                  <RosterAffordabilityPanel
+                    rows={computeRosterAffordability(liveState.teams, liveState.players)}
+                    myTeamId={myTeamEntryId}
+                  />
+                </div>
+              </details>
 
               <section className="flex flex-col gap-2">
                 <h2 className="text-sm font-medium">Wishlist status</h2>
                 <WishlistStatusBadge summary={wishlistSummary} hasItems={wishlistItems.length > 0} />
+              </section>
+
+              <section className="flex flex-col gap-2">
+                <h2 className="text-sm font-medium">Ask the assistant</h2>
+                <ChatAssistantPanel
+                  teamAuctionEntryId={myTeamEntryId}
+                  onClockPlayerName={liveState.players.find((p) => p.status === "IN_BIDDING")?.name ?? null}
+                />
               </section>
             </div>
           )}
