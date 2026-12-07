@@ -79,7 +79,7 @@ export function StatsSettingsPanel({
     <details className={card}>
       <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">Tabs and columns</summary>
       <div className="px-4 pb-4 flex flex-col gap-4">
-        <p className="text-xs text-black/60 dark:text-white/60 max-w-3xl">
+        <p className="text-xs text-black/60 dark:text-solarized-base0 max-w-3xl">
           Rearrange and rename the tabs, choose the one the page opens on, and hide columns you don&apos;t want visitors to see. Hidden columns are
           removed before the page is sent, so they never reach the public page; the file you uploaded is unchanged.
         </p>
@@ -99,7 +99,7 @@ export function StatsSettingsPanel({
 
         <ul className="flex flex-col gap-3">
           {rows.map((row, i) => (
-            <li key={row.name} className="rounded-lg border border-black/10 dark:border-white/10 p-3 flex flex-col gap-2">
+            <li key={row.name} className="rounded-lg border border-black/10 dark:border-solarized-base01/30 p-3 flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="flex gap-1">
                   <button
@@ -131,7 +131,7 @@ export function StatsSettingsPanel({
                   className={`${inputClass} w-64 max-w-full`}
                 />
                 {row.label.trim() && row.label.trim() !== row.name && (
-                  <span className="text-xs text-black/50 dark:text-white/50">sheet: {row.name}</span>
+                  <span className="text-xs text-black/50 dark:text-solarized-base01">sheet: {row.name}</span>
                 )}
               </div>
               {row.headings.length > 0 && (
@@ -153,14 +153,14 @@ export function StatsSettingsPanel({
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-1 text-xs text-black/50 dark:text-white/50">Tick the columns to show. A heading used by several tables is hidden in all of them.</p>
+                  <p className="mt-1 text-xs text-black/50 dark:text-solarized-base01">Tick the columns to show. A heading used by several tables is hidden in all of them.</p>
                 </details>
               )}
             </li>
           ))}
           {hasMyStats && (
-            <li className="rounded-lg border border-dashed border-black/15 dark:border-white/15 p-3 text-sm text-black/60 dark:text-white/60">
-              <span className="font-medium text-black dark:text-white">{MY_STATS_TAB}</span> — the player search always comes last.
+            <li className="rounded-lg border border-dashed border-black/15 dark:border-solarized-base01/40 p-3 text-sm text-black/60 dark:text-solarized-base0">
+              <span className="font-medium text-black dark:text-solarized-base1">{MY_STATS_TAB}</span> — the player search always comes last.
             </li>
           )}
         </ul>
@@ -170,7 +170,7 @@ export function StatsSettingsPanel({
             {saving ? "Saving…" : "Save"}
           </button>
           {message && (
-            <span className={`text-sm ${message.ok ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}>{message.text}</span>
+            <span className={`text-sm ${message.ok ? "text-emerald-700 dark:text-solarized-green" : "text-red-600 dark:text-solarized-red"}`}>{message.text}</span>
           )}
         </div>
       </div>

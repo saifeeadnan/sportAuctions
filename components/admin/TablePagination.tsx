@@ -31,7 +31,7 @@ export function TablePagination({
 
   return (
     <div className="flex items-center justify-between mt-2 text-sm">
-      <span className="text-black/60 dark:text-white/60">
+      <span className="text-black/60 dark:text-solarized-base0">
         Page {page} of {totalPages}
       </span>
       <div className="flex gap-2">

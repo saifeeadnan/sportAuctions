@@ -39,7 +39,7 @@ export function MostPickedPlayersTable({ categories }: { categories: MostPickedC
 
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="text-left border-b border-black/10 dark:border-white/10">
+            <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
               <th className="py-2 pr-2 w-8">#</th>
               <th className="py-2 pr-4">Player</th>
               <th className="py-2 pr-2 text-right">Teams</th>
@@ -47,12 +47,12 @@ export function MostPickedPlayersTable({ categories }: { categories: MostPickedC
           </thead>
           <tbody>
             {active.players.map((p, i) => (
-              <tr key={p.playerId} className="border-b border-black/5 dark:border-white/5 last:border-0">
-                <td className="py-2 pr-2 text-black/50 dark:text-white/50">{i + 1}</td>
+              <tr key={p.playerId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
+                <td className="py-2 pr-2 text-black/50 dark:text-solarized-base01">{i + 1}</td>
                 <td className="py-2 pr-4">
                   {p.playerName}
                   {p.position && (
-                    <span className="text-black/50 dark:text-white/50"> &middot; {p.position}</span>
+                    <span className="text-black/50 dark:text-solarized-base01"> &middot; {p.position}</span>
                   )}
                 </td>
                 <td className="py-2 pr-2 text-right font-medium">{p.teamCount}</td>

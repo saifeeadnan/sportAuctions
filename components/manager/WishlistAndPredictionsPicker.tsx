@@ -51,7 +51,21 @@ export function WishlistAndPredictionsPicker({
   const [minAmountDrafts, setMinAmountDrafts] = useState<Record<string, string>>({});
   const [predictionErrors, setPredictionErrors] = useState<Record<string, string>>({});
 
-  const categories = Array.from(new Set(players.map((p) => p.categoryName)));
+  // Highest base price first. Keyed off the MAX base price seen among a
+  // category's players rather than just the first one — an individual
+  // player's basePrice can be a per-player discount below the category's
+  // real base price (AuctionStatePlayer.basePrice falls back from
+  // discountedBasePrice), so the max is the category's true, undiscounted
+  // base price, not skewed by whichever discounted player happened first.
+  const categoryBasePrice = new Map<string, number>();
+  for (const p of players) {
+    const price = Number(p.basePrice);
+    const current = categoryBasePrice.get(p.categoryName);
+    if (current == null || price > current) categoryBasePrice.set(p.categoryName, price);
+  }
+  const categories = Array.from(categoryBasePrice.keys()).sort(
+    (a, b) => (categoryBasePrice.get(b) ?? 0) - (categoryBasePrice.get(a) ?? 0)
+  );
   const effectiveCategory =
     activeCategory && categories.includes(activeCategory) ? activeCategory : (categories[0] ?? null);
 
@@ -166,7 +180,7 @@ export function WishlistAndPredictionsPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         Tag must-haves/avoids and guess who wins each remaining player — both save automatically.
         Your predictions are private and also feed the Simulate tab.
       </p>
@@ -191,7 +205,7 @@ export function WishlistAndPredictionsPicker({
       )}
 
       <div className={card}>
-        <div className="hidden md:grid grid-cols-[1fr_150px_180px_90px_90px_80px] gap-3 px-4 py-2 text-xs text-black/60 dark:text-white/60 border-b border-black/10 dark:border-white/10">
+        <div className="hidden md:grid grid-cols-[1fr_150px_180px_90px_90px_80px] gap-3 px-4 py-2 text-xs text-black/60 dark:text-solarized-base0 border-b border-black/10 dark:border-solarized-base01/30">
           <span>Player</span>
           <span>Wish list</span>
           <span>Predicted winner</span>
@@ -200,7 +214,7 @@ export function WishlistAndPredictionsPicker({
           <span className="text-center">Unsold</span>
         </div>
         {visiblePlayers.length === 0 ? (
-          <p className="py-3 px-4 text-sm text-black/50 dark:text-white/50">No players left in this category.</p>
+          <p className="py-3 px-4 text-sm text-black/50 dark:text-solarized-base01">No players left in this category.</p>
         ) : (
           <ul className="flex flex-col">
             {visiblePlayers.map((p) => {
@@ -217,11 +231,11 @@ export function WishlistAndPredictionsPicker({
               return (
                 <li
                   key={p.id}
-                  className="flex flex-col gap-2 px-4 py-3 md:grid md:grid-cols-[1fr_150px_180px_90px_90px_80px] md:items-start md:gap-3 md:py-2 border-b border-black/5 dark:border-white/5 last:border-0"
+                  className="flex flex-col gap-2 px-4 py-3 md:grid md:grid-cols-[1fr_150px_180px_90px_90px_80px] md:items-start md:gap-3 md:py-2 border-b border-black/5 dark:border-solarized-base01/20 last:border-0"
                 >
                   <span className="text-sm font-medium md:pt-1">
                     {p.name}{" "}
-                    <span className="text-xs text-black/50 dark:text-white/50">base {p.basePrice}</span>
+                    <span className="text-xs text-black/50 dark:text-solarized-base01">base {p.basePrice}</span>
                   </span>
 
                   <div className="flex flex-col gap-1">
@@ -233,7 +247,7 @@ export function WishlistAndPredictionsPicker({
                         className={`rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                           preferenceState === "MUST_HAVE"
                             ? "bg-emerald-600 text-white"
-                            : "bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+                            : "bg-black/[0.05] dark:bg-solarized-base02 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
                         }`}
                       >
                         Must-have
@@ -245,13 +259,13 @@ export function WishlistAndPredictionsPicker({
                         className={`rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                           preferenceState === "AVOID"
                             ? "bg-red-600 text-white"
-                            : "bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+                            : "bg-black/[0.05] dark:bg-solarized-base02 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
                         }`}
                       >
                         Avoid
                       </button>
                     </div>
-                    {preferenceError && <p className="text-xs text-red-600 dark:text-red-400">{preferenceError}</p>}
+                    {preferenceError && <p className="text-xs text-red-600 dark:text-solarized-red">{preferenceError}</p>}
                   </div>
 
                   <div className="flex flex-col gap-1">
@@ -268,12 +282,12 @@ export function WishlistAndPredictionsPicker({
                         </option>
                       ))}
                     </select>
-                    {predictionError && <p className="text-xs text-red-600 dark:text-red-400">{predictionError}</p>}
+                    {predictionError && <p className="text-xs text-red-600 dark:text-solarized-red">{predictionError}</p>}
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 md:contents">
                     <label className="flex flex-col gap-1 md:block">
-                      <span className="text-xs text-black/60 dark:text-white/60 md:hidden">Min amount</span>
+                      <span className="text-xs text-black/60 dark:text-solarized-base0 md:hidden">Min amount</span>
                       <input
                         type="number"
                         min={p.basePrice}
@@ -287,7 +301,7 @@ export function WishlistAndPredictionsPicker({
                       />
                     </label>
                     <label className="flex flex-col gap-1 md:block">
-                      <span className="text-xs text-black/60 dark:text-white/60 md:hidden">Max amount</span>
+                      <span className="text-xs text-black/60 dark:text-solarized-base0 md:hidden">Max amount</span>
                       <input
                         type="number"
                         min="0"
@@ -301,13 +315,13 @@ export function WishlistAndPredictionsPicker({
                       />
                     </label>
                     <label className="flex flex-col items-center gap-1 md:flex md:h-full md:justify-center">
-                      <span className="text-xs text-black/60 dark:text-white/60 md:hidden">Unsold</span>
+                      <span className="text-xs text-black/60 dark:text-solarized-base0 md:hidden">Unsold</span>
                       <input
                         type="checkbox"
                         checked={isUnsold}
                         onChange={() => handleUnsoldToggle(p.id)}
                         disabled={isPredictionPending}
-                        className="h-4 w-4 accent-neutral-700 dark:accent-neutral-300 disabled:opacity-50"
+                        className="h-4 w-4 accent-neutral-700 dark:accent-solarized-base01 disabled:opacity-50"
                       />
                     </label>
                   </div>

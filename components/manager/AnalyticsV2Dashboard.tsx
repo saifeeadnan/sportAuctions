@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { tabsTrack, tabItem, card } from "@/lib/ui";
 import { CloseWindowButton } from "@/components/manager/CloseWindowButton";
 import { WishlistFeasibilityPanel, type WishlistItemDisplay } from "@/components/manager/WishlistFeasibilityPanel";
 import { WishlistStatusBadge } from "@/components/manager/WishlistStatusBadge";
@@ -24,6 +23,7 @@ import { computeRosterAffordability } from "@/lib/auction/rosterAffordability";
 import type { WishlistFeasibilitySummary } from "@/lib/auction-analytics/types";
 import type { AuctionState } from "@/lib/services/auctionState.service";
 import type { PlayerPrediction } from "@/lib/auction/projectedStandings";
+import { tabsTrack, tabItem, card } from "@/lib/ui";
 
 type Tab = "live" | "strategy" | "rosters" | "estimates" | "simulate";
 
@@ -145,14 +145,14 @@ export function AnalyticsV2Dashboard({
     // fixed inset-0 — this popup fills its own window edge to edge rather
     // than sitting inside the manager section's normal layout (which would
     // otherwise show the Tournaments/Fantasy teams nav above it).
-    <div className="fixed inset-0 flex flex-col bg-white dark:bg-neutral-950 text-black dark:text-white">
+    <div className="fixed inset-0 flex flex-col bg-white dark:bg-solarized-base03 text-black dark:text-solarized-base1">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6 flex-1 min-h-0">
         <div className="flex items-center justify-between shrink-0">
           <div>
             <h1 className="text-lg font-semibold mb-1">
-              Analytics v2 <span className="text-black/50 dark:text-white/50 font-normal text-sm">(beta)</span>
+              Analytics v2 <span className="text-black/50 dark:text-solarized-base01 font-normal text-sm">(beta)</span>
             </h1>
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               {auctionName} &middot; {tournamentName}
             </p>
           </div>

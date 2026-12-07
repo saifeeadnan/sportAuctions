@@ -34,11 +34,11 @@ export default async function PickleballEventPage({ params }: { params: Promise<
   return (
     <div data-wide className="flex flex-col gap-6">
       <div>
-        <Link href="/admin/pickleball" className="text-xs text-black/50 dark:text-white/50 hover:underline">
+        <Link href="/admin/pickleball" className="text-xs text-black/50 dark:text-solarized-base01 hover:underline">
           ← Pickleball
         </Link>
         <h1 className="text-xl font-semibold mb-1">{event.tournamentName}</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">{event.leagueName}</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">{event.leagueName}</p>
       </div>
 
       {!event.hasSchedule ? (
@@ -52,7 +52,7 @@ export default async function PickleballEventPage({ params }: { params: Promise<
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
                 <h2 className="text-sm font-medium">{event.fileName}</h2>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Uploaded {event.uploadedAt ? formatDateTime(event.uploadedAt) : "—"} · {event.matches.length} match
                   {event.matches.length === 1 ? "" : "es"}
                   {event.anyGameDataEntered ? " · scoring has started" : ""}
@@ -63,7 +63,7 @@ export default async function PickleballEventPage({ params }: { params: Promise<
               </Link>
             </div>
             {event.anyGameDataEntered ? (
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-black/50 dark:text-solarized-base01">
                 Players or scores have been entered, so the schedule can&apos;t be re-uploaded here — reset all
                 scores or delete the event below to change it.
               </p>
@@ -80,7 +80,7 @@ export default async function PickleballEventPage({ params }: { params: Promise<
           <section className="flex flex-col gap-3">
             <h2 className="text-sm font-medium">
               Standings &amp; results{" "}
-              <span className="font-normal text-xs text-black/50 dark:text-white/50">— exactly what the public link shows</span>
+              <span className="font-normal text-xs text-black/50 dark:text-solarized-base01">— exactly what the public link shows</span>
             </h2>
             <PickleballTeamSearch standings={event.standings} matches={event.matches} />
           </section>

@@ -55,7 +55,7 @@ export async function TournamentsPanel({ selectedLeagueId }: { selectedLeagueId?
       <h2 className="text-lg font-medium mb-4">Tournaments</h2>
 
       {myLeagueReadOnly ? (
-        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-white/60`}>
+        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-solarized-base0`}>
           New tournament — this league is read-only.
         </div>
       ) : (
@@ -139,7 +139,7 @@ export async function TournamentsPanel({ selectedLeagueId }: { selectedLeagueId?
       )}
 
       {tournaments.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No tournaments yet.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No tournaments yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {tournaments.map((t) => {
@@ -156,11 +156,11 @@ export async function TournamentsPanel({ selectedLeagueId }: { selectedLeagueId?
                   <span className="flex-1 flex items-center justify-between">
                     <span>
                       {t.name}{" "}
-                      <span className="text-black/50 dark:text-white/50">
+                      <span className="text-black/50 dark:text-solarized-base01">
                         ({t.roster?.name ?? "no roster attached"})
                       </span>
                     </span>
-                    <span className="text-sm text-black/60 dark:text-white/60 mr-4">
+                    <span className="text-sm text-black/60 dark:text-solarized-base0 mr-4">
                       {t._count.teams}/{t.numTeams} teams &middot; {t._count.auctions} auctions
                     </span>
                   </span>

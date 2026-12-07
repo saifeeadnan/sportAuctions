@@ -129,23 +129,23 @@ export function UploadPickleballScheduleForm({
         game, no scores needed)
         <input key={inputKey} type="file" accept=".xlsx,.xls" onChange={handleFile} className={`text-sm ${inputClass}`} />
       </label>
-      {parsing && <p className="text-sm text-black/60 dark:text-white/60">Reading the file…</p>}
+      {parsing && <p className="text-sm text-black/60 dark:text-solarized-base0">Reading the file…</p>}
 
       {parsed && (
         <>
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-medium mb-1">
               Match each workbook team to a real team{" "}
-              <span className="font-normal text-black/50 dark:text-white/50">
+              <span className="font-normal text-black/50 dark:text-solarized-base01">
                 — {parsed.teams.length} teams, {parsed.matches.length} matches found
               </span>
             </legend>
-            <ul className="flex flex-col divide-y divide-black/5 dark:divide-white/5 rounded-lg border border-black/10 dark:border-white/10">
+            <ul className="flex flex-col divide-y divide-black/5 dark:divide-white/5 rounded-lg border border-black/10 dark:border-solarized-base01/30">
               {parsed.teams.map((t) => (
                 <li key={t.name} className="flex items-center gap-3 px-3 py-2 text-sm">
                   <span className="flex-1 min-w-0 truncate">
                     <span className="font-medium">{t.name}</span>{" "}
-                    <span className="text-xs text-black/50 dark:text-white/50">Group {t.group}</span>
+                    <span className="text-xs text-black/50 dark:text-solarized-base01">Group {t.group}</span>
                   </span>
                   <select
                     value={mapping[t.name] ?? ""}
@@ -165,8 +165,8 @@ export function UploadPickleballScheduleForm({
           </fieldset>
 
           <div className="flex flex-col gap-1">
-            <p className="text-xs text-black/50 dark:text-white/50">First few matches, as read from the workbook:</p>
-            <ul className="flex flex-col gap-1 text-xs text-black/70 dark:text-white/70">
+            <p className="text-xs text-black/50 dark:text-solarized-base01">First few matches, as read from the workbook:</p>
+            <ul className="flex flex-col gap-1 text-xs text-black/70 dark:text-solarized-base0">
               {parsed.matches.slice(0, 5).map((m) => (
                 <li key={m.matchNumber}>
                   Match {m.matchNumber} · Round {m.round} · Group {m.group}
@@ -180,7 +180,7 @@ export function UploadPickleballScheduleForm({
         </>
       )}
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
       <div className="flex items-center gap-2">
         <button type="submit" disabled={uploading || !parsed} className={buttonPrimary}>

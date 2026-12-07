@@ -75,7 +75,7 @@ export function CategoriesStep({
                 <button
                   type="button"
                   onClick={() => onRemoveCategory(i)}
-                  className="text-sm text-red-600 dark:text-red-400 hover:underline"
+                  className="text-sm text-red-600 dark:text-solarized-red hover:underline"
                 >
                   Remove
                 </button>
@@ -84,8 +84,8 @@ export function CategoriesStep({
             <label
               className={`flex items-center gap-1.5 text-xs ${
                 skipPreAuctionDraft
-                  ? "text-black/30 dark:text-white/30"
-                  : "text-black/60 dark:text-white/60"
+                  ? "text-black/30 dark:text-solarized-base01"
+                  : "text-black/60 dark:text-solarized-base0"
               }`}
               title={
                 skipPreAuctionDraft

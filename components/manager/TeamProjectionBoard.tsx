@@ -19,7 +19,7 @@ export function TeamProjectionBoard({
   myTeamId?: string;
 }) {
   if (projections.length === 0) {
-    return <p className="text-sm text-black/50 dark:text-white/50">No teams to compare yet.</p>;
+    return <p className="text-sm text-black/50 dark:text-solarized-base01">No teams to compare yet.</p>;
   }
 
   const categories = Object.keys(projections[0].categoryCounts);
@@ -28,7 +28,7 @@ export function TeamProjectionBoard({
     <div className={`${card} overflow-x-auto`}>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/10 dark:border-white/10">
+          <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
             <th className="py-2 pl-4 pr-4">Team</th>
             <th className="py-2 pr-4 whitespace-nowrap">Team size</th>
             <th className="py-2 pr-4 whitespace-nowrap">Purse left</th>
@@ -45,9 +45,9 @@ export function TeamProjectionBoard({
           {projections.map((p) => {
             const isMine = p.teamId === myTeamId;
             return (
-              <tr key={p.teamId} className="border-b border-black/5 dark:border-white/5 last:border-0">
+              <tr key={p.teamId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                 <td className="py-2 pl-4 pr-4">
-                  <span className={isMine ? "font-semibold text-indigo-700 dark:text-indigo-300" : ""}>
+                  <span className={isMine ? "font-semibold text-indigo-700 dark:text-solarized-blue" : ""}>
                     {p.teamName}
                     {isMine ? " (you)" : ""}
                   </span>

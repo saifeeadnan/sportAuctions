@@ -28,14 +28,14 @@ export function StatsUploadHistory({
     <section className="flex flex-col gap-2">
       <div>
         <h2 className="text-sm font-medium">Uploads ({uploads.length})</h2>
-        <p className="text-xs text-black/50 dark:text-white/50">
+        <p className="text-xs text-black/50 dark:text-solarized-base01">
           Newest first. Only the published upload is visible through the public link.
         </p>
       </div>
       <div className={card}>
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="text-left border-b border-black/10 dark:border-white/10">
+            <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
               <th className="py-2 pl-4 pr-4">When</th>
               <th className="py-2 pr-4">Upload</th>
               <th className="py-2 pr-4">By</th>
@@ -49,8 +49,8 @@ export function StatsUploadHistory({
               return (
                 <tr
                   key={u.id}
-                  className={`border-b border-black/5 dark:border-white/5 last:border-0 ${
-                    u.id === selectedUploadId ? "bg-black/[0.03] dark:bg-white/[0.04]" : ""
+                  className={`border-b border-black/5 dark:border-solarized-base01/20 last:border-0 ${
+                    u.id === selectedUploadId ? "bg-black/[0.03] dark:bg-solarized-base01/20" : ""
                   }`}
                 >
                   <td className="py-2 pl-4 pr-4 align-top">
@@ -61,10 +61,10 @@ export function StatsUploadHistory({
                   </td>
                   <td className="py-2 pr-4 align-top break-words [overflow-wrap:anywhere]">
                     <div className="font-medium">{name}</div>
-                    {u.label && <div className="text-xs text-black/50 dark:text-white/50">{u.fileName}</div>}
+                    {u.label && <div className="text-xs text-black/50 dark:text-solarized-base01">{u.fileName}</div>}
                   </td>
                   <td className="py-2 pr-4 align-top">
-                    {u.uploadedBy?.name ?? <span className="text-black/40 dark:text-white/40">—</span>}
+                    {u.uploadedBy?.name ?? <span className="text-black/40 dark:text-solarized-base01">—</span>}
                   </td>
                   <td className="py-2 pr-4 align-top max-w-xs break-words" title={u.sheets.map((s) => s.name).join(", ")}>
                     <span className="line-clamp-2">{u.sheets.map((s) => s.name).join(", ")}</span>

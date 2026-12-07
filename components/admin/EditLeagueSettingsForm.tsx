@@ -50,7 +50,7 @@ export function EditLeagueSettingsForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-fit text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
+        className="w-fit text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1 transition-colors"
       >
         Settings
       </button>
@@ -78,7 +78,7 @@ export function EditLeagueSettingsForm({
 
   return (
     <div className="flex flex-col gap-2 mt-2 mb-1 max-w-sm">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         Blank a field to clear it back to unlimited/unset. Past the end date, this league
         becomes read-only — no new tournaments, teams, sponsors, auctions, rosters, players, or
         users can be created, though everything existing stays viewable.
@@ -161,7 +161,7 @@ export function EditLeagueSettingsForm({
           Cancel
         </button>
       </div>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

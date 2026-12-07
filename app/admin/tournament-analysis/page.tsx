@@ -30,7 +30,7 @@ export default async function TournamentAnalysisPage({
   const intro = (
     <>
       <h1 className="text-xl font-semibold mb-1">Tournament Analysis</h1>
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         Upload a workbook of tournament statistics, choose which sheets to load, and share the result with a public link.
       </p>
     </>
@@ -46,10 +46,10 @@ export default async function TournamentAnalysisPage({
       <div>
         <div className="mb-6">{intro}</div>
         {leagues.length === 0 ? (
-          <p className="text-black/60 dark:text-white/60">No leagues yet.</p>
+          <p className="text-black/60 dark:text-solarized-base0">No leagues yet.</p>
         ) : (
           <>
-            <p className="text-sm text-black/60 dark:text-white/60 mb-3">Pick a league:</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">Pick a league:</p>
             <ul className="flex flex-col gap-2">
               {leagues.map((l) => (
                 <li key={l.id}>
@@ -108,7 +108,7 @@ export default async function TournamentAnalysisPage({
         <section className="flex flex-col gap-3">
           <div>
             <h2 className="text-sm font-medium">{selected.label ?? selected.fileName}</h2>
-            <p className="text-xs text-black/50 dark:text-white/50">
+            <p className="text-xs text-black/50 dark:text-solarized-base01">
               Uploaded {formatDateTime(selected.uploadedAt)} · {selected.sheets.length} sheet
               {selected.sheets.length === 1 ? "" : "s"}
               {selected.isPublished ? " · this is what the public link shows" : " · not published"}

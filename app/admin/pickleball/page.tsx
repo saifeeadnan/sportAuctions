@@ -33,14 +33,14 @@ export default async function PickleballPage({
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold mb-1">Pickleball</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Upload a match schedule, enter live scores during the tournament, and share a public results/standings
           link and OBS view.
         </p>
       </div>
 
       {tournaments.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           No tournaments in a league whose sport is Pickleball. Set a league&apos;s Type to &quot;Pickleball&quot; to
           see its tournaments here.
         </p>
@@ -50,7 +50,7 @@ export default async function PickleballPage({
             <li key={t.id} className={`${card} px-4 py-3 flex items-center justify-between gap-4`}>
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{t.name}</p>
-                <p className="text-xs text-black/50 dark:text-white/50">{t.league.name}</p>
+                <p className="text-xs text-black/50 dark:text-solarized-base01">{t.league.name}</p>
               </div>
               {t.pickleballEvent ? (
                 <Link href={`/admin/pickleball/${t.pickleballEvent.id}`} className={`${cardInteractive} shrink-0 px-3 py-1.5 text-sm`}>

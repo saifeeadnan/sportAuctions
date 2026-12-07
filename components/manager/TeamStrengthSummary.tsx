@@ -15,7 +15,7 @@ export function TeamStrengthSummary({
 
   return (
     <div className="flex flex-col gap-1">
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         Team — Batsmen: {positionCounts.Batsmen} &middot; Bowlers: {positionCounts.Bowlers}{" "}
         &middot; All-rounders: {positionCounts["All-rounders"]}
         {positionCounts.Other > 0 ? ` · Other: ${positionCounts.Other}` : ""}
@@ -23,12 +23,12 @@ export function TeamStrengthSummary({
       {enoughPlayersForStrength ? (
         <p className="text-sm">
           Team strength: <span className="font-medium">{teamStrength.toFixed(1)} / 10</span>{" "}
-          <span className="text-black/60 dark:text-white/60">
+          <span className="text-black/60 dark:text-solarized-base0">
             (avg skill {avgSkill.toFixed(1)} &middot; balance {Math.round(balance * 100)}%)
           </span>
         </p>
       ) : (
-        <p className="text-sm text-black/50 dark:text-white/50">
+        <p className="text-sm text-black/50 dark:text-solarized-base01">
           Team strength available once you have at least {Math.ceil(squadSize / 2)} of {squadSize}{" "}
           players.
         </p>

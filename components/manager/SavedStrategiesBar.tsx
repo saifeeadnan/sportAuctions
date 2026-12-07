@@ -144,10 +144,10 @@ export function SavedStrategiesBar({
   return (
     <div className={`${card} p-3 flex flex-col gap-2`}>
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-xs text-black/60 dark:text-white/60 shrink-0">
+        <span className="text-xs text-black/60 dark:text-solarized-base0 shrink-0">
           {activeStrategyName ? (
             <>
-              Active strategy: <span className="font-medium text-black dark:text-white">{activeStrategyName}</span>
+              Active strategy: <span className="font-medium text-black dark:text-solarized-base1">{activeStrategyName}</span>
             </>
           ) : (
             "No saved strategy loaded"
@@ -175,7 +175,7 @@ export function SavedStrategiesBar({
               type="button"
               onClick={handleDelete}
               disabled={loading || !selected}
-              className="text-xs text-red-600 dark:text-red-400 hover:underline disabled:opacity-50"
+              className="text-xs text-red-600 dark:text-solarized-red hover:underline disabled:opacity-50"
               title="Delete saved strategy"
             >
               Delete
@@ -191,7 +191,7 @@ export function SavedStrategiesBar({
               setShowSaveInput(true);
             }}
             disabled={loading}
-            className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline disabled:opacity-50"
+            className="text-xs text-indigo-600 dark:text-solarized-blue hover:underline disabled:opacity-50"
           >
             + Save current as…
           </button>
@@ -213,15 +213,15 @@ export function SavedStrategiesBar({
               type="button"
               onClick={() => setShowSaveInput(false)}
               disabled={loading}
-              className="text-xs text-black/60 dark:text-white/60 hover:underline disabled:opacity-50"
+              className="text-xs text-black/60 dark:text-solarized-base0 hover:underline disabled:opacity-50"
             >
               Cancel
             </button>
           </div>
         )}
       </div>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
-      {message && !error && <p className="text-xs text-emerald-600 dark:text-emerald-400">{message}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
+      {message && !error && <p className="text-xs text-emerald-600 dark:text-solarized-green">{message}</p>}
     </div>
   );
 }

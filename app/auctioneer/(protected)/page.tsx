@@ -23,7 +23,7 @@ export default async function AuctioneerHomePage() {
       <h1 className="text-xl font-semibold mb-6">Auctions to run</h1>
 
       {auctions.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           No auctions are ready for bidding right now.
         </p>
       ) : (
@@ -36,7 +36,7 @@ export default async function AuctioneerHomePage() {
               >
                 <span>
                   {a.name} &middot;{" "}
-                  <span className="text-black/60 dark:text-white/60">
+                  <span className="text-black/60 dark:text-solarized-base0">
                     {a.tournament.name}
                   </span>
                 </span>

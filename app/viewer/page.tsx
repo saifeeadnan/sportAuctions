@@ -33,7 +33,7 @@ export default async function ViewerHomePage() {
       <h1 className="text-xl font-semibold mb-6">Watch auctions</h1>
 
       {auctions.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           No auctions are live or completed yet.
         </p>
       ) : (
@@ -46,7 +46,7 @@ export default async function ViewerHomePage() {
               <Link href={`/viewer/auctions/${a.id}/watch`} className="flex-1">
                 <span>
                   {a.name} &middot;{" "}
-                  <span className="text-black/60 dark:text-white/60">
+                  <span className="text-black/60 dark:text-solarized-base0">
                     {a.tournament.name}
                   </span>
                 </span>
@@ -57,7 +57,7 @@ export default async function ViewerHomePage() {
                     href={`/tournaments/${a.tournament.id}/rules`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs underline underline-offset-2 text-black/60 dark:text-white/60"
+                    className="text-xs underline underline-offset-2 text-black/60 dark:text-solarized-base0"
                   >
                     Rules
                   </a>
@@ -81,7 +81,7 @@ export default async function ViewerHomePage() {
                 <Link href={`/viewer/auctions/${a.id}/players`} className="flex-1">
                   <span>
                     {a.name} &middot;{" "}
-                    <span className="text-black/60 dark:text-white/60">
+                    <span className="text-black/60 dark:text-solarized-base0">
                       {a.tournament.name}
                     </span>
                   </span>

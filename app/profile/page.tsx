@@ -74,7 +74,7 @@ export default async function ProfilePage({
     <div className="mx-auto max-w-sm px-4 py-16 flex flex-col gap-6">
       <div>
         <h2 className="text-lg font-medium mb-1">Profile</h2>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           {displayName} &middot; {roleSummary}
         </p>
       </div>
@@ -89,7 +89,7 @@ export default async function ProfilePage({
                 <img
                   src={photoSrc}
                   alt={displayName}
-                  className="h-24 w-24 rounded-full object-cover bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1"
+                  className="h-24 w-24 rounded-full object-cover bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1"
                 />
               </div>
               <RemoveProfilePhotoButton
@@ -98,7 +98,7 @@ export default async function ProfilePage({
               />
             </>
           ) : (
-            <p className="text-sm text-black/60 dark:text-white/60">No profile picture set yet.</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">No profile picture set yet.</p>
           )}
         </div>
         <details className={card}>
@@ -127,16 +127,16 @@ export default async function ProfilePage({
                         <img
                           src={player.photoUrl}
                           alt={player.name}
-                          className="h-14 w-14 rounded-full object-cover bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+                          className="h-14 w-14 rounded-full object-cover bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
                         />
                       ) : (
-                        <div className="h-14 w-14 rounded-full bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 flex items-center justify-center text-sm font-medium text-black/40 dark:text-white/40 shrink-0">
+                        <div className="h-14 w-14 rounded-full bg-black/5 dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 flex items-center justify-center text-sm font-medium text-black/40 dark:text-solarized-base01 shrink-0">
                           {player.name.charAt(0).toUpperCase()}
                         </div>
                       )}
                       <div>
                         <p className="text-sm font-medium">{player.name}</p>
-                        <p className="text-xs text-black/50 dark:text-white/50">
+                        <p className="text-xs text-black/50 dark:text-solarized-base01">
                           {player.leagueName} &middot; {player.rosterName}
                         </p>
                       </div>
@@ -188,7 +188,7 @@ export default async function ProfilePage({
                       <label key={player.id} className="flex items-center gap-2 text-sm">
                         <input type="checkbox" name="playerIds" value={player.id} />
                         {player.name}{" "}
-                        <span className="text-black/50 dark:text-white/50">
+                        <span className="text-black/50 dark:text-solarized-base01">
                           ({player.leagueName} &middot; {player.rosterName})
                         </span>
                       </label>
@@ -203,7 +203,7 @@ export default async function ProfilePage({
           )}
 
           {hasProfilePhoto && (
-            <p className="text-xs text-black/50 dark:text-white/50 mt-2">
+            <p className="text-xs text-black/50 dark:text-solarized-base01 mt-2">
               A roster photo linked to your profile is visible to anyone with a link to that roster
               or its highlights — no login required.
             </p>
@@ -218,12 +218,12 @@ export default async function ProfilePage({
           </summary>
           <div className="px-4 pb-4">
             {profileError && (
-              <p className="mb-4 text-sm text-red-600 dark:text-red-400">
+              <p className="mb-4 text-sm text-red-600 dark:text-solarized-red">
                 {PROFILE_ERROR_MESSAGES[profileError] ?? "Something went wrong."}
               </p>
             )}
             {profileSuccess && (
-              <p className="mb-4 text-sm text-emerald-600 dark:text-emerald-400">
+              <p className="mb-4 text-sm text-emerald-600 dark:text-solarized-green">
                 Profile updated.
               </p>
             )}
@@ -271,7 +271,7 @@ export default async function ProfilePage({
                   />
                 </label>
               </div>
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-black/50 dark:text-solarized-base01">
                 Helps a league admin find and re-associate your login if you ever need to join
                 another league without registering again.
               </p>
@@ -288,12 +288,12 @@ export default async function ProfilePage({
           </summary>
           <div className="px-4 pb-4">
             {error && (
-              <p className="mb-4 text-sm text-red-600 dark:text-red-400">
+              <p className="mb-4 text-sm text-red-600 dark:text-solarized-red">
                 {ERROR_MESSAGES[error] ?? "Something went wrong."}
               </p>
             )}
             {success && (
-              <p className="mb-4 text-sm text-emerald-600 dark:text-emerald-400">
+              <p className="mb-4 text-sm text-emerald-600 dark:text-solarized-green">
                 Password changed successfully.
               </p>
             )}
@@ -334,7 +334,7 @@ export default async function ProfilePage({
         <div className={`${card} p-6`}>
           <h2 className="text-lg font-semibold mb-4">Your leagues</h2>
           {memberships.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               You're not part of any league yet.
             </p>
           ) : (
@@ -343,7 +343,7 @@ export default async function ProfilePage({
                 <li key={m.id} className="flex items-center justify-between gap-3 text-sm">
                   <span>
                     {m.league.name}{" "}
-                    <span className="text-black/50 dark:text-white/50">
+                    <span className="text-black/50 dark:text-solarized-base01">
                       &middot; {ROLE_LABELS[m.role] ?? m.role}
                     </span>
                   </span>

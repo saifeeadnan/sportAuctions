@@ -16,7 +16,7 @@ export function ResetPasswordButton({ userId }: { userId: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+        className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
       >
         Reset password
       </button>
@@ -61,7 +61,7 @@ export function ResetPasswordButton({ userId }: { userId: string }) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
+          className="text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1"
         >
           Cancel
         </button>

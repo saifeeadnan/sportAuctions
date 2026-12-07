@@ -177,7 +177,7 @@ export function RivalCategoryEstimateTable({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         Your own budget target per category, plus your private guess at every other team's — and
         what each has actually spent/bought and can likely still afford, right alongside it. Never
         shown to anyone else. Saved automatically as you edit.
@@ -196,19 +196,19 @@ export function RivalCategoryEstimateTable({
                   <button
                     type="button"
                     onClick={() => selectTeam(team.id)}
-                    className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm text-left border-b border-black/5 dark:border-white/5 last:border-0 transition-colors ${
+                    className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 text-sm text-left border-b border-black/5 dark:border-solarized-base01/20 last:border-0 transition-colors ${
                       team.id === selectedTeamId
-                        ? "bg-indigo-600/10 dark:bg-indigo-500/15"
-                        : "hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
+                        ? "bg-indigo-600/10 dark:bg-solarized-blue/20"
+                        : "hover:bg-black/[0.03] dark:hover:bg-solarized-base01/20"
                     }`}
                   >
                     <span className="font-medium truncate">
                       {team.name}
                       {team.id === entryId && (
-                        <span className="text-black/50 dark:text-white/50 font-normal"> (you)</span>
+                        <span className="text-black/50 dark:text-solarized-base01 font-normal"> (you)</span>
                       )}
                     </span>
-                    <span className="text-xs text-black/50 dark:text-white/50 shrink-0">
+                    <span className="text-xs text-black/50 dark:text-solarized-base01 shrink-0">
                       {estimatedCount}/{categories.length}
                     </span>
                   </button>
@@ -225,33 +225,33 @@ export function RivalCategoryEstimateTable({
                 <button
                   type="button"
                   onClick={() => setMobileShowingDetail(false)}
-                  className="md:hidden text-sm text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+                  className="md:hidden text-sm text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
                 >
                   ← Teams
                 </button>
                 <h4 className="text-sm font-medium">{selectedTeam.name}</h4>
                 {selectedTeamContext && (
-                  <span className="text-xs text-black/60 dark:text-white/60">
+                  <span className="text-xs text-black/60 dark:text-solarized-base0">
                     {selectedTeamContext.slotsToFill} slot{selectedTeamContext.slotsToFill === 1 ? "" : "s"} to fill
                   </span>
                 )}
-                <span className="text-xs text-black/60 dark:text-white/60 ml-auto flex items-center gap-3">
+                <span className="text-xs text-black/60 dark:text-solarized-base0 ml-auto flex items-center gap-3">
                   {selectedTeamContext && (
                     <span>
                       Starting purse:{" "}
-                      <span className="font-medium text-black dark:text-white tabular-nums">
+                      <span className="font-medium text-black dark:text-solarized-base1 tabular-nums">
                         {selectedTeamContext.budgetRemaining.toLocaleString()}
                       </span>
                     </span>
                   )}
                   <span>
                     Estimate total:{" "}
-                    <span className="font-medium text-black dark:text-white tabular-nums">
+                    <span className="font-medium text-black dark:text-solarized-base1 tabular-nums">
                       {estimateSum.toLocaleString()}
                     </span>
                   </span>
                   {estimateRemaining != null && (
-                    <span className={estimateRemaining < 0 ? "text-red-600 dark:text-red-400 font-medium" : undefined}>
+                    <span className={estimateRemaining < 0 ? "text-red-600 dark:text-solarized-red font-medium" : undefined}>
                       Left:{" "}
                       <span className="font-medium tabular-nums">
                         {estimateRemaining < 0 ? "-" : ""}
@@ -265,7 +265,7 @@ export function RivalCategoryEstimateTable({
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="text-left border-b border-black/10 dark:border-white/10">
+                    <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                       <th className="py-2 pr-4">Category</th>
                       <th className="py-2 pr-4 text-right">{isSelfSelected ? "Target" : "Estimate"}</th>
                       <th className="py-2 pr-4 text-right">
@@ -335,10 +335,10 @@ export function RivalCategoryEstimateTable({
                           ? "No target"
                           : "No estimate";
                       return (
-                        <tr key={category.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                        <tr key={category.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                           <td className="py-2 pr-4">
                             {category.name}{" "}
-                            <span className="text-xs text-black/50 dark:text-white/50">
+                            <span className="text-xs text-black/50 dark:text-solarized-base01">
                               (base {category.basePrice.toLocaleString()})
                             </span>
                           </td>
@@ -355,7 +355,7 @@ export function RivalCategoryEstimateTable({
                               className={`${inputClass} w-28 text-right`}
                             />
                             {errors[key] && (
-                              <p className="text-xs text-red-600 dark:text-red-400 text-left">{errors[key]}</p>
+                              <p className="text-xs text-red-600 dark:text-solarized-red text-left">{errors[key]}</p>
                             )}
                           </td>
                           <td className="py-2 pr-4 text-right tabular-nums">

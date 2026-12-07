@@ -79,12 +79,12 @@ export default async function TournamentStatsPage({
           <img
             src={`/api/leagues/${stats.leagueId}/logo`}
             alt={`${stats.leagueName} logo`}
-            className="h-16 w-16 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+            className="h-16 w-16 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
           />
         )}
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{stats.leagueName}</h1>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             Tournament statistics
             {stats.label ? ` · ${stats.label}` : ""}
             {stats.publishedAt ? ` · Updated ${formatDateTime(stats.publishedAt)}` : ""}

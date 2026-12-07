@@ -126,13 +126,13 @@ export function BroadcastAuctionView({
     // scheme) is exactly the reported bug. Same "wrap the root in .dark"
     // technique as app/highlights/[token], which forces dark the same way.
     <div className="dark">
-      <div className="fixed inset-0 flex flex-col bg-white dark:bg-neutral-950 text-black dark:text-white">
+      <div className="fixed inset-0 flex flex-col bg-white dark:bg-solarized-base03 text-black dark:text-solarized-base1">
         <SaleAnnouncement sale={lastSale} />
 
         <header className="shrink-0 flex items-center justify-between gap-3 px-6 py-3">
           <div>
             <p className="text-sm font-medium">{state.name}</p>
-            <p className="text-xs text-black/50 dark:text-white/50">{state.tournamentName}</p>
+            <p className="text-xs text-black/50 dark:text-solarized-base01">{state.tournamentName}</p>
           </div>
           <Badge variant={connected ? "success" : "warning"}>
             {connected ? "Live" : "Connecting…"}
@@ -157,7 +157,7 @@ export function BroadcastAuctionView({
                   <img
                     src={`/api/leagues/${state.leagueId}/logo`}
                     alt=""
-                    className="h-32 w-32 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+                    className="h-32 w-32 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
                   />
                 )}
                 <p className="text-2xl font-semibold text-center">

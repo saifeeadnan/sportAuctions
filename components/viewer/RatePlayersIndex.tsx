@@ -19,14 +19,14 @@ export async function RatePlayersIndex() {
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">Rate players</h1>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-6">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-6">
         You&apos;re on the roster for these leagues — rate your teammates anonymously to help seed
         the auction. You&apos;ll see rosters here once you&apos;re on one and its rating window has
         been opened.
       </p>
 
       {rosters.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No rating windows are open for you right now.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No rating windows are open for you right now.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {rosters.map((r) => {
@@ -39,7 +39,7 @@ export async function RatePlayersIndex() {
                 >
                   <span>
                     {r.rosterName} &middot;{" "}
-                    <span className="text-black/60 dark:text-white/60">{r.leagueName}</span>
+                    <span className="text-black/60 dark:text-solarized-base0">{r.leagueName}</span>
                   </span>
                   {r.status === "scheduled" && (
                     <Badge variant="neutral">Opens {formatDateTime(r.opensAt)}</Badge>

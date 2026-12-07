@@ -47,8 +47,8 @@ function SortHeader({
       <button
         type="button"
         onClick={onClick}
-        className={`inline-flex items-center gap-1 hover:text-black dark:hover:text-white ${
-          active ? "text-black dark:text-white font-medium" : "text-black/60 dark:text-white/60"
+        className={`inline-flex items-center gap-1 hover:text-black dark:hover:text-solarized-base1 ${
+          active ? "text-black dark:text-solarized-base1 font-medium" : "text-black/60 dark:text-solarized-base0"
         }`}
       >
         {label}
@@ -143,7 +143,7 @@ export function AllRostersTable({ rosters }: { rosters: AllRostersTeamDisplay[] 
   }
 
   if (allRows.length === 0) {
-    return <p className="text-sm text-black/50 dark:text-white/50">No players sold yet.</p>;
+    return <p className="text-sm text-black/50 dark:text-solarized-base01">No players sold yet.</p>;
   }
 
   return (
@@ -168,16 +168,16 @@ export function AllRostersTable({ rosters }: { rosters: AllRostersTeamDisplay[] 
             </option>
           ))}
         </select>
-        <label className="flex items-center gap-1.5 text-sm text-black/70 dark:text-white/70">
+        <label className="flex items-center gap-1.5 text-sm text-black/70 dark:text-solarized-base0">
           <input
             type="checkbox"
             checked={showRetained}
             onChange={(e) => setShowRetained(e.target.checked)}
-            className="h-4 w-4 accent-neutral-700 dark:accent-neutral-300"
+            className="h-4 w-4 accent-neutral-700 dark:accent-solarized-base01"
           />
           Show retained players
         </label>
-        <span className="text-xs text-black/50 dark:text-white/50 ml-auto">
+        <span className="text-xs text-black/50 dark:text-solarized-base01 ml-auto">
           {visibleRows.length} of {allRows.length} players
         </span>
       </div>
@@ -185,7 +185,7 @@ export function AllRostersTable({ rosters }: { rosters: AllRostersTeamDisplay[] 
       <div className={`${card} overflow-x-auto`}>
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="border-b border-black/10 dark:border-white/10">
+            <tr className="border-b border-black/10 dark:border-solarized-base01/30">
               <SortHeader label="Team" active={sortKey === "team"} dir={sortDir} onClick={() => toggleSort("team")} />
               <SortHeader label="Player" active={sortKey === "player"} dir={sortDir} onClick={() => toggleSort("player")} />
               <SortHeader label="Category" active={sortKey === "category"} dir={sortDir} onClick={() => toggleSort("category")} />
@@ -196,7 +196,7 @@ export function AllRostersTable({ rosters }: { rosters: AllRostersTeamDisplay[] 
           </thead>
           <tbody>
             {visibleRows.map((r) => (
-              <tr key={r.playerId} className="border-b border-black/5 dark:border-white/5 last:border-0">
+              <tr key={r.playerId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                 <td className="py-2 pr-4">
                   <span className="inline-flex items-center gap-1.5">
                     {r.teamName}
@@ -209,10 +209,10 @@ export function AllRostersTable({ rosters }: { rosters: AllRostersTeamDisplay[] 
                 <td className="py-2 pr-4 text-right tabular-nums">
                   {r.valueScore != null ? r.valueScore.toFixed(1) : "—"}
                 </td>
-                <td className="py-2 text-right tabular-nums text-black/70 dark:text-white/70">
+                <td className="py-2 text-right tabular-nums text-black/70 dark:text-solarized-base0">
                   {r.soldOrder ?? "—"}
                   {r.soldVia != null && r.soldVia !== "LIVE_BID" && (
-                    <span className="text-black/40 dark:text-white/40"> (retained)</span>
+                    <span className="text-black/40 dark:text-solarized-base01"> (retained)</span>
                   )}
                 </td>
               </tr>

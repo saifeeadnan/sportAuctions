@@ -38,12 +38,12 @@ function CompletionStatus({
           {completeRunCount}/{totalRunCount} reached {minSquadSize}+ players
         </Badge>
         {isLoweredBar && (
-          <span className="text-xs text-black/60 dark:text-white/60">
+          <span className="text-xs text-black/60 dark:text-solarized-base0">
             {`Judged against a minimum of ${minSquadSize} players, not the full ${totalSlots}-player squad.`}
           </span>
         )}
         {!allComplete && (
-          <span className="text-xs text-black/60 dark:text-white/60">
+          <span className="text-xs text-black/60 dark:text-solarized-base0">
             {completeRunCount > 0
               ? "The scorecard below only reflects the completed runs."
               : "None completed — the scorecard below reflects the incomplete runs instead."}
@@ -51,7 +51,7 @@ function CompletionStatus({
         )}
       </div>
       {shortfall && (
-        <div className="text-sm text-black/70 dark:text-white/70 flex flex-col gap-1">
+        <div className="text-sm text-black/70 dark:text-solarized-base0 flex flex-col gap-1">
           <p>
             {`On average ${slots} slot${slots === 1 ? "" : "s"} short, across the ${shortfall.incompleteRunCount} run${
               shortfall.incompleteRunCount === 1 ? "" : "s"
@@ -86,16 +86,16 @@ function LikelihoodBar({ fraction, variant }: { fraction: number; variant: "succ
   const pct = Math.round(fraction * 100);
   return (
     <div className="flex items-center gap-2">
-      <div className="w-16 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden shrink-0">
+      <div className="w-16 h-1.5 rounded-full bg-black/10 dark:bg-solarized-base02 overflow-hidden shrink-0">
         <div className={`h-full rounded-full ${fillClass}`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="text-xs tabular-nums text-black/70 dark:text-white/70 w-8 text-right">{pct}%</span>
+      <span className="text-xs tabular-nums text-black/70 dark:text-solarized-base0 w-8 text-right">{pct}%</span>
     </div>
   );
 }
 
-const tableHead = "text-left border-b border-black/10 dark:border-white/10";
-const tableRow = "border-b border-black/5 dark:border-white/5 last:border-0";
+const tableHead = "text-left border-b border-black/10 dark:border-solarized-base01/30";
+const tableRow = "border-b border-black/5 dark:border-solarized-base01/20 last:border-0";
 
 export type SimulationPlanSummaryDisplay = {
   budgetTargets: { categoryName: string; targetAvgPrice: number }[];
@@ -136,7 +136,7 @@ function PlanSummary({ summary }: { summary: SimulationPlanSummaryDisplay }) {
       </summary>
       <div className="px-4 pb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="flex flex-col gap-1.5 min-w-0">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
+          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-solarized-base01">
             Budgets{hasBudgets ? ` (${summary.budgetTargets.length})` : ""}
           </h3>
           {hasBudgets ? (
@@ -144,25 +144,25 @@ function PlanSummary({ summary }: { summary: SimulationPlanSummaryDisplay }) {
               {summary.budgetTargets.map((b) => (
                 <li key={b.categoryName} className="flex items-center justify-between gap-2">
                   <span className="truncate">{b.categoryName}</span>
-                  <span className="tabular-nums text-black/70 dark:text-white/70 shrink-0">
+                  <span className="tabular-nums text-black/70 dark:text-solarized-base0 shrink-0">
                     {b.targetAvgPrice.toLocaleString()}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-black/50 dark:text-white/50">No budget targets set.</p>
+            <p className="text-sm text-black/50 dark:text-solarized-base01">No budget targets set.</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5 min-w-0">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">Wish list</h3>
+          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-solarized-base01">Wish list</h3>
           {hasWishlist ? (
             <div className="flex flex-col gap-1.5 text-sm max-h-40 overflow-y-auto">
               {summary.mustHaves.length > 0 && (
                 <p>
                   <Badge variant="info">Must-have ({summary.mustHaves.length})</Badge>{" "}
-                  <span className="text-black/70 dark:text-white/70">
+                  <span className="text-black/70 dark:text-solarized-base0">
                     {summary.mustHaves.map((m) => m.playerName).join(", ")}
                   </span>
                 </p>
@@ -170,19 +170,19 @@ function PlanSummary({ summary }: { summary: SimulationPlanSummaryDisplay }) {
               {summary.avoids.length > 0 && (
                 <p>
                   <Badge variant="neutral">Avoid ({summary.avoids.length})</Badge>{" "}
-                  <span className="text-black/70 dark:text-white/70">
+                  <span className="text-black/70 dark:text-solarized-base0">
                     {summary.avoids.map((a) => a.playerName).join(", ")}
                   </span>
                 </p>
               )}
             </div>
           ) : (
-            <p className="text-sm text-black/50 dark:text-white/50">No must-haves or avoids set.</p>
+            <p className="text-sm text-black/50 dark:text-solarized-base01">No must-haves or avoids set.</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5 min-w-0">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
+          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-solarized-base01">
             Predictions{hasPredictions ? ` (${summary.predictions.length})` : ""}
           </h3>
           {hasPredictions ? (
@@ -190,14 +190,14 @@ function PlanSummary({ summary }: { summary: SimulationPlanSummaryDisplay }) {
               {summary.predictions.map((p) => (
                 <li key={p.playerId} className="flex items-center justify-between gap-2">
                   <span className="truncate">{p.playerName}</span>
-                  <span className="text-black/70 dark:text-white/70 text-right shrink-0">
+                  <span className="text-black/70 dark:text-solarized-base0 text-right shrink-0">
                     {describePrediction(p)}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-black/50 dark:text-white/50">No predictions made.</p>
+            <p className="text-sm text-black/50 dark:text-solarized-base01">No predictions made.</p>
           )}
         </div>
       </div>
@@ -234,16 +234,16 @@ function Scorecard({ summary }: { summary: SimulationSummaryDisplay }) {
     <div className={`${card} p-4 flex flex-col gap-4`}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-medium">Strategy scorecard</h2>
-        <span className="text-xs text-black/50 dark:text-white/50">{summary.runCount} valid runs</span>
+        <span className="text-xs text-black/50 dark:text-solarized-base01">{summary.runCount} valid runs</span>
       </div>
 
-      <p className="text-sm text-black/70 dark:text-white/70">
+      <p className="text-sm text-black/70 dark:text-solarized-base0">
         Average budget left (savings): <span className="font-medium tabular-nums">{summary.budgetRemainingRange.avg.toFixed(0)}</span>
       </p>
 
       {summary.squadFrequencies.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">Most likely squad</h3>
+          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-solarized-base01">Most likely squad</h3>
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className={tableHead}>
@@ -255,7 +255,7 @@ function Scorecard({ summary }: { summary: SimulationSummaryDisplay }) {
               {summary.squadFrequencies.map((f) => (
                 <tr key={f.playerId} className={tableRow}>
                   <td className="py-1.5 pr-4">
-                    {f.playerName} <span className="text-black/50 dark:text-white/50">({f.categoryName})</span>
+                    {f.playerName} <span className="text-black/50 dark:text-solarized-base01">({f.categoryName})</span>
                   </td>
                   <td className="py-1.5">
                     <LikelihoodBar fraction={f.frequency} variant={f.frequency >= 0.5 ? "success" : "warning"} />
@@ -265,7 +265,7 @@ function Scorecard({ summary }: { summary: SimulationSummaryDisplay }) {
             </tbody>
           </table>
           {summary.mostFrequentSquad.players.length > 0 && (
-            <p className="text-xs text-black/50 dark:text-white/50">
+            <p className="text-xs text-black/50 dark:text-solarized-base01">
               Best-matching combination ({summary.mostFrequentSquad.matchingRunCount}/
               {summary.mostFrequentSquad.sampleRunCount} runs &gt;60% overlap):{" "}
               {summary.mostFrequentSquad.players.map((p) => p.playerName).join(", ")}
@@ -276,7 +276,7 @@ function Scorecard({ summary }: { summary: SimulationSummaryDisplay }) {
 
       {wishlistRows.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">Wishlist outcomes</h3>
+          <h3 className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-solarized-base01">Wishlist outcomes</h3>
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className={tableHead}>
@@ -312,7 +312,7 @@ function Scorecard({ summary }: { summary: SimulationSummaryDisplay }) {
 function RunDetail({ run }: { run: SimulationRunDisplay }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         {`${run.soldCount} player${run.soldCount === 1 ? "" : "s"} sold, ${run.unsoldCount} unsold in this run.`}
       </p>
       <RivalRostersPanel rosters={run.rosters} />
@@ -373,7 +373,7 @@ export function SimulationPanel({
       <PlanSummary summary={planSummary} />
 
       <div className="flex items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-black/70 dark:text-white/70">
+        <label className="flex items-center gap-2 text-sm text-black/70 dark:text-solarized-base0">
           Runs
           <input
             type="number"
@@ -391,7 +391,7 @@ export function SimulationPanel({
             className={`${inputClass} w-20`}
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-black/70 dark:text-white/70">
+        <label className="flex items-center gap-2 text-sm text-black/70 dark:text-solarized-base0">
           Min squad size
           <input
             type="number"
@@ -408,7 +408,7 @@ export function SimulationPanel({
         <button type="button" disabled={loading} onClick={handleRun} className={buttonSecondary}>
           {loading ? "Simulating…" : result ? "Run again" : "Run simulation"}
         </button>
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
       </div>
 
       {result && (
@@ -435,11 +435,11 @@ export function SimulationPanel({
                     title={run.complete ? "Roster filled" : "Roster did not fill"}
                   >
                     Run {i + 1}
-                    {!run.complete && <span className="text-amber-600 dark:text-amber-400"> ⚠</span>}
+                    {!run.complete && <span className="text-amber-600 dark:text-solarized-yellow"> ⚠</span>}
                   </button>
                 ))}
               </div>
-              <span className="text-xs text-black/50 dark:text-white/50">
+              <span className="text-xs text-black/50 dark:text-solarized-base01">
                 {result.runs.length} of the {result.summary.runCount} simulated runs behind the scorecard above
               </span>
             </div>

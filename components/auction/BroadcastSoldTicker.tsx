@@ -73,7 +73,7 @@ export function BroadcastSoldTicker({
   ];
 
   if (cards.every((c) => c.players.length === 0)) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No players resolved yet.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No players resolved yet.</p>;
   }
 
   const maxPlayersPerCard = Math.max(...cards.map((c) => c.players.length));
@@ -101,12 +101,12 @@ export function BroadcastSoldTicker({
                 src={`/api/teams/${c.teamId}/sponsor-image`}
                 alt=""
                 style={{ height: tier.logoSize, width: tier.logoSize }}
-                className="rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+                className="rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
               />
             ) : (
               <span
                 style={{ height: tier.logoSize, width: tier.logoSize }}
-                className="rounded bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 flex items-center justify-center text-3xl font-semibold text-black/30 dark:text-white/30 shrink-0"
+                className="rounded bg-black/5 dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 flex items-center justify-center text-3xl font-semibold text-black/30 dark:text-solarized-base01 shrink-0"
               >
                 {c.name.charAt(0).toUpperCase()}
               </span>
@@ -115,24 +115,24 @@ export function BroadcastSoldTicker({
             <p className={`${textSizeClass} font-semibold truncate`}>
               {c.name}{" "}
               {!c.isUnsold && (
-                <span className="text-black/50 dark:text-white/50 font-medium">
+                <span className="text-black/50 dark:text-solarized-base01 font-medium">
                   ({c.players.length}) Left : {c.budgetRemaining}
                 </span>
               )}
             </p>
             {c.players.length === 0 ? (
-              <p className="text-xs text-black/40 dark:text-white/40">—</p>
+              <p className="text-xs text-black/40 dark:text-solarized-base01">—</p>
             ) : (
               <ul className="flex flex-col gap-0.5">
                 {c.players.map((p) => (
                   <li key={p.id} className={`${textSizeClass} truncate`}>
                     {c.isUnsold ? (
-                      <span className="text-black/60 dark:text-white/60">{shortName(p.name)}</span>
+                      <span className="text-black/60 dark:text-solarized-base0">{shortName(p.name)}</span>
                     ) : (
                       <>
                         {shortName(p.name)}
                         {p.isCaptain && " (C)"}{" "}
-                        <span className="text-black/50 dark:text-white/50">({p.soldPrice})</span>
+                        <span className="text-black/50 dark:text-solarized-base01">({p.soldPrice})</span>
                       </>
                     )}
                   </li>

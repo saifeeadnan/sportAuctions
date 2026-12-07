@@ -35,7 +35,7 @@ export default async function FantasyTeamPage({
     if (eligibility.reason === "Auction not found") notFound();
     return (
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <p className="text-black/60 dark:text-white/60">{eligibility.reason}</p>
+        <p className="text-black/60 dark:text-solarized-base0">{eligibility.reason}</p>
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default async function FantasyTeamPage({
     const showMovement = hasPoints && previousUpload != null;
     standingsSection =
       standings.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No fantasy teams were submitted.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No fantasy teams were submitted.</p>
       ) : (
         <>
           {myStandings.length > 0 && (
@@ -78,7 +78,7 @@ export default async function FantasyTeamPage({
                     <>
                       <RankMovement delta={s.rankDelta} isNew={s.previousRank == null} />
                       {s.previousRank != null && (
-                        <span className="font-normal text-black/50 dark:text-white/50">
+                        <span className="font-normal text-black/50 dark:text-solarized-base01">
                           (was #{s.previousRank})
                         </span>
                       )}
@@ -111,13 +111,13 @@ export default async function FantasyTeamPage({
         tournamentName={auction.tournament.name}
         sponsors={sponsors}
       />
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         {auction.tournament.league.name} / {auction.tournament.name} / {auction.name}
         {!locked && (
           <>
             {" "}
             &middot; Editable until{" "}
-            <span className="font-bold text-amber-600 dark:text-amber-400">
+            <span className="font-bold text-amber-600 dark:text-solarized-yellow">
               {formatDateTime(effectiveLockDate)}
             </span>
             .
@@ -127,7 +127,7 @@ export default async function FantasyTeamPage({
       </p>
 
       {locked && myTeams.length === 0 && (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           You didn&apos;t save a fantasy team in time.
         </p>
       )}

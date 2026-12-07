@@ -29,7 +29,7 @@ export default async function TournamentRulesReaderPage({
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-lg font-semibold">{document.fileName}</h1>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-solarized-base01">
             Uploaded {document.uploadedAt.toDateString()}
           </p>
         </div>
@@ -42,11 +42,11 @@ export default async function TournamentRulesReaderPage({
         <iframe
           src={fileUrl}
           title={document.fileName}
-          className="flex-1 w-full rounded-xl border border-black/[0.08] dark:border-white/10 bg-white"
+          className="flex-1 w-full rounded-xl border border-black/[0.08] dark:border-solarized-base01/30 bg-white"
         />
       ) : (
-        <div className="flex-1 flex items-center justify-center rounded-xl border border-black/[0.08] dark:border-white/10">
-          <p className="text-sm text-black/60 dark:text-white/60">
+        <div className="flex-1 flex items-center justify-center rounded-xl border border-black/[0.08] dark:border-solarized-base01/30">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             This file type can&apos;t be previewed in the browser — use Download above to open it.
           </p>
         </div>

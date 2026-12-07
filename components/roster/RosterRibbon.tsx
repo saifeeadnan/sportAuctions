@@ -23,7 +23,7 @@ export function RosterRibbon({
   highlightId?: string | null;
 }) {
   if (players.length === 0) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No players confirmed yet.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No players confirmed yet.</p>;
   }
 
   return (
@@ -37,7 +37,7 @@ export function RosterRibbon({
               isHighlighted ? "ring-2 ring-indigo-500" : ""
             }`}
           >
-            <div className="w-full aspect-[3/4] bg-black/5 dark:bg-white/5 flex items-center justify-center overflow-hidden">
+            <div className="w-full aspect-[3/4] bg-black/5 dark:bg-solarized-base01/15 flex items-center justify-center overflow-hidden">
               {p.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -46,7 +46,7 @@ export function RosterRibbon({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-xs text-black/40 dark:text-white/40">No photo</span>
+                <span className="text-xs text-black/40 dark:text-solarized-base01">No photo</span>
               )}
             </div>
             <div className="p-2 flex flex-col gap-1">
@@ -58,9 +58,9 @@ export function RosterRibbon({
                 {isHighlighted && <Badge variant="info">You</Badge>}
                 {p.isCaptain && <Badge variant="warning">Captain</Badge>}
               </div>
-              <p className="text-sm text-black/70 dark:text-white/70">{p.soldPrice ?? "—"}</p>
+              <p className="text-sm text-black/70 dark:text-solarized-base0">{p.soldPrice ?? "—"}</p>
               {p.points != null && (
-                <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">
+                <p className="text-xs text-indigo-600 dark:text-solarized-blue font-medium">
                   {p.points} pts
                 </p>
               )}

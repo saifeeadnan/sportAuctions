@@ -80,7 +80,7 @@ export function SheetTabs({
       <div
         role="tablist"
         aria-label="Sheets"
-        className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] p-1"
+        className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg bg-black/[0.04] dark:bg-solarized-base02 p-1"
       >
         {tabs.map((name, i) => (
           <button

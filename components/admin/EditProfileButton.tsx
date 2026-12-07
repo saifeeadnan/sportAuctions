@@ -83,7 +83,7 @@ export function EditProfileButton({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
+          className="text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1"
         >
           Cancel
         </button>

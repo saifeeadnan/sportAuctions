@@ -31,7 +31,7 @@ export function CloseWindowButton() {
           router.back();
         }
       }}
-      className="text-sm underline underline-offset-2 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+      className="text-sm underline underline-offset-2 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
     >
       {isPopup ? "Close window" : "Back"}
     </button>

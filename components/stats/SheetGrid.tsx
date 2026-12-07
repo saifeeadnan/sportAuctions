@@ -27,7 +27,7 @@ export function SheetGrid({ sections }: { sections: SheetSection[] }) {
   const sectionsWithMatches = counts.filter((n) => n > 0).length;
 
   if (sections.length === 0) {
-    return <p className="text-sm text-black/50 dark:text-white/50">This sheet is empty.</p>;
+    return <p className="text-sm text-black/50 dark:text-solarized-base01">This sheet is empty.</p>;
   }
 
   // a sheet that is a single table scrolls inside its card; while finding, the sections without a match step aside
@@ -43,10 +43,10 @@ export function SheetGrid({ sections }: { sections: SheetSection[] }) {
           aria-label="Find in this sheet"
           placeholder="Find in this sheet"
           autoComplete="off"
-          className="w-full max-w-xs rounded-lg border border-black/15 dark:border-white/15 bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60"
+          className="w-full max-w-xs rounded-lg border border-black/15 dark:border-solarized-base01/40 bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60"
         />
         {finding && (
-          <p className="text-xs text-black/50 dark:text-white/50" aria-live="polite">
+          <p className="text-xs text-black/50 dark:text-solarized-base01" aria-live="polite">
             {total === 0
               ? "No match"
               : `${total.toLocaleString("en-US")} match${total === 1 ? "" : "es"}${sectionsWithMatches > 1 ? ` in ${sectionsWithMatches} tables` : ""}`}
@@ -56,7 +56,7 @@ export function SheetGrid({ sections }: { sections: SheetSection[] }) {
       </div>
 
       {finding && total === 0 ? (
-        <p className="text-sm text-black/60 dark:text-white/60">Nothing in this sheet contains “{find.trim()}”.</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">Nothing in this sheet contains “{find.trim()}”.</p>
       ) : (
         <div className="flex flex-col gap-6">
           {sections.map((section, i) => {
@@ -76,7 +76,7 @@ export function SheetGrid({ sections }: { sections: SheetSection[] }) {
             }
             const lines = finding ? section.lines.filter((line) => containsText(line, find)) : section.lines;
             return (
-              <div key={i} className="flex flex-col gap-1 text-sm text-black/70 dark:text-white/70 break-words [overflow-wrap:anywhere]">
+              <div key={i} className="flex flex-col gap-1 text-sm text-black/70 dark:text-solarized-base0 break-words [overflow-wrap:anywhere]">
                 {lines.map((line, j) => (
                   <p key={j}>
                     <Highlighted text={line} find={find} />

@@ -139,14 +139,14 @@ export function LiveAuctionView({
   return (
     <div className="flex flex-col gap-4">
       <SaleAnnouncement sale={lastSale} />
-      <p className="text-xs text-black/50 dark:text-white/50 flex items-center gap-2">
+      <p className="text-xs text-black/50 dark:text-solarized-base01 flex items-center gap-2">
         <Badge variant={connected ? "success" : "warning"}>{connected ? "Live" : "Connecting…"}</Badge>
         <span>auction status: {state.status}</span>
         <button
           type="button"
           onClick={() => router.refresh()}
           title="Pull in any roster edits (name, photo, rating…) made since this page loaded"
-          className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
+          className="underline underline-offset-2 hover:text-black dark:hover:text-solarized-base1 transition-colors"
         >
           Refresh
         </button>
@@ -161,16 +161,16 @@ export function LiveAuctionView({
                 <img
                   src={`/api/teams/${myTeam.teamId}/sponsor-image`}
                   alt={`${myTeam.teamName} sponsor`}
-                  className="h-10 w-10 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+                  className="h-10 w-10 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
                 />
               )}
               <p className="font-medium">{myTeam.teamName}</p>
-              <span className="text-sm text-black/60 dark:text-white/60">
-                Budget remaining <span className="font-semibold text-black dark:text-white">{myTeam.budgetRemaining}</span>
+              <span className="text-sm text-black/60 dark:text-solarized-base0">
+                Budget remaining <span className="font-semibold text-black dark:text-solarized-base1">{myTeam.budgetRemaining}</span>
               </span>
-              <span className="text-sm text-black/60 dark:text-white/60">
+              <span className="text-sm text-black/60 dark:text-solarized-base0">
                 Slots{" "}
-                <span className="font-semibold text-black dark:text-white">
+                <span className="font-semibold text-black dark:text-solarized-base1">
                   {myTeam.slotsFilled}/{myTeam.slotsTotal}
                 </span>
               </span>
@@ -201,7 +201,7 @@ export function LiveAuctionView({
                 </div>
               )}
               {visiblePool.length === 0 ? (
-                <p className="text-sm text-black/60 dark:text-white/60">
+                <p className="text-sm text-black/60 dark:text-solarized-base0">
                   No remaining players in this category.
                 </p>
               ) : (
@@ -209,13 +209,13 @@ export function LiveAuctionView({
                   {visiblePool.map((p) => (
                     <li
                       key={p.id}
-                      className="flex items-center justify-between gap-2 px-2 py-1 text-sm border-b border-black/5 dark:border-white/5 last:border-0"
+                      className="flex items-center justify-between gap-2 px-2 py-1 text-sm border-b border-black/5 dark:border-solarized-base01/20 last:border-0"
                     >
                       <span className="flex items-center gap-1.5 truncate">
                         <span className="truncate">{p.name}</span>
                         <PlayerStatusBadge status={p.status} />
                       </span>
-                      <span className="text-black/50 dark:text-white/50 shrink-0">{p.basePrice}</span>
+                      <span className="text-black/50 dark:text-solarized-base01 shrink-0">{p.basePrice}</span>
                     </li>
                   ))}
                 </ul>
@@ -237,9 +237,9 @@ export function LiveAuctionView({
                     <OnClockTimer player={onClock} totalSeconds={state.lotTimerSeconds} />
                     <CurrentBidLine player={onClock} />
                     {myMaxBid != null && (
-                      <p className="text-sm text-black/60 dark:text-white/60">
+                      <p className="text-sm text-black/60 dark:text-solarized-base0">
                         Max possible bid:{" "}
-                        <span className="font-medium text-black dark:text-white">
+                        <span className="font-medium text-black dark:text-solarized-base1">
                           {myMaxBid < Number(onClock.basePrice) ? "Cannot bid" : myMaxBid}
                         </span>
                         *
@@ -258,7 +258,7 @@ export function LiveAuctionView({
                       />
                     )}
                     {myMaxBid != null && (
-                      <p className="text-xs text-black/50 dark:text-white/50">
+                      <p className="text-xs text-black/50 dark:text-solarized-base01">
                         * Just an indicator based on the players currently available in the pool —
                         it can change as the auction progresses.
                       </p>
@@ -328,14 +328,14 @@ export function LiveAuctionView({
                 openAnalyticsV2DashboardWindow(myTeam.id);
               }
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-neutral-900 pl-4 pr-5 py-2 text-sm font-medium shadow-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.06] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-black/15 dark:border-solarized-base01/40 bg-white dark:bg-solarized-base03 pl-4 pr-5 py-2 text-sm font-medium shadow-lg hover:bg-black/[0.03] dark:hover:bg-solarized-base02 transition-colors"
           >
             Analytics v2 (beta) ↗
           </button>
           <button
             type="button"
             onClick={() => openAnalyticsDashboardWindow(myTeam.id)}
-            className="inline-flex items-center gap-2 rounded-full bg-indigo-600 dark:bg-indigo-500 text-white pl-4 pr-5 py-2.5 text-sm font-medium shadow-lg hover:bg-indigo-500 dark:hover:bg-indigo-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-indigo-600 dark:bg-solarized-blue text-white pl-4 pr-5 py-2.5 text-sm font-medium shadow-lg hover:bg-indigo-500 dark:hover:bg-solarized-blue/85 transition-colors"
           >
             {guidance && (
               <span

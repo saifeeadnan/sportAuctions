@@ -38,12 +38,12 @@ export default async function PickleballPublicPage({ params }: { params: Promise
           <img
             src={`/api/leagues/${event.leagueId}/logo`}
             alt={`${event.leagueName} logo`}
-            className="h-16 w-16 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+            className="h-16 w-16 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
           />
         )}
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold">{event.tournamentName}</h1>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             {event.leagueName}
             {event.publishedAt ? ` · Published ${formatDateTime(event.publishedAt)}` : ""}
           </p>

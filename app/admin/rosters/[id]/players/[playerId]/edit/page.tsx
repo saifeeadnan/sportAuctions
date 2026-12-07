@@ -77,7 +77,7 @@ export default async function EditPlayerPage({
               className="w-full h-full object-cover"
             />
           ) : (
-            <span className="text-xs text-black/40 dark:text-white/40">No photo</span>
+            <span className="text-xs text-black/40 dark:text-solarized-base01">No photo</span>
           )}
         </div>
       </div>

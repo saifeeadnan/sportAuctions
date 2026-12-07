@@ -25,7 +25,7 @@ export function EditScheduledStartAtForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+        className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
       >
         {initialValue ? "Edit start time" : "Set start time"}
       </button>
@@ -83,8 +83,8 @@ export function EditScheduledStartAtForm({
           Cancel
         </button>
       </div>
-      <p className="text-xs text-black/50 dark:text-white/50">Times are Eastern (ET).</p>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      <p className="text-xs text-black/50 dark:text-solarized-base01">Times are Eastern (ET).</p>
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

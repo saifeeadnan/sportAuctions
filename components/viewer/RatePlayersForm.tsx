@@ -90,11 +90,11 @@ export function RatePlayersForm({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={p.photoUrl} alt={p.name} className="h-8 w-8 rounded-full object-cover shrink-0" />
             ) : (
-              <span className="h-8 w-8 rounded-full bg-black/5 dark:bg-white/10 shrink-0" />
+              <span className="h-8 w-8 rounded-full bg-black/5 dark:bg-solarized-base01/30 shrink-0" />
             )}
             <span className="flex-1">
               {p.name}
-              {p.position && <span className="text-black/50 dark:text-white/50"> ({p.position})</span>}
+              {p.position && <span className="text-black/50 dark:text-solarized-base01"> ({p.position})</span>}
             </span>
             <select
               value={seeds.get(p.playerId) ?? ""}
@@ -117,14 +117,14 @@ export function RatePlayersForm({
         <button type="button" disabled={loading} onClick={handleSave} className={`${buttonPrimary} self-start`}>
           {loading ? "Saving…" : "Save ratings"}
         </button>
-        <span className="text-sm text-black/60 dark:text-white/60">
+        <span className="text-sm text-black/60 dark:text-solarized-base0">
           {ratedCount} of {players.length} rated
         </span>
       </div>
       {savedCount != null && (
-        <p className="text-sm text-emerald-600 dark:text-emerald-400">Saved {savedCount} rating(s).</p>
+        <p className="text-sm text-emerald-600 dark:text-solarized-green">Saved {savedCount} rating(s).</p>
       )}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

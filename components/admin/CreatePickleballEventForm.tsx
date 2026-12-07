@@ -39,7 +39,7 @@ export function CreatePickleballEventForm({
 
   if (completedAuctions.length === 0) {
     return (
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/50 dark:text-solarized-base01">
         No completed auction yet — a pickleball event&apos;s rosters come from one.
       </p>
     );
@@ -58,7 +58,7 @@ export function CreatePickleballEventForm({
       <button type="submit" disabled={busy || !auctionId} className={`${buttonPrimary} px-2 py-1 text-xs`}>
         {busy ? "Creating…" : "Create pickleball event"}
       </button>
-      {error && <span className="text-xs text-red-600 dark:text-red-400">{error}</span>}
+      {error && <span className="text-xs text-red-600 dark:text-solarized-red">{error}</span>}
     </form>
   );
 }

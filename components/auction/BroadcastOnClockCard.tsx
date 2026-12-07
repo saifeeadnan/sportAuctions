@@ -47,12 +47,12 @@ export function BroadcastOnClockCard({
 
       {player.currentBid ? (
         <div className="flex flex-col items-center gap-0.5">
-          <p className="text-4xl font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
+          <p className="text-4xl font-extrabold tabular-nums text-emerald-600 dark:text-solarized-green">
             {player.currentBid}
           </p>
-          <p className="text-base text-black/60 dark:text-white/60">
+          <p className="text-base text-black/60 dark:text-solarized-base0">
             by{" "}
-            <span className="font-semibold text-black dark:text-white">
+            <span className="font-semibold text-black dark:text-solarized-base1">
               {player.currentBidderTeamName}
             </span>
           </p>
@@ -60,7 +60,7 @@ export function BroadcastOnClockCard({
       ) : (
         <div className="flex flex-col items-center gap-0.5">
           <p className="text-4xl font-extrabold tabular-nums">{player.basePrice}</p>
-          <p className="text-base text-black/60 dark:text-white/60">Base price — no bids yet</p>
+          <p className="text-base text-black/60 dark:text-solarized-base0">Base price — no bids yet</p>
         </div>
       )}
 
@@ -68,12 +68,12 @@ export function BroadcastOnClockCard({
         <div className="w-full max-w-sm flex flex-col items-center gap-1.5">
           <span
             className={`text-2xl font-bold tabular-nums ${
-              timeUp ? "text-red-600 dark:text-red-400" : "text-black/80 dark:text-white/80"
+              timeUp ? "text-red-600 dark:text-solarized-red" : "text-black/80 dark:text-solarized-base1"
             }`}
           >
             {timeUp ? "Time's up" : `${secondsRemaining}s`}
           </span>
-          <div className="h-2 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-black/10 dark:bg-solarized-base01/30 overflow-hidden">
             <div
               className={`h-full rounded-full transition-[width] duration-500 ${
                 timeUp ? "bg-red-500" : "bg-emerald-500"

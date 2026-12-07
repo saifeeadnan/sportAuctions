@@ -64,9 +64,9 @@ export function SetupProgressBanner({
         <span className="text-sm font-medium">
           {doneCount} of {items.length} set up
         </span>
-        <div className="h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+        <div className="h-1.5 rounded-full bg-black/[0.06] dark:bg-solarized-base02 overflow-hidden">
           <div
-            className="h-full rounded-full bg-indigo-600 dark:bg-indigo-500 transition-[width]"
+            className="h-full rounded-full bg-indigo-600 dark:bg-solarized-blue transition-[width]"
             style={{ width: `${(doneCount / items.length) * 100}%` }}
           />
         </div>
@@ -80,7 +80,7 @@ export function SetupProgressBanner({
         type="button"
         onClick={dismiss}
         aria-label="Dismiss setup reminder"
-        className="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white text-lg leading-none px-1"
+        className="text-black/40 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1 text-lg leading-none px-1"
       >
         ×
       </button>

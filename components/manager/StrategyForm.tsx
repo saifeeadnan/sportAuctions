@@ -154,14 +154,14 @@ export function StrategyForm({
       {showBudgetTargets && (
         <section className="flex flex-col gap-2">
           <h4 className="text-sm font-medium">Budget target per category</h4>
-          <p className="text-xs text-black/50 dark:text-white/50">Saved automatically as you edit.</p>
+          <p className="text-xs text-black/50 dark:text-solarized-base01">Saved automatically as you edit.</p>
           <div className={`${card} p-4 flex flex-col gap-3`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {categories.map((cat) => (
                 <label key={cat.id} className="flex flex-col gap-1 text-sm">
                   <span>
                     {cat.name}{" "}
-                    <span className="text-xs text-black/50 dark:text-white/50">
+                    <span className="text-xs text-black/50 dark:text-solarized-base01">
                       (base {cat.basePrice.toLocaleString()})
                     </span>
                   </span>
@@ -177,20 +177,20 @@ export function StrategyForm({
                     className={inputClass}
                   />
                   {budgetErrors[cat.id] && (
-                    <p className="text-xs text-red-600 dark:text-red-400">{budgetErrors[cat.id]}</p>
+                    <p className="text-xs text-red-600 dark:text-solarized-red">{budgetErrors[cat.id]}</p>
                   )}
                 </label>
               ))}
             </div>
-            <div className="flex items-center justify-between text-sm pt-2 border-t border-black/[0.06] dark:border-white/10">
-              <span className="text-black/60 dark:text-white/60">
+            <div className="flex items-center justify-between text-sm pt-2 border-t border-black/[0.06] dark:border-solarized-base01/30">
+              <span className="text-black/60 dark:text-solarized-base0">
                 Target sum{" "}
-                <span className="font-medium text-black dark:text-white tabular-nums">
+                <span className="font-medium text-black dark:text-solarized-base1 tabular-nums">
                   {targetSum.toLocaleString()}
                 </span>
               </span>
               {remaining != null && (
-                <span className={remaining < 0 ? "text-red-600 dark:text-red-400 font-medium" : "text-black/60 dark:text-white/60"}>
+                <span className={remaining < 0 ? "text-red-600 dark:text-solarized-red font-medium" : "text-black/60 dark:text-solarized-base0"}>
                   {remaining < 0 ? "Over budget by " : "Remaining "}
                   <span className="tabular-nums font-medium">{Math.abs(remaining).toLocaleString()}</span>
                 </span>
@@ -202,7 +202,7 @@ export function StrategyForm({
 
       <section className="flex flex-col gap-2">
         <h4 className="text-sm font-medium">Must-have &amp; avoid players</h4>
-        <p className="text-xs text-black/60 dark:text-white/60">
+        <p className="text-xs text-black/60 dark:text-solarized-base0">
           Marked {mustHaveCount} must-have, {avoidCount} avoid. Saved automatically as you tap.
         </p>
 
@@ -228,11 +228,11 @@ export function StrategyForm({
               return (
                 <li
                   key={p.id}
-                  className="flex flex-col gap-1 text-sm px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors"
+                  className="flex flex-col gap-1 text-sm px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-solarized-base01/20 transition-colors"
                 >
                   <div className="flex items-center gap-2">
                     <span className="flex-1">{p.name}</span>
-                    <span className="text-black/60 dark:text-white/60 mr-2">base {p.basePrice}</span>
+                    <span className="text-black/60 dark:text-solarized-base0 mr-2">base {p.basePrice}</span>
                     <button
                       type="button"
                       onClick={() => togglePreference(p.id, "MUST_HAVE")}
@@ -240,7 +240,7 @@ export function StrategyForm({
                       className={`rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                         state === "MUST_HAVE"
                           ? "bg-emerald-600 text-white"
-                          : "bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+                          : "bg-black/[0.05] dark:bg-solarized-base02 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
                       }`}
                     >
                       Must-have
@@ -252,13 +252,13 @@ export function StrategyForm({
                       className={`rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                         state === "AVOID"
                           ? "bg-red-600 text-white"
-                          : "bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+                          : "bg-black/[0.05] dark:bg-solarized-base02 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
                       }`}
                     >
                       Avoid
                     </button>
                   </div>
-                  {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+                  {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
                 </li>
               );
             })}

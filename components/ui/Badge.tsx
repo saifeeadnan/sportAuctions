@@ -1,11 +1,11 @@
 type BadgeVariant = "neutral" | "info" | "warning" | "success" | "danger";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  neutral: "bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70",
-  info: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
-  warning: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  success: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  danger: "bg-red-500/10 text-red-700 dark:text-red-400",
+  neutral: "bg-black/5 dark:bg-solarized-base01/20 text-black/70 dark:text-solarized-base0",
+  info: "bg-indigo-500/10 text-indigo-700 dark:text-solarized-blue",
+  warning: "bg-amber-500/10 text-amber-700 dark:text-solarized-yellow",
+  success: "bg-emerald-500/10 text-emerald-700 dark:text-solarized-green",
+  danger: "bg-red-500/10 text-red-700 dark:text-solarized-red",
 };
 
 export function Badge({

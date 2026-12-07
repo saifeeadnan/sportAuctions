@@ -61,7 +61,7 @@ export function PhotoFocusTemplate({ player, visibleFields, photoWidth, photoHei
           {condensed.map((c, i) => (
             <span
               key={i}
-              className="rounded-md bg-black/[0.04] dark:bg-white/[0.06] px-2 py-1 text-[11px] text-black/70 dark:text-white/70"
+              className="rounded-md bg-black/[0.04] dark:bg-solarized-base02 px-2 py-1 text-[11px] text-black/70 dark:text-solarized-base0"
             >
               {c}
             </span>

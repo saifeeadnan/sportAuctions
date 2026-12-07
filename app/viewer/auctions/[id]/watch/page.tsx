@@ -42,7 +42,7 @@ export default async function WatchPage({
       />
       <h1 className="text-xl font-semibold mb-1">{state.name}</h1>
       <div className="mb-6">
-        <p className="text-sm text-black/60 dark:text-white/60">{state.tournamentName}</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">{state.tournamentName}</p>
         {rulesDocument && (
           <a
             href={`/tournaments/${auction.tournamentId}/rules`}

@@ -10,10 +10,10 @@ export function WizardProgress({ steps, currentStep }: { steps: string[]; curren
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
                   isCurrent
-                    ? "bg-indigo-600 dark:bg-indigo-500 text-white"
+                    ? "bg-indigo-600 dark:bg-solarized-blue text-white"
                     : isDone
-                      ? "bg-indigo-600/15 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"
-                      : "bg-black/[0.06] dark:bg-white/[0.08] text-black/50 dark:text-white/50"
+                      ? "bg-indigo-600/15 dark:bg-solarized-blue/20 text-indigo-700 dark:text-solarized-blue"
+                      : "bg-black/[0.06] dark:bg-solarized-base02 text-black/50 dark:text-solarized-base01"
                 }`}
               >
                 {i + 1}
@@ -21,15 +21,15 @@ export function WizardProgress({ steps, currentStep }: { steps: string[]; curren
               <span
                 className={`text-sm ${
                   isCurrent
-                    ? "font-medium text-black dark:text-white"
-                    : "text-black/50 dark:text-white/50"
+                    ? "font-medium text-black dark:text-solarized-base1"
+                    : "text-black/50 dark:text-solarized-base01"
                 }`}
               >
                 {label}
               </span>
             </div>
             {i < steps.length - 1 && (
-              <span className="h-px w-6 bg-black/10 dark:bg-white/10" aria-hidden />
+              <span className="h-px w-6 bg-black/10 dark:bg-solarized-base01/30" aria-hidden />
             )}
           </li>
         );

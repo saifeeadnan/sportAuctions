@@ -20,14 +20,14 @@ export function PointsUploadHistory({
     <section className="flex flex-col gap-2">
       <div>
         <h2 className="text-sm font-medium">Points uploads ({uploads.length})</h2>
-        <p className="text-xs text-black/50 dark:text-white/50">
+        <p className="text-xs text-black/50 dark:text-solarized-base01">
           Newest first. Standings reflect the newest upload; deleting it reverts to the one before.
         </p>
       </div>
       <div className={`${card} overflow-x-auto`}>
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="text-left border-b border-black/10 dark:border-white/10">
+            <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
               <th className="py-2 pl-4 pr-4">When</th>
               <th className="py-2 pr-4">Label</th>
               <th className="py-2 pr-4">By</th>
@@ -37,21 +37,21 @@ export function PointsUploadHistory({
           </thead>
           <tbody>
             {uploads.map((u, i) => (
-              <tr key={u.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+              <tr key={u.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                 <td className="py-2 pl-4 pr-4 whitespace-nowrap">
                   <span className="inline-flex items-center gap-2">
                     {formatDateTime(u.uploadedAt)}
                     {i === 0 && <Badge variant="success">Latest</Badge>}
                   </span>
                 </td>
-                <td className="py-2 pr-4">{u.label ?? <span className="text-black/40 dark:text-white/40">—</span>}</td>
+                <td className="py-2 pr-4">{u.label ?? <span className="text-black/40 dark:text-solarized-base01">—</span>}</td>
                 <td className="py-2 pr-4 whitespace-nowrap">
-                  {u.uploadedBy?.name ?? <span className="text-black/40 dark:text-white/40">—</span>}
+                  {u.uploadedBy?.name ?? <span className="text-black/40 dark:text-solarized-base01">—</span>}
                 </td>
                 <td className="py-2 pr-4 whitespace-nowrap" title={`${u.rowCount} CSV row(s) applied`}>
                   {u.playerCount}
                   {u.rowCount !== u.playerCount && (
-                    <span className="text-black/40 dark:text-white/40"> ({u.rowCount} in file)</span>
+                    <span className="text-black/40 dark:text-solarized-base01"> ({u.rowCount} in file)</span>
                   )}
                 </td>
                 <td className="py-2 pr-4">

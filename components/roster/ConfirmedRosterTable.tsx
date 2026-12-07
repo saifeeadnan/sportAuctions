@@ -49,7 +49,7 @@ export function ConfirmedRosterTable({
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
   if (players.length === 0) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No players confirmed yet.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No players confirmed yet.</p>;
   }
 
   function handleSort(field: SortField) {
@@ -70,7 +70,7 @@ export function ConfirmedRosterTable({
     <div className={`${card} overflow-x-auto`}>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/10 dark:border-white/10">
+          <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
             {COLUMNS.map((col, i) => (
               <th key={col.field} className={i === 0 ? "py-2 pl-4 pr-4" : "py-2 pr-4"}>
                 <button
@@ -80,7 +80,7 @@ export function ConfirmedRosterTable({
                 >
                   {col.label}
                   {sortField === col.field && (
-                    <span className="text-black/50 dark:text-white/50">
+                    <span className="text-black/50 dark:text-solarized-base01">
                       {sortDir === "asc" ? "▲" : "▼"}
                     </span>
                   )}
@@ -91,7 +91,7 @@ export function ConfirmedRosterTable({
         </thead>
         <tbody>
           {sorted.map((p) => (
-            <tr key={p.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+            <tr key={p.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
               <td className="py-2 pl-4 pr-4">
                 <div className="flex items-center gap-2">
                   {p.photoUrl ? (
@@ -104,7 +104,7 @@ export function ConfirmedRosterTable({
                     />
                   ) : (
                     <span
-                      className="rounded-full bg-black/5 dark:bg-white/10 shrink-0"
+                      className="rounded-full bg-black/5 dark:bg-solarized-base01/30 shrink-0"
                       style={{ height: photoSize, width: photoSize }}
                     />
                   )}

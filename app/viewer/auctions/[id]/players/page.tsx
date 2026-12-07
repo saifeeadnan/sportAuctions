@@ -32,7 +32,7 @@ export default async function UpcomingAuctionPlayersPage({
         <h1 className="text-xl font-semibold">{auction.name}</h1>
         <Badge variant="neutral">Not yet opened</Badge>
       </div>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-6">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-6">
         {auction.tournament.name} &middot; Preview of the player pool — bidding hasn&apos;t started,
         so nothing here is final yet.
       </p>

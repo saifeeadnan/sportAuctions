@@ -50,7 +50,7 @@ export function PickleballTeamSearch({
       </label>
 
       {noMatches ? (
-        <p className="text-sm text-black/60 dark:text-white/60">No team matches &quot;{search.trim()}&quot;.</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">No team matches &quot;{search.trim()}&quot;.</p>
       ) : (
         <PickleballResults matches={filteredMatches} />
       )}

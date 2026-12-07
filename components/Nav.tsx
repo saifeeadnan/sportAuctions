@@ -32,9 +32,9 @@ export async function Nav() {
 
   return (
     <NavVisibility>
-      <header className="border-b border-black/[0.08] dark:border-white/10 bg-white/80 dark:bg-black/40 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-black/[0.08] dark:border-solarized-base01/30 bg-white/80 dark:bg-solarized-base03/40 backdrop-blur-sm sticky top-0 z-10">
         <div className="mx-auto max-w-5xl flex items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-[#1B2430] dark:text-white">
+          <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-[#1B2430] dark:text-solarized-base1">
             <LogoMark className="h-6 w-6" />
             <span>LeagueForge</span>
           </Link>
@@ -49,12 +49,12 @@ export async function Nav() {
                     >
                       Switch view
                     </summary>
-                    <div className="absolute right-0 mt-1 w-40 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 shadow-lg py-1 z-20">
+                    <div className="absolute right-0 mt-1 w-40 rounded-lg border border-black/10 dark:border-solarized-base01/30 bg-white dark:bg-solarized-base03 shadow-lg py-1 z-20">
                       {sections.map((s) => (
                         <Link
                           key={s}
                           href={sectionHref(s)}
-                          className="block px-3 py-1.5 text-xs text-black/70 dark:text-white/70 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-black dark:hover:text-white transition-colors"
+                          className="block px-3 py-1.5 text-xs text-black/70 dark:text-solarized-base0 hover:bg-black/[0.04] dark:hover:bg-solarized-base02 hover:text-black dark:hover:text-solarized-base1 transition-colors"
                         >
                           {sectionLabel(s)}
                         </Link>
@@ -64,17 +64,17 @@ export async function Nav() {
                 )}
                 <Link
                   href="/profile"
-                  className="flex items-center gap-2 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1 transition-colors"
                 >
                   {photoSrc ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={photoSrc}
                       alt=""
-                      className="h-6 w-6 rounded-full object-cover bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 shrink-0"
+                      className="h-6 w-6 rounded-full object-cover bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 shrink-0"
                     />
                   ) : (
-                    <span className="h-6 w-6 rounded-full bg-black/10 dark:bg-white/15 flex items-center justify-center text-[10px] font-medium shrink-0">
+                    <span className="h-6 w-6 rounded-full bg-black/10 dark:bg-solarized-base01/35 flex items-center justify-center text-[10px] font-medium shrink-0">
                       {(displayName || "?").charAt(0).toUpperCase()}
                     </span>
                   )}

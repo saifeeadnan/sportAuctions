@@ -31,7 +31,7 @@ export default async function NewAuctionPage({
     return (
       <div>
         <h1 className="text-xl font-semibold mb-1">New auction</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           This league is read-only — no new auctions can be created.
         </p>
       </div>
@@ -42,7 +42,7 @@ export default async function NewAuctionPage({
     return (
       <div>
         <h1 className="text-xl font-semibold mb-1">New auction</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           {tournament.name} has no roster attached yet.{" "}
           <Link
             href={withLeagueParam(`/admin/tournaments/${tournament.id}`, leagueParam)}
@@ -59,7 +59,7 @@ export default async function NewAuctionPage({
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">New auction</h1>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-4">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-4">
         {tournament.name} &middot; roster: {tournament.roster.name}
       </p>
       <NewAuctionWizard

@@ -1,10 +1,11 @@
 // Creates the ONE "IPL 2027 Mini Auction" — a team's existing roster
 // (retentions + the 14 real Dec 2026 trades, ROSTER_PLAYERS) and the live
-// open-auction pool (OPEN_POOL_PLAYERS, 76 real registered players) are the
-// SAME squad, not two separate things, so both live in one Auction: the 26
-// ROSTER_PLAYERS are admin-assigned (SOLD) at this auction's start — same
-// real cost as before — and the 76 OPEN_POOL_PLAYERS are left AVAILABLE,
-// zero pre-sold, matching reality that the real event hasn't happened yet.
+// open-auction pool (OPEN_POOL_PLAYERS, the real final 282-player BCCI
+// auction register) are the SAME squad, not two separate things, so both
+// live in one Auction: ROSTER_PLAYERS are admin-assigned (SOLD) at this
+// auction's start — same real cost as before — and OPEN_POOL_PLAYERS are
+// left AVAILABLE, zero pre-sold, matching reality that the real event
+// hasn't happened yet.
 // This way a team's slotsFilled/budgetRemaining correctly account for the
 // players they already have before any live bidding starts.
 //
@@ -73,6 +74,24 @@ async function main() {
   }
   console.log(`Assigned ${ROSTER_PLAYERS.length} already-rostered real players to their current teams`);
   console.log(`Left ${OPEN_POOL_PLAYERS.length} real registered players AVAILABLE for live bidding`);
+
+  // Correct each team's budgetRemaining to its REAL reported remaining purse
+  // (REAL_REMAINING_PURSE_LAKH) instead of leaving it at whatever the flat
+  // TEAM_BUDGET minus roster-assignment spend worked out to — the two
+  // diverge a lot per team (e.g. GT's real 875L vs. the flat budget's much
+  // larger leftover), which is why managers were seeing purses that didn't
+  // match iplt20.com. A direct write rather than a service call: there's no
+  // per-team-absolute-budget service function today (updateAuctionTeamSettings
+  // only applies one uniform delta to every team at once) — this is a
+  // deliberate, temporary stand-in until a real "team-level budget
+  // adjustment" field/service exists to do this properly.
+  for (const team of TEAMS) {
+    const entry = entryBySlug.get(team.slug)!;
+    const real = REAL_REMAINING_PURSE_LAKH[team.slug];
+    if (real == null) continue;
+    await prisma.teamAuctionEntry.update({ where: { id: entry.id }, data: { budgetRemaining: real } });
+  }
+  console.log(`Corrected every team's budgetRemaining to its real reported remaining purse`);
 
   for (const entry of entries) {
     await setAnalyticsEnabled(entry.id, true, admin.id);

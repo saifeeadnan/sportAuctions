@@ -27,13 +27,13 @@ export default async function ManagerFantasyPage() {
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">Fantasy teams</h1>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-6">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-6">
         You&apos;re on the roster for these completed auctions — build a fantasy team using the
         real prices players sold for.
       </p>
 
       {fantasyEligibleAuctions.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           No completed auctions you&apos;re eligible for yet.
         </p>
       ) : (
@@ -48,7 +48,7 @@ export default async function ManagerFantasyPage() {
                 >
                   <span>
                     {a.name} &middot;{" "}
-                    <span className="text-black/60 dark:text-white/60">{a.tournament.name}</span>
+                    <span className="text-black/60 dark:text-solarized-base0">{a.tournament.name}</span>
                   </span>
                   <Badge variant={submitted ? "success" : "warning"}>
                     {submitted ? "Submitted" : "Build your team"}

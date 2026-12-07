@@ -31,7 +31,7 @@ type Tab = "live" | "strategy" | "predictions";
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
     <div className={`${card} px-4 py-3 flex flex-col gap-0.5`}>
-      <span className="text-xs uppercase tracking-wide text-black/50 dark:text-white/50">{label}</span>
+      <span className="text-xs uppercase tracking-wide text-black/50 dark:text-solarized-base01">{label}</span>
       <span className="text-2xl font-semibold tabular-nums">{value}</span>
     </div>
   );
@@ -140,19 +140,19 @@ export function AnalyticsDashboardPage({
     // `max-w-4xl px-4 py-8` wrapper — this page is meant to fill its own
     // popup window edge to edge, not sit inside the manager section's
     // normal content column.
-    <div className="fixed inset-0 flex flex-col bg-white dark:bg-neutral-950 text-black dark:text-white">
+    <div className="fixed inset-0 flex flex-col bg-white dark:bg-solarized-base03 text-black dark:text-solarized-base1">
       <div className="max-w-7xl w-full mx-auto px-8 py-6 flex flex-col gap-6 flex-1 min-h-0">
         <div className="flex items-center justify-between shrink-0">
           <div>
             <h1 className="text-xl font-semibold">Analytics dashboard</h1>
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               {state.name} &middot; {state.tournamentName} &middot; {connected ? "Live" : "Connecting…"}
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.close()}
-            className="text-sm underline underline-offset-2 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
+            className="text-sm underline underline-offset-2 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1"
           >
             Close window
           </button>
@@ -228,9 +228,9 @@ export function AnalyticsDashboardPage({
                       reason={guidance.reason}
                     />
                     {onClockPredictionTeamName && guidance.signal !== "SPOILER" && (
-                      <p className="text-xs text-black/60 dark:text-white/60">
+                      <p className="text-xs text-black/60 dark:text-solarized-base0">
                         Your prediction:{" "}
-                        <span className="font-medium text-black dark:text-white">
+                        <span className="font-medium text-black dark:text-solarized-base1">
                           {onClockPredictionTeamName}
                         </span>{" "}
                         might win this
@@ -242,7 +242,7 @@ export function AnalyticsDashboardPage({
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-black/50 dark:text-white/50">
+                  <p className="text-sm text-black/50 dark:text-solarized-base01">
                     No player is currently on the clock.
                   </p>
                 )}
@@ -267,7 +267,7 @@ export function AnalyticsDashboardPage({
                     </p>
                   </HelpTooltip>
                 </div>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Budget, reserve, and roster by category (highest base price first) — each cell is
                   sold count, with predicted-but-not-yet-sold in parentheses. Your team is
                   highlighted.
@@ -294,7 +294,7 @@ export function AnalyticsDashboardPage({
                     </p>
                   </HelpTooltip>
                 </div>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Real average price paid so far per category vs. the average your own predictions
                   assume for what&apos;s still to come.
                 </p>
@@ -319,7 +319,7 @@ export function AnalyticsDashboardPage({
                     </p>
                   </HelpTooltip>
                 </div>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Flags any team where your own predicted-win amounts add up to more than their
                   real remaining budget — a check on your predictions, not a comment on their
                   strategy.
@@ -334,7 +334,7 @@ export function AnalyticsDashboardPage({
               <section className="flex flex-col gap-3">
                 <div>
                   <h2 className="text-sm font-medium">Your strategy</h2>
-                  <p className="text-xs text-black/50 dark:text-white/50">
+                  <p className="text-xs text-black/50 dark:text-solarized-base01">
                     Adjust must-haves, avoids, and budget targets any time — changes apply
                     immediately to the guidance in the Live analytics tab, including for whichever
                     player is on the clock right now.
@@ -357,7 +357,7 @@ export function AnalyticsDashboardPage({
             <div className="flex flex-col gap-3 max-w-5xl">
               <div>
                 <h2 className="text-sm font-medium">Who wins each remaining player?</h2>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Your own private guesses, grouped by category — pick a team and, optionally, how
                   much you think they&apos;d pay. Combined with real sold-player data to build the
                   projected standings and each team&apos;s predicted reserve in the Live analytics tab.

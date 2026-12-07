@@ -22,12 +22,12 @@ export function OnClockTimer({
     <div className="w-full max-w-[200px] flex flex-col items-center gap-1">
       <span
         className={`text-lg font-semibold tabular-nums ${
-          timeUp ? "text-red-600 dark:text-red-400" : "text-black/80 dark:text-white/80"
+          timeUp ? "text-red-600 dark:text-solarized-red" : "text-black/80 dark:text-solarized-base1"
         }`}
       >
         {timeUp ? "Time's up" : `${secondsRemaining}s`}
       </span>
-      <div className="h-1.5 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-black/10 dark:bg-solarized-base01/30 overflow-hidden">
         <div
           className={`h-full rounded-full transition-[width] duration-500 ${
             timeUp ? "bg-red-500" : "bg-emerald-500"

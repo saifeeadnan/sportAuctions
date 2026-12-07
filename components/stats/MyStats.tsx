@@ -62,22 +62,22 @@ function PlayerPicker({ id, label, pick, players }: { id: string; label: string;
           value={pick.query}
           onChange={(e) => pick.type(e.target.value)}
           placeholder="Type a name"
-          className="rounded-lg border border-black/15 dark:border-white/15 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60"
+          className="rounded-lg border border-black/15 dark:border-solarized-base01/40 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60"
         />
       </div>
 
       {!typed && (
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Type a name to see that player&apos;s numbers from every sheet, laid out down the page. {players.toLocaleString("en-US")} players.
         </p>
       )}
       {typed && pick.matches.length === 0 && (
-        <p className="text-sm text-black/60 dark:text-white/60">No player found matching “{pick.query.trim()}”.</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">No player found matching “{pick.query.trim()}”.</p>
       )}
 
       {pick.matches.length > 1 && (
         <div className="flex flex-col gap-1">
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-solarized-base01">
             {pick.matches.length} players match{pick.shown ? "" : " — pick one"}:
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -89,8 +89,8 @@ function PlayerPicker({ id, label, pick, players }: { id: string; label: string;
                   aria-pressed={pick.shown === name}
                   className={`rounded-full border px-3 py-1 text-sm transition-colors ${
                     pick.shown === name
-                      ? "border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
-                      : "border-black/15 dark:border-white/15 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+                      ? "border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-solarized-blue"
+                      : "border-black/15 dark:border-solarized-base01/40 hover:bg-black/[0.04] dark:hover:bg-solarized-base02"
                   }`}
                 >
                   {name}
@@ -99,7 +99,7 @@ function PlayerPicker({ id, label, pick, players }: { id: string; label: string;
             ))}
           </ul>
           {pick.matches.length > MAX_SUGGESTIONS && (
-            <p className="text-xs text-black/50 dark:text-white/50">
+            <p className="text-xs text-black/50 dark:text-solarized-base01">
               and {pick.matches.length - MAX_SUGGESTIONS} more — type more of the name to narrow it down.
             </p>
           )}
@@ -114,7 +114,7 @@ function PlayerPicker({ id, label, pick, players }: { id: string; label: string;
 // ---------------------------------------------------------------------------
 
 const cellClass = "px-3 py-1.5 text-right align-top break-words [overflow-wrap:anywhere]";
-const rowClass = "border-b border-black/5 dark:border-white/5 last:border-0 even:bg-black/[0.045] dark:even:bg-white/[0.065]";
+const rowClass = "border-b border-black/5 dark:border-solarized-base01/20 last:border-0 even:bg-black/[0.045] dark:even:bg-white/[0.065]";
 const headingOf = (section: { sheet: string; title: string | null }) => (section.title ? `${section.sheet} — ${section.title}` : section.sheet);
 
 /** One table of a player's data, turned on its side: a row per field, a column per season (or lone value). */
@@ -134,7 +134,7 @@ function TransposedTable({ section }: { section: PlayerSection }) {
             ))}
           </colgroup>
           <thead>
-            <tr className="border-b border-black/10 dark:border-white/10">
+            <tr className="border-b border-black/10 dark:border-solarized-base01/30">
               <td />
               {section.columns.map((label, c) => (
                 <th key={c} scope="col" className={`${cellClass} py-2 font-semibold align-bottom`}>
@@ -188,28 +188,28 @@ function CompareTable({ section }: { section: CompareSection }) {
             ))}
           </colgroup>
           <thead>
-            <tr className={showLabels ? "" : "border-b border-black/10 dark:border-white/10"}>
+            <tr className={showLabels ? "" : "border-b border-black/10 dark:border-solarized-base01/30"}>
               <td />
               {players.map((group, i) => (
                 <th
                   key={i}
                   scope="colgroup"
                   colSpan={group.span}
-                  className={`${cellClass} py-2 font-semibold align-bottom ${i > 0 ? "border-l border-black/10 dark:border-white/10" : ""}`}
+                  className={`${cellClass} py-2 font-semibold align-bottom ${i > 0 ? "border-l border-black/10 dark:border-solarized-base01/30" : ""}`}
                 >
                   {group.player}
                 </th>
               ))}
             </tr>
             {showLabels && (
-              <tr className="border-b border-black/10 dark:border-white/10">
+              <tr className="border-b border-black/10 dark:border-solarized-base01/30">
                 <td />
                 {section.columns.map((col, c) => (
                   <th
                     key={c}
                     scope="col"
-                    className={`${cellClass} pt-0 pb-2 text-xs font-medium text-black/60 dark:text-white/60 ${
-                      c > 0 && section.columns[c - 1].player !== col.player ? "border-l border-black/10 dark:border-white/10" : ""
+                    className={`${cellClass} pt-0 pb-2 text-xs font-medium text-black/60 dark:text-solarized-base0 ${
+                      c > 0 && section.columns[c - 1].player !== col.player ? "border-l border-black/10 dark:border-solarized-base01/30" : ""
                     }`}
                   >
                     {col.label}
@@ -228,7 +228,7 @@ function CompareTable({ section }: { section: CompareSection }) {
                   <td
                     key={c}
                     className={`${cellClass} ${looksNumeric(value) ? "tabular-nums" : ""} ${
-                      c > 0 && section.columns[c - 1].player !== section.columns[c].player ? "border-l border-black/10 dark:border-white/10" : ""
+                      c > 0 && section.columns[c - 1].player !== section.columns[c].player ? "border-l border-black/10 dark:border-solarized-base01/30" : ""
                     }`}
                   >
                     {value}
@@ -361,9 +361,9 @@ export function MyStats({
             <h2 className="text-xl font-semibold">{lone}</h2>
             {sharePath && <ShareActions sharePath={sharePath} first={lone} second={null} />}
           </div>
-          {comparing && !nameB && <p className="text-sm text-black/60 dark:text-white/60">Pick a second player to compare with.</p>}
+          {comparing && !nameB && <p className="text-sm text-black/60 dark:text-solarized-base0">Pick a second player to compare with.</p>}
           {single.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">Nothing to show for this player.</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">Nothing to show for this player.</p>
           ) : (
             <Sections sections={single} render={(section) => <TransposedTable key={`${section.table}`} section={section} />} />
           )}
@@ -374,12 +374,12 @@ export function MyStats({
         <div className="flex flex-col gap-6" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">
-              {nameA} <span className="text-black/40 dark:text-white/40 font-normal">vs</span> {nameB}
+              {nameA} <span className="text-black/40 dark:text-solarized-base01 font-normal">vs</span> {nameB}
             </h2>
             {sharePath && <ShareActions sharePath={sharePath} first={nameA} second={nameB} />}
           </div>
           {compared.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">Neither player has anything to show.</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">Neither player has anything to show.</p>
           ) : (
             <Sections sections={compared} render={(section) => <CompareTable key={`${section.table}`} section={section} />} />
           )}

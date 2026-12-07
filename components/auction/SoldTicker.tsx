@@ -34,14 +34,14 @@ export function SoldTicker({
   const maxRows = Math.max(0, ...columnLists.map((list) => list.length));
 
   if (maxRows === 0) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No players resolved yet.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No players resolved yet.</p>;
   }
 
   return (
     <div className={`${card} overflow-x-auto`}>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/10 dark:border-white/10">
+          <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
             {columnNames.map((name, i) => (
               <th
                 key={name}
@@ -54,7 +54,7 @@ export function SoldTicker({
         </thead>
         <tbody>
           {Array.from({ length: maxRows }).map((_, rowIndex) => (
-            <tr key={rowIndex} className="border-b border-black/5 dark:border-white/5 last:border-0">
+            <tr key={rowIndex} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
               {columnLists.map((list, colIndex) => {
                 const player = list[rowIndex];
                 const isUnsoldColumn = colIndex === columnLists.length - 1;
@@ -65,12 +65,12 @@ export function SoldTicker({
                   >
                     {player ? (
                       isUnsoldColumn ? (
-                        <span className="text-black/60 dark:text-white/60">{player.name}</span>
+                        <span className="text-black/60 dark:text-solarized-base0">{player.name}</span>
                       ) : (
                         <span>
                           {player.name}
                           {player.isCaptain && " (C)"}{" "}
-                          <span className="text-black/50 dark:text-white/50">
+                          <span className="text-black/50 dark:text-solarized-base01">
                             ({player.soldPrice})
                           </span>
                         </span>

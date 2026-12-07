@@ -29,7 +29,7 @@ export function WishlistStatusBadge({
 }) {
   if (!hasItems) {
     return (
-      <p className="text-sm text-black/50 dark:text-white/50">
+      <p className="text-sm text-black/50 dark:text-solarized-base01">
         No must-have players set — mark some in Strategy to track their live status.
       </p>
     );
@@ -39,12 +39,12 @@ export function WishlistStatusBadge({
     <div className={`${card} px-4 py-3 flex items-center justify-between gap-3 flex-wrap`}>
       <div className="flex items-center gap-2">
         <Badge variant={STATUS_VARIANT[summary.status]}>{STATUS_LABEL[summary.status]}</Badge>
-        <span className="text-sm text-black/60 dark:text-white/60">
+        <span className="text-sm text-black/60 dark:text-solarized-base0">
           ~{Math.round(summary.totalEstimatedRemainingCost).toLocaleString()} estimated for what&apos;s
           still available
         </span>
       </div>
-      <span className="text-sm text-black/60 dark:text-white/60">
+      <span className="text-sm text-black/60 dark:text-solarized-base0">
         {summary.budgetRemaining.toLocaleString()} left
       </span>
     </div>

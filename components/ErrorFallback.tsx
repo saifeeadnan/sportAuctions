@@ -13,7 +13,7 @@ export function ErrorFallback({
       <p className="text-sm text-red-600 mb-6">{error.message}</p>
       <button
         onClick={reset}
-        className="rounded border border-black/20 dark:border-white/20 px-3 py-2 text-sm font-medium"
+        className="rounded border border-black/20 dark:border-solarized-base01/50 px-3 py-2 text-sm font-medium"
       >
         Try again
       </button>

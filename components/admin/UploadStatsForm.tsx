@@ -131,14 +131,14 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
           className={`text-sm ${inputClass}`}
         />
       </label>
-      {parsing && <p className="text-sm text-black/60 dark:text-white/60">Reading the file…</p>}
+      {parsing && <p className="text-sm text-black/60 dark:text-solarized-base0">Reading the file…</p>}
 
       {workbook && (
         <>
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-medium mb-1">
               Sheets to load{" "}
-              <span className="font-normal text-black/50 dark:text-white/50">
+              <span className="font-normal text-black/50 dark:text-solarized-base01">
                 — each becomes a tab, and every loaded sheet is public once you publish
               </span>
             </legend>
@@ -149,15 +149,15 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
               <button type="button" className="underline underline-offset-2" onClick={() => setPicked(new Set())}>
                 Select none
               </button>
-              <span className="text-black/50 dark:text-white/50">
+              <span className="text-black/50 dark:text-solarized-base01">
                 {picked.size} of {sheets.length} sheet{sheets.length === 1 ? "" : "s"} will be loaded
               </span>
             </div>
-            <ul className="flex flex-col divide-y divide-black/5 dark:divide-white/5 rounded-lg border border-black/10 dark:border-white/10">
+            <ul className="flex flex-col divide-y divide-black/5 dark:divide-white/5 rounded-lg border border-black/10 dark:border-solarized-base01/30">
               {sheets.map((s, i) => (
                 <li
                   key={s.name}
-                  className={`flex items-center gap-3 px-3 py-2 text-sm ${i === previewIndex ? "bg-black/[0.03] dark:bg-white/[0.05]" : ""}`}
+                  className={`flex items-center gap-3 px-3 py-2 text-sm ${i === previewIndex ? "bg-black/[0.03] dark:bg-solarized-base02" : ""}`}
                   onMouseEnter={() => !s.problem && setPreviewIndex(i)}
                 >
                   <label className="flex flex-1 min-w-0 items-center gap-3">
@@ -169,9 +169,9 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
                       onFocus={() => !s.problem && setPreviewIndex(i)}
                     />
                     <span className="truncate font-medium">{s.name}</span>
-                    {s.hidden && <span className="text-xs text-black/50 dark:text-white/50">(hidden in Excel)</span>}
+                    {s.hidden && <span className="text-xs text-black/50 dark:text-solarized-base01">(hidden in Excel)</span>}
                   </label>
-                  <span className="text-xs text-black/50 dark:text-white/50 whitespace-nowrap">
+                  <span className="text-xs text-black/50 dark:text-solarized-base01 whitespace-nowrap">
                     {s.problem ?? `${s.rowCount.toLocaleString("en-US")} rows × ${s.columnCount} columns`}
                   </span>
                 </li>
@@ -181,21 +181,21 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
 
           {preview && !preview.problem && (
             <div className="flex flex-col gap-1">
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-black/50 dark:text-solarized-base01">
                 Preview of “{preview.name}” — first {Math.min(PREVIEW_ROWS, preview.rowCount)} rows
               </p>
-              <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
+              <div className="overflow-hidden rounded-lg border border-black/10 dark:border-solarized-base01/30">
                 <table className="w-full table-fixed text-xs border-collapse">
                   <tbody>
                     {preview.display.slice(0, PREVIEW_ROWS).map((row, r) => (
-                      <tr key={r} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                      <tr key={r} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                         {row.slice(0, PREVIEW_COLUMNS).map((cell, c) => (
                           <td key={c} className="px-2 py-1 align-top break-words [overflow-wrap:anywhere]">
                             {cell === null ? "" : String(cell)}
                           </td>
                         ))}
                         {row.length > PREVIEW_COLUMNS && (
-                          <td className="w-6 px-1 py-1 text-black/40 dark:text-white/40" title={`${row.length - PREVIEW_COLUMNS} more columns`}>
+                          <td className="w-6 px-1 py-1 text-black/40 dark:text-solarized-base01" title={`${row.length - PREVIEW_COLUMNS} more columns`}>
                             …
                           </td>
                         )}
@@ -217,7 +217,7 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
               placeholder="e.g. 2022–2026 tournament statistics"
               className={inputClass}
             />
-            <span className="text-xs text-black/50 dark:text-white/50">
+            <span className="text-xs text-black/50 dark:text-solarized-base01">
               Shown under the league name on the public page. The original file is kept whole for your own
               download — only the ticked sheets are ever shown to anyone.
             </span>
@@ -225,8 +225,8 @@ export function UploadStatsForm({ leagueId }: { leagueId: string }) {
         </>
       )}
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {done && <p className="text-sm text-emerald-700 dark:text-emerald-400">{done}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
+      {done && <p className="text-sm text-emerald-700 dark:text-solarized-green">{done}</p>}
 
       <div className="flex items-center gap-2">
         <button type="submit" disabled={uploading || !workbook || picked.size === 0} className={buttonPrimary}>

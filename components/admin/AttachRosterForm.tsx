@@ -11,7 +11,7 @@ export function AttachRosterForm({
 }) {
   if (rosters.length === 0) {
     return (
-      <p className="text-sm text-black/60 dark:text-white/60 px-4 pb-4">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 px-4 pb-4">
         No rosters exist in this league yet — upload one from the Rosters page, then come back
         here to attach it.
       </p>

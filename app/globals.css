@@ -21,6 +21,29 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
+  /* Solarized (Ethan Schoonover's standard 16-color palette) — base tones +
+     accents, unmodified from the canonical values. Currently consumed only
+     by the Analytics v2 dashboard tree (components/manager/*) as a scoped
+     dark-theme pilot — see analyticsV2Theme.ts. Defined here so it's
+     available as real Tailwind utilities (bg-solarized-base03, etc.)
+     without duplicating hex values per-component. */
+  --color-solarized-base03: #002b36;
+  --color-solarized-base02: #073642;
+  --color-solarized-base01: #586e75;
+  --color-solarized-base00: #657b83;
+  --color-solarized-base0: #839496;
+  --color-solarized-base1: #93a1a1;
+  --color-solarized-base2: #eee8d5;
+  --color-solarized-base3: #fdf6e3;
+  --color-solarized-yellow: #b58900;
+  --color-solarized-orange: #cb4b16;
+  --color-solarized-red: #dc322f;
+  --color-solarized-magenta: #d33682;
+  --color-solarized-violet: #6c71c4;
+  --color-solarized-blue: #268bd2;
+  --color-solarized-cyan: #2aa198;
+  --color-solarized-green: #859900;
+
   /* Site-wide smaller type scale (every text-* utility shifts down one step
      from Tailwind's defaults: text-sm now renders at the old text-xs size,
      text-base at the old text-sm size, and so on) — denser, more
@@ -42,16 +65,20 @@
   --text-2xl--line-height: calc(1.75 / 1.25);
 }
 
+/* Solarized Dark's base03 (background) / base1 (primary text) — the same
+   tokens exposed as bg-solarized-… and text-solarized-… utilities above,
+   applied here as the page-wide default so untagged dark-mode surfaces/text
+   (body, anything that doesn't set its own color) match the rest of the sweep. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #002b36;
+    --foreground: #93a1a1;
   }
 }
 
 :root.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #002b36;
+  --foreground: #93a1a1;
 }
 
 body {
@@ -91,7 +118,7 @@ summary {
 }
 :root.dark thead th,
 :root.dark summary {
-  color: rgb(129 140 248 / 0.95); /* indigo-400 */
+  color: rgb(38 139 210 / 0.95); /* solarized blue */
 }
 
 /* Zebra-striped table body rows, site-wide, for readability on anything

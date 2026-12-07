@@ -22,7 +22,7 @@ export function Highlighted({ text, find }: { text: string; find: string }) {
     <>
       {splitOnMatch(text, find).map((part, i) =>
         part.hit ? (
-          <mark key={i} className="rounded-sm bg-amber-300/70 dark:bg-amber-400/40 text-inherit">
+          <mark key={i} className="rounded-sm bg-amber-300/70 dark:bg-solarized-yellow/40 text-inherit">
             {part.text}
           </mark>
         ) : (
@@ -34,7 +34,7 @@ export function Highlighted({ text, find }: { text: string; find: string }) {
 }
 
 const CONTROL =
-  "mt-1 block w-full min-w-0 rounded border border-black/15 dark:border-white/15 px-1 py-0.5 text-[11px] font-normal focus:outline-none focus:ring-1 focus:ring-indigo-500/50";
+  "mt-1 block w-full min-w-0 rounded border border-black/15 dark:border-solarized-base01/40 px-1 py-0.5 text-[11px] font-normal focus:outline-none focus:ring-1 focus:ring-indigo-500/50";
 
 const NO_HIDDEN: ReadonlySet<string> = new Set();
 
@@ -116,7 +116,7 @@ export function SheetTable({
     <section className="flex flex-col gap-2">
       {title && <h3 className="text-sm font-semibold">{title}</h3>}
       {visible.length === 0 ? (
-        <p className="text-sm text-black/60 dark:text-white/60">Every column of this table is hidden — choose some under Columns.</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">Every column of this table is hidden — choose some under Columns.</p>
       ) : (
         <div className={`${card} overflow-x-hidden ${scrollBody ? "max-h-[75vh] overflow-y-auto" : ""}`}>
           <table className={`w-full table-fixed border-collapse ${d.text}`}>
@@ -135,7 +135,7 @@ export function SheetTable({
                       key={c}
                       scope="col"
                       aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none"}
-                      className={`${scrollBody ? "sticky top-0 z-10" : ""} bg-white dark:bg-neutral-900 border-b border-black/10 dark:border-white/10 align-top font-semibold ${d.pad} ${
+                      className={`${scrollBody ? "sticky top-0 z-10" : ""} bg-white dark:bg-solarized-base03 border-b border-black/10 dark:border-solarized-base01/30 align-top font-semibold ${d.pad} ${
                         column.numeric ? "text-right" : "text-left"
                       }`}
                     >
@@ -143,13 +143,13 @@ export function SheetTable({
                         type="button"
                         onClick={() => cycleSort(c)}
                         title={`Sort by ${label(c)}`}
-                        className={`flex w-full items-start gap-1 font-semibold hover:text-indigo-600 dark:hover:text-indigo-300 ${
+                        className={`flex w-full items-start gap-1 font-semibold hover:text-indigo-600 dark:hover:text-solarized-blue ${
                           column.numeric ? "justify-end text-right" : "text-left"
                         }`}
                       >
                         {/* Wraps at spaces; a word wider than its column is clipped with an ellipsis (the full name is the button's tooltip). */}
                         <span className="min-w-0 overflow-hidden text-ellipsis">{header[c]}</span>
-                        <span aria-hidden className={`shrink-0 ${sorted ? "text-indigo-600 dark:text-indigo-300" : "opacity-30"}`}>
+                        <span aria-hidden className={`shrink-0 ${sorted ? "text-indigo-600 dark:text-solarized-blue" : "opacity-30"}`}>
                           {sorted === "asc" ? "▲" : sorted === "desc" ? "▼" : "↕"}
                         </span>
                       </button>
@@ -188,7 +188,7 @@ export function SheetTable({
               {shown.map((row, r) => (
                 <tr
                   key={r}
-                  className="border-b border-black/5 dark:border-white/5 last:border-0 even:bg-black/[0.045] dark:even:bg-white/[0.065]"
+                  className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0 even:bg-black/[0.045] dark:even:bg-white/[0.065]"
                 >
                   {visible.map((c) => (
                     <td
@@ -202,7 +202,7 @@ export function SheetTable({
               ))}
               {shown.length === 0 && (
                 <tr>
-                  <td colSpan={visible.length} className="px-3 py-6 text-center text-black/50 dark:text-white/50">
+                  <td colSpan={visible.length} className="px-3 py-6 text-center text-black/50 dark:text-solarized-base01">
                     No rows match the filters.
                   </td>
                 </tr>
@@ -211,7 +211,7 @@ export function SheetTable({
           </table>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-black/50 dark:text-white/50">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-black/50 dark:text-solarized-base01">
         <span aria-live="polite">
           {filtering ? `Showing ${shown.length.toLocaleString("en-US")} of ` : ""}
           {rows.length.toLocaleString("en-US")} row{rows.length === 1 ? "" : "s"}

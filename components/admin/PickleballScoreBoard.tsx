@@ -161,7 +161,7 @@ function GameRow({
       <div className="flex flex-wrap items-center gap-1.5">
         {pairSelect(team1Name, team1PairKey, setTeam1PairKey, team1Pairs)}
         {scoreInput(team1Name, team1Score, setTeam1Score)}
-        <span className="text-black/40 dark:text-white/40">–</span>
+        <span className="text-black/40 dark:text-solarized-base01">–</span>
         {scoreInput(team2Name, team2Score, setTeam2Score)}
         {pairSelect(team2Name, team2PairKey, setTeam2PairKey, team2Pairs)}
         <div className="ml-auto flex items-center gap-1.5">
@@ -175,8 +175,8 @@ function GameRow({
           </button>
         </div>
       </div>
-      {tied && <p className="text-xs text-red-600 dark:text-red-400">A game can&apos;t end in a tie</p>}
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {tied && <p className="text-xs text-red-600 dark:text-solarized-red">A game can&apos;t end in a tie</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }
@@ -216,18 +216,18 @@ function MatchCard({
         <span>
           {match.team1Name} vs {match.team2Name}
         </span>
-        <span className="text-xs text-black/50 dark:text-white/50">
+        <span className="text-xs text-black/50 dark:text-solarized-base01">
           {match.court ? `${match.court} · ` : ""}
           {scoredCount}/{match.games.length} scored
         </span>
       </summary>
       <div className="mt-2 flex flex-col gap-1.5">
-        <p className="text-xs text-black/40 dark:text-white/40">
+        <p className="text-xs text-black/40 dark:text-solarized-base01">
           Score is optional — save the players now and add it once the game finishes.
         </p>
         {match.games.map((g) => (
           <div key={g.id} className="flex items-start gap-2">
-            <span className="text-xs text-black/40 dark:text-white/40 w-4 pt-1.5 shrink-0">{g.gameNumber}</span>
+            <span className="text-xs text-black/40 dark:text-solarized-base01 w-4 pt-1.5 shrink-0">{g.gameNumber}</span>
             <GameRow
               // Remounts (resetting GameRow's local edit state to the
               // server's latest values) only when what's actually persisted
@@ -283,7 +283,7 @@ export function PickleballScoreBoard({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-xs text-black/50 dark:text-white/50">{connected ? "Live" : "Connecting…"}</p>
+      <p className="text-xs text-black/50 dark:text-solarized-base01">{connected ? "Live" : "Connecting…"}</p>
 
       {groups.length > 1 && (
         <div role="tablist" aria-label="Groups" className={tabsTrack}>

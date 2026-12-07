@@ -40,7 +40,7 @@ export function AddPlayerToAuctionForm({
 
   if (players.length === 0) {
     return (
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         Every player in this tournament&apos;s roster is already in the auction&apos;s pool.
       </p>
     );
@@ -71,7 +71,7 @@ export function AddPlayerToAuctionForm({
         </select>
       </label>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
       <button type="submit" disabled={loading || !playerId || !categoryId} className={`${buttonPrimary} self-start`}>
         {loading ? "Adding…" : "Add to auction pool"}

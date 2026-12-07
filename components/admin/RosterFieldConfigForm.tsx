@@ -52,7 +52,7 @@ export function RosterFieldConfigForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-fit text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
+        className="w-fit text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1 transition-colors"
       >
         Roster template ({summary})
       </button>
@@ -74,7 +74,7 @@ export function RosterFieldConfigForm({
 
   return (
     <div className="flex flex-col gap-2 mt-2 mb-1 max-w-sm">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         Choose which roster fields must be filled in on every upload for this league. Applies to
         the downloadable template and CSV imports.
       </p>
@@ -122,7 +122,7 @@ export function RosterFieldConfigForm({
           Cancel
         </button>
       </div>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

@@ -49,14 +49,14 @@ export default async function FantasyTeamsPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 flex flex-col gap-6">
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         {auction.tournament.name} / {auction.name} / Fantasy teams &middot; {standings.length} submitted
       </p>
 
       <div className="flex items-center gap-2 text-sm">
-        <span className="text-black/60 dark:text-white/60">
+        <span className="text-black/60 dark:text-solarized-base0">
           Picks lock{" "}
-          <span className="font-bold text-amber-600 dark:text-amber-400">
+          <span className="font-bold text-amber-600 dark:text-solarized-yellow">
             {formatDateTime(effectiveLockDate)}
           </span>
           {auction.fantasyLockDate == null && " (tournament start date)"}
@@ -85,7 +85,7 @@ export default async function FantasyTeamsPage({
       <PointsUploadHistory auctionId={auction.id} uploads={uploads} />
 
       {standings.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           No fantasy teams have been submitted for this auction yet.
         </p>
       ) : (

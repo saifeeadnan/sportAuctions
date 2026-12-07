@@ -79,14 +79,14 @@ export function CorrectSoldPriceRow({
     return (
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm">
-          {playerName} <span className="text-black/50 dark:text-white/50">&middot; {teamName}</span>
+          {playerName} <span className="text-black/50 dark:text-solarized-base01">&middot; {teamName}</span>
         </span>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-black/60 dark:text-white/60">{currentPrice}</span>
+          <span className="text-sm text-black/60 dark:text-solarized-base0">{currentPrice}</span>
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+            className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
           >
             Edit
           </button>
@@ -99,7 +99,7 @@ export function CorrectSoldPriceRow({
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm">
-          {playerName} <span className="text-black/50 dark:text-white/50">&middot; {teamName}</span>
+          {playerName} <span className="text-black/50 dark:text-solarized-base01">&middot; {teamName}</span>
         </span>
         <div className="flex items-center gap-2">
           <input
@@ -131,7 +131,7 @@ export function CorrectSoldPriceRow({
 
       {confirmation && (
         <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 flex flex-col gap-2">
-          <p className="text-xs text-amber-700 dark:text-amber-400">
+          <p className="text-xs text-amber-700 dark:text-solarized-yellow">
             This would put <span className="font-semibold">{confirmation.teamName}</span> over its
             current budget of {confirmation.currentBudget}. Raise the auction&apos;s team budget to:
           </p>
@@ -159,7 +159,7 @@ export function CorrectSoldPriceRow({
         </div>
       )}
 
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

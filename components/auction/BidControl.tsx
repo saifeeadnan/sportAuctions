@@ -56,17 +56,17 @@ export function BidControl({
 
   if (isLeading) {
     return (
-      <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
+      <p className="text-sm text-emerald-600 dark:text-solarized-green font-medium">
         You&apos;re the highest bidder.
       </p>
     );
   }
   if (noRoom) {
-    return <p className="text-sm text-black/50 dark:text-white/50">Your squad is full.</p>;
+    return <p className="text-sm text-black/50 dark:text-solarized-base01">Your squad is full.</p>;
   }
   if (increment == null) {
     return (
-      <p className="text-sm text-black/50 dark:text-white/50">
+      <p className="text-sm text-black/50 dark:text-solarized-base01">
         Ask the auctioneer to set a bid increment for this category before bidding.
       </p>
     );
@@ -75,7 +75,7 @@ export function BidControl({
   return (
     <div className="flex flex-col gap-2">
       {atCategoryCap && (
-        <p className="text-xs text-amber-600 dark:text-amber-400">
+        <p className="text-xs text-amber-600 dark:text-solarized-yellow">
           Your squad already has {categoryCount}/{categoryCap} {player.categoryName} players.
         </p>
       )}
@@ -92,11 +92,11 @@ export function BidControl({
             : `Bid ${formatAmount(minNext)}`}
       </button>
       {quickBidExceedsMax && (
-        <p className="text-xs text-amber-600 dark:text-amber-400">
+        <p className="text-xs text-amber-600 dark:text-solarized-yellow">
           That would exceed your max possible bid.
         </p>
       )}
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

@@ -10,7 +10,7 @@ export function RivalAffordabilityPanel({
 }) {
   if (warnings.length === 0) {
     return (
-      <p className="text-sm text-black/50 dark:text-white/50">
+      <p className="text-sm text-black/50 dark:text-solarized-base01">
         No conflicts — your predictions fit within each team&apos;s remaining budget.
       </p>
     );
@@ -28,7 +28,7 @@ export function RivalAffordabilityPanel({
             <span className="font-medium">{w.predictedTotal.toLocaleString()}</span>, but they only
             have <span className="font-medium">{w.budgetRemaining.toLocaleString()}</span> left.
           </p>
-          <p className="text-xs text-black/60 dark:text-white/60 mt-1">
+          <p className="text-xs text-black/60 dark:text-solarized-base0 mt-1">
             Over by {w.overBy.toLocaleString()} — some of these predictions can&apos;t all come true
             at those prices.
           </p>

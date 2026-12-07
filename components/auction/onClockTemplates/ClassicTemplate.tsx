@@ -27,7 +27,7 @@ export function ClassicTemplate({ player, visibleFields, photoWidth, photoHeight
             <img
               src={player.photoUrl}
               alt={player.name}
-              className="rounded-lg object-cover bg-black/5 dark:bg-white/5 shadow-sm"
+              className="rounded-lg object-cover bg-black/5 dark:bg-solarized-base01/15 shadow-sm"
               style={{ width: photoWidth, height: photoHeight }}
             />
           ) : (
@@ -48,23 +48,23 @@ export function ClassicTemplate({ player, visibleFields, photoWidth, photoHeight
           </span>
         </div>
 
-        <p className="text-sm text-black/60 dark:text-white/60">Base price {player.basePrice}</p>
+        <p className="text-sm text-black/60 dark:text-solarized-base0">Base price {player.basePrice}</p>
 
-        <span className="inline-flex items-center rounded-full bg-black/5 dark:bg-white/10 px-2.5 py-1 text-xs font-medium text-black/70 dark:text-white/70">
+        <span className="inline-flex items-center rounded-full bg-black/5 dark:bg-solarized-base01/30 px-2.5 py-1 text-xs font-medium text-black/70 dark:text-solarized-base0">
           {player.bidCount === 0
             ? "No bids yet"
             : `${player.bidCount} bid${player.bidCount === 1 ? "" : "s"} placed`}
         </span>
 
         {extraFields.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-1.5 pt-2 mt-1 border-t border-black/5 dark:border-white/10 w-full">
+          <div className="flex flex-wrap justify-center gap-1.5 pt-2 mt-1 border-t border-black/5 dark:border-solarized-base01/30 w-full">
             {extraFields.map((key) => {
               const value = fieldValue(player, key);
               if (value == null) return null;
               return (
                 <span
                   key={key}
-                  className="rounded-md bg-black/[0.04] dark:bg-white/[0.06] px-2 py-1 text-[11px] text-black/70 dark:text-white/70"
+                  className="rounded-md bg-black/[0.04] dark:bg-solarized-base02 px-2 py-1 text-[11px] text-black/70 dark:text-solarized-base0"
                 >
                   {value}
                 </span>

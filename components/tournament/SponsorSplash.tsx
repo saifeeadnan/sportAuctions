@@ -87,7 +87,7 @@ export function SponsorSplash({
       <div className={`${card} max-w-lg w-full p-6 flex flex-col items-center gap-4 text-center`}>
         <div className="flex flex-col gap-1">
           <p className="text-lg font-semibold">Thank you to our sponsors</p>
-          <p className="text-sm text-black/60 dark:text-white/60">{tournamentName}</p>
+          <p className="text-sm text-black/60 dark:text-solarized-base0">{tournamentName}</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full">
           {sponsors.map((sponsor) => (
@@ -96,7 +96,7 @@ export function SponsorSplash({
               <img
                 src={sponsor.logoUrl ?? `/api/tournament-sponsors/${sponsor.id}`}
                 alt={sponsor.name}
-                className={`${TIER_LOGO_SIZE[sponsor.tier]} rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1`}
+                className={`${TIER_LOGO_SIZE[sponsor.tier]} rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1`}
               />
               <span className="text-xs text-center max-w-full truncate" title={sponsor.name}>
                 {sponsor.name}

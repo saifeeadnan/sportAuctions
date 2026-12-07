@@ -27,12 +27,12 @@ export default async function AdminFantasyTeamsIndexPage({
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">Fantasy teams</h1>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-6">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-6">
         Completed auctions — pick one to view or manage its submitted fantasy teams.
       </p>
 
       {auctions.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No completed auctions yet.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No completed auctions yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {auctions.map((a) => (
@@ -43,7 +43,7 @@ export default async function AdminFantasyTeamsIndexPage({
               >
                 <span>
                   {a.name}{" "}
-                  <span className="text-black/50 dark:text-white/50">
+                  <span className="text-black/50 dark:text-solarized-base01">
                     ({a.tournament.name})
                   </span>
                 </span>

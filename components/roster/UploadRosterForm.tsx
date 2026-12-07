@@ -131,9 +131,9 @@ export function UploadRosterForm({
               Download template
             </a>
           ) : (
-            <span className="text-black/40 dark:text-white/40">Download template</span>
+            <span className="text-black/40 dark:text-solarized-base01">Download template</span>
           )}
-          <span className="text-black/50 dark:text-white/50">
+          <span className="text-black/50 dark:text-solarized-base01">
             {" "}
             — fields marked * are required for this league.
           </span>
@@ -181,7 +181,7 @@ export function UploadRosterForm({
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="text-left border-b border-black/10 dark:border-white/10">
+                  <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                     <th className="py-2 pr-4 whitespace-nowrap">Name</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Position</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Age</th>
@@ -197,7 +197,7 @@ export function UploadRosterForm({
                 </thead>
                 <tbody>
                   {preview.sample.map((row, i) => (
-                    <tr key={i} className="border-b border-black/5 dark:border-white/5">
+                    <tr key={i} className="border-b border-black/5 dark:border-solarized-base01/20">
                       <td className="py-2 pr-4 whitespace-nowrap">{String(row.name ?? "")}</td>
                       <td className="py-2 pr-4 whitespace-nowrap">{String(row.position ?? "—")}</td>
                       <td className="py-2 pr-4 whitespace-nowrap">{String(row.age ?? "—")}</td>

@@ -80,7 +80,7 @@ function StatStrip({ stats }: { stats: PlatformStats }) {
           <p className="text-3xl sm:text-4xl font-bold tracking-tight">
             {item.value.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs sm:text-sm text-black/60 dark:text-white/60">{item.label}</p>
+          <p className="mt-1 text-xs sm:text-sm text-black/60 dark:text-solarized-base0">{item.label}</p>
         </div>
       ))}
     </div>
@@ -121,8 +121,8 @@ export function LandingHero({ stats }: { stats: PlatformStats }) {
 
       <div className="mx-auto max-w-5xl px-4 pt-20 pb-24 sm:pt-28 sm:pb-32">
         <div className="text-center">
-          <LogoMark className="h-16 w-16 sm:h-20 sm:w-20 mx-auto mb-6 text-black dark:text-white" />
-          <span className="inline-flex items-center rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+          <LogoMark className="h-16 w-16 sm:h-20 sm:w-20 mx-auto mb-6 text-black dark:text-solarized-base1" />
+          <span className="inline-flex items-center rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-solarized-blue">
             Draft &middot; bid &middot; win — all in one place
           </span>
           <h1 className="mt-5 text-4xl sm:text-6xl font-bold tracking-tight">
@@ -131,7 +131,7 @@ export function LandingHero({ stats }: { stats: PlatformStats }) {
               Forge
             </span>
           </h1>
-          <p className="mt-5 text-lg text-black/60 dark:text-white/60 max-w-2xl mx-auto">
+          <p className="mt-5 text-lg text-black/60 dark:text-solarized-base0 max-w-2xl mx-auto">
             Upload rosters, run pre-auction drafts, and bid live — with budgets, squad slots, and
             team strength tracked automatically for every team.
           </p>
@@ -147,7 +147,7 @@ export function LandingHero({ stats }: { stats: PlatformStats }) {
         <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <div key={f.title} className={`${card} p-5`}>
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-solarized-blue mb-3">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -160,14 +160,14 @@ export function LandingHero({ stats }: { stats: PlatformStats }) {
                 </svg>
               </div>
               <h2 className="font-medium mb-1">{f.title}</h2>
-              <p className="text-sm text-black/60 dark:text-white/60">{f.description}</p>
+              <p className="text-sm text-black/60 dark:text-solarized-base0">{f.description}</p>
             </div>
           ))}
         </div>
 
-        <p className="mt-16 text-center text-xs text-black/50 dark:text-white/50">
+        <p className="mt-16 text-center text-xs text-black/50 dark:text-solarized-base01">
           Questions?{" "}
-          <a href="mailto:sales@myleagueforge.com" className="underline underline-offset-2 hover:text-black/70 dark:hover:text-white/70">
+          <a href="mailto:sales@myleagueforge.com" className="underline underline-offset-2 hover:text-black/70 dark:hover:text-solarized-base0">
             sales@myleagueforge.com
           </a>
         </p>

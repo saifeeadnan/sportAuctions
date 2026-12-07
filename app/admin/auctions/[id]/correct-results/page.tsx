@@ -49,14 +49,14 @@ export default async function CorrectResultsPage({
     <div className="mx-auto max-w-3xl px-4 py-8 flex flex-col gap-8">
       <div>
         <h1 className="text-xl font-semibold mb-1">{auction.name} — correct results</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           {auction.tournament.name} &middot; fixes here cascade into team budgets and any fantasy
           team that picked the affected player.
         </p>
       </div>
 
       {readOnly ? (
-        <p className="text-sm text-black/40 dark:text-white/40">
+        <p className="text-sm text-black/40 dark:text-solarized-base01">
           This league is read-only — corrections can&apos;t be made.
         </p>
       ) : (
@@ -64,7 +64,7 @@ export default async function CorrectResultsPage({
           <section>
             <h2 className="text-lg font-medium mb-2">Sold prices</h2>
             {auction.auctionPlayers.length === 0 ? (
-              <p className="text-sm text-black/60 dark:text-white/60">No players were sold.</p>
+              <p className="text-sm text-black/60 dark:text-solarized-base0">No players were sold.</p>
             ) : (
               <div className={`${card} divide-y divide-black/[0.08] dark:divide-white/10`}>
                 {auction.auctionPlayers.map((ap) => (

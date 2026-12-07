@@ -28,12 +28,12 @@ export default async function AllTeamRostersPage({ params }: { params: Promise<{
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-xl font-semibold mb-1">
-          <span className="text-black/50 dark:text-white/50 font-normal">
+          <span className="text-black/50 dark:text-solarized-base01 font-normal">
             {grid.leagueName} / {grid.tournamentName} /{" "}
           </span>
           {grid.auctionName}
         </h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Final rosters for all {grid.teams.length} teams
         </p>
       </div>

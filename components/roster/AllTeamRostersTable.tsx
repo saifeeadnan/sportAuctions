@@ -8,7 +8,7 @@ import { teamRosterGridRowCount, type TeamRosterGrid } from "@/lib/teamRosterGri
  * squeezing names onto several lines. */
 export function AllTeamRostersTable({ grid }: { grid: TeamRosterGrid }) {
   if (grid.teams.length === 0) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No teams took part in this auction.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No teams took part in this auction.</p>;
   }
 
   const rowCount = teamRosterGridRowCount(grid);
@@ -17,7 +17,7 @@ export function AllTeamRostersTable({ grid }: { grid: TeamRosterGrid }) {
     <div className={`${card} overflow-x-auto`}>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/10 dark:border-white/10">
+          <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
             <th className="py-2 pl-4 pr-2 w-10">#</th>
             {grid.teams.map((team) => (
               <th key={team.entryId} className="py-2 pr-4 min-w-[10rem] align-bottom">
@@ -29,8 +29,8 @@ export function AllTeamRostersTable({ grid }: { grid: TeamRosterGrid }) {
         </thead>
         <tbody>
           {Array.from({ length: rowCount }, (_, i) => (
-            <tr key={i} className="border-b border-black/5 dark:border-white/5 last:border-0 align-top">
-              <td className="py-2 pl-4 pr-2 text-black/50 dark:text-white/50">{i + 1}</td>
+            <tr key={i} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0 align-top">
+              <td className="py-2 pl-4 pr-2 text-black/50 dark:text-solarized-base01">{i + 1}</td>
               {grid.teams.map((team) => {
                 const member = team.members[i];
                 return (
@@ -38,7 +38,7 @@ export function AllTeamRostersTable({ grid }: { grid: TeamRosterGrid }) {
                     {member && (
                       <>
                         {member.name}{" "}
-                        <span className="text-xs text-black/50 dark:text-white/50">{member.categoryName}</span>
+                        <span className="text-xs text-black/50 dark:text-solarized-base01">{member.categoryName}</span>
                       </>
                     )}
                   </td>

@@ -16,11 +16,11 @@ export function PickleballStandings({
   matches?: PickleballMatchView[];
 }) {
   const groups = [...new Set(standings.map((r) => r.group))];
-  if (groups.length === 0) return <p className="text-sm text-black/60 dark:text-white/60">No teams yet.</p>;
+  if (groups.length === 0) return <p className="text-sm text-black/60 dark:text-solarized-base0">No teams yet.</p>;
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/50 dark:text-solarized-base01">
         Ranked by match wins, then games won, then point differential.
       </p>
       {groups.map((group) => {
@@ -31,7 +31,7 @@ export function PickleballStandings({
             <h3 className="text-sm font-semibold flex items-center gap-2">
               Group {group}
               {isFinal && (
-                <span className="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                <span className="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-solarized-green px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
                   Final
                 </span>
               )}
@@ -39,7 +39,7 @@ export function PickleballStandings({
             <div className={`${card} overflow-x-auto`}>
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-black/10 dark:border-white/10 text-left text-xs text-black/50 dark:text-white/50">
+                  <tr className="border-b border-black/10 dark:border-solarized-base01/30 text-left text-xs text-black/50 dark:text-solarized-base01">
                     <th className="px-3 py-2 font-medium">#</th>
                     <th className="px-3 py-2 font-medium">Team</th>
                     <th className="px-3 py-2 font-medium text-right">MP</th>
@@ -54,7 +54,7 @@ export function PickleballStandings({
                   {standings
                     .filter((r) => r.group === group)
                     .map((r) => (
-                      <tr key={r.teamId} className="border-b border-black/5 dark:border-white/5 last:border-0 even:bg-black/[0.02] dark:even:bg-white/[0.03]">
+                      <tr key={r.teamId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0 even:bg-black/[0.02] dark:even:bg-white/[0.03]">
                         <td className="px-3 py-2 tabular-nums">{r.rank}</td>
                         <td className="px-3 py-2 font-medium">{r.teamName}</td>
                         <td className="px-3 py-2 text-right tabular-nums">{r.matchesPlayed}</td>

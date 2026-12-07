@@ -20,7 +20,7 @@ export function TeamBudgetBoard({
     <div className={`${card} overflow-x-auto`}>
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/10 dark:border-white/10 sticky top-0 bg-white/95 dark:bg-black/70 backdrop-blur-sm">
+          <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30 sticky top-0 bg-white/95 dark:bg-solarized-base03/70 backdrop-blur-sm">
             <th className="py-2 pl-4 pr-4">Team</th>
             <th className="py-2 pr-4">Budget remaining</th>
             <th className="py-2 pr-4">Slots</th>
@@ -30,7 +30,7 @@ export function TeamBudgetBoard({
         </thead>
         <tbody>
           {teams.map((t) => (
-            <tr key={t.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+            <tr key={t.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
               <td className="py-2 pl-4 pr-4">{t.teamName}</td>
               <td className="py-2 pr-4">{t.budgetRemaining}</td>
               <td className="py-2 pr-4">

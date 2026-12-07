@@ -25,7 +25,7 @@ export function EditCategoryMaxPerTeamForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+        className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
       >
         {maxPerTeam ? `${maxPerTeam}/team (edit)` : "Set cap"}
       </button>
@@ -80,7 +80,7 @@ export function EditCategoryMaxPerTeamForm({
           Cancel
         </button>
       </div>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

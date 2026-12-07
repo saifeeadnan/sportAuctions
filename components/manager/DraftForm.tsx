@@ -117,13 +117,13 @@ export function DraftForm({
       {/* Pinned just below the nav bar so the running budget total is always
           on screen while scrolling through the player pool, no matter how
           long the confirmed-roster column next to it gets. */}
-      <div className="sticky top-14 z-10 -mx-1 px-1 pt-1 pb-2 bg-white/95 dark:bg-black/70 backdrop-blur-sm rounded-lg flex flex-col gap-2">
+      <div className="sticky top-14 z-10 -mx-1 px-1 pt-1 pb-2 bg-white/95 dark:bg-solarized-base03/70 backdrop-blur-sm rounded-lg flex flex-col gap-2">
         <p className="text-sm">
           Selected {selected.size}/{cap} &middot; Budget remaining:{" "}
           <span
             className={
               budgetRemainingAfterSelection < 0
-                ? "text-red-600 dark:text-red-400 font-medium"
+                ? "text-red-600 dark:text-solarized-red font-medium"
                 : "font-medium"
             }
           >
@@ -150,7 +150,7 @@ export function DraftForm({
             >
               {cat} ({selectedInCategory}/{totalInCategory})
               {categoryCap != null && (
-                <span className={atCategoryCap ? "text-amber-600 dark:text-amber-400" : undefined}>
+                <span className={atCategoryCap ? "text-amber-600 dark:text-solarized-yellow" : undefined}>
                   {" "}
                   · cap {categoryCap}
                 </span>
@@ -170,7 +170,7 @@ export function DraftForm({
               !selected.has(p.id) && totalBasePrice + Number(p.basePrice) > budget;
             return (
               <li key={p.id}>
-                <label className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+                <label className="flex items-center gap-2 text-sm px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-solarized-base01/20 transition-colors">
                   <input
                     type="checkbox"
                     checked={selected.has(p.id)}
@@ -184,7 +184,7 @@ export function DraftForm({
                     {p.name} {p.position ? `(${p.position})` : ""}
                     {isLocked ? " — you (locked in)" : ""}
                   </span>
-                  <span className="text-black/60 dark:text-white/60">base {p.basePrice}</span>
+                  <span className="text-black/60 dark:text-solarized-base0">base {p.basePrice}</span>
                 </label>
               </li>
             );
@@ -192,8 +192,8 @@ export function DraftForm({
         </ul>
       </div>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {saved && <p className="text-sm text-emerald-600 dark:text-emerald-400">Draft submitted.</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
+      {saved && <p className="text-sm text-emerald-600 dark:text-solarized-green">Draft submitted.</p>}
 
       <button onClick={handleSubmit} disabled={loading} className={`${buttonPrimary} self-start`}>
         {loading ? "Submitting…" : "Submit draft"}

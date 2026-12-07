@@ -140,7 +140,7 @@ export function FantasyTeamForm({
 
       <p className="text-sm">
         Budget: {budget} &middot; Used: {formatAmount(totalPrice)} &middot; Left:{" "}
-        <span className={budgetRemainingAfterSelection < 0 ? "text-red-600 dark:text-red-400" : ""}>
+        <span className={budgetRemainingAfterSelection < 0 ? "text-red-600 dark:text-solarized-red" : ""}>
           {formatAmount(budgetRemainingAfterSelection)}
         </span>
       </p>
@@ -195,14 +195,14 @@ export function FantasyTeamForm({
                     <Badge variant={p.status === "SOLD" ? "success" : "neutral"}>
                       {p.status === "SOLD" ? "Sold" : "Unsold"}
                     </Badge>
-                    <span className="text-black/60 dark:text-white/60">{p.price}</span>
+                    <span className="text-black/60 dark:text-solarized-base0">{p.price}</span>
                   </label>
                 </li>
               );
             })}
           </ul>
 
-          {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+          {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
           <button
             onClick={handleSubmit}

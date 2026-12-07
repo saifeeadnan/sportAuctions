@@ -41,7 +41,7 @@ export function CloneAuctionButton({
         type="button"
         onClick={handleClone}
         disabled={loading}
-        className="text-xs underline underline-offset-2 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors disabled:opacity-50"
+        className="text-xs underline underline-offset-2 text-black/60 dark:text-solarized-base0 hover:text-black dark:hover:text-solarized-base1 transition-colors disabled:opacity-50"
       >
         {loading ? "Cloning…" : "Clone"}
       </button>

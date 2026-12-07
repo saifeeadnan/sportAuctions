@@ -28,7 +28,7 @@ export function OnClockCard({
   if (!player) {
     return (
       <div className={`${card} px-4 py-6 text-center`}>
-        <p className="text-black/60 dark:text-white/60">No player is currently on the clock.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No player is currently on the clock.</p>
       </div>
     );
   }

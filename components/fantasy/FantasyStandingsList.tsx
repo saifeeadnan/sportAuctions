@@ -36,7 +36,7 @@ function RosterTable({
   return (
     <table className="w-full text-sm border-collapse">
       <thead>
-        <tr className="text-left border-b border-black/10 dark:border-white/10">
+        <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
           <th className="py-2 pr-4">Player</th>
           <th className="py-2 pr-4 text-right">Price</th>
           {hasPoints && <th className="py-2 pr-2 text-right">Points</th>}
@@ -44,7 +44,7 @@ function RosterTable({
       </thead>
       <tbody>
         {sortedPicks.map((p) => (
-          <tr key={p.auctionPlayerId} className="border-b border-black/5 dark:border-white/5 last:border-0">
+          <tr key={p.auctionPlayerId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
             <td className="py-2 pr-4">
               <span className="inline-flex items-center gap-2">
                 {p.auctionPlayer.player.name}
@@ -107,7 +107,7 @@ export function FantasyStandingsList({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-xs text-black/50 dark:text-white/50">
+        <p className="text-xs text-black/50 dark:text-solarized-base01">
           {hasPoints ? (
             <>
               Ranked by total points
@@ -125,7 +125,7 @@ export function FantasyStandingsList({
           )}
         </p>
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-black/50 dark:text-white/50">Sort:</span>
+          <span className="text-black/50 dark:text-solarized-base01">Sort:</span>
           {(Object.keys(FANTASY_SORT_LABELS) as FantasySortKey[]).map((key) => (
             <Link
               key={key}
@@ -133,7 +133,7 @@ export function FantasyStandingsList({
               className={
                 key === sortKey
                   ? "font-semibold underline underline-offset-2"
-                  : "text-black/60 dark:text-white/60 hover:underline underline-offset-2"
+                  : "text-black/60 dark:text-solarized-base0 hover:underline underline-offset-2"
               }
             >
               {FANTASY_SORT_LABELS[key]}
@@ -150,11 +150,11 @@ export function FantasyStandingsList({
           return (
             <details
               key={team.id}
-              className={i < pagedStandings.length - 1 ? "border-b border-black/[0.08] dark:border-white/10" : ""}
+              className={i < pagedStandings.length - 1 ? "border-b border-black/[0.08] dark:border-solarized-base01/30" : ""}
             >
               <summary
                 className={`cursor-pointer select-none px-4 py-2 text-sm font-medium flex items-center justify-between gap-3 flex-wrap ${
-                  isYou ? "bg-indigo-50 dark:bg-indigo-500/10" : ""
+                  isYou ? "bg-indigo-50 dark:bg-solarized-blue/10" : ""
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -162,16 +162,16 @@ export function FantasyStandingsList({
                   {showMovement && <RankMovement delta={rankDelta} isNew={previousRank == null} />}
                   &middot; {team.name || team.user.name}
                   {team.name && (
-                    <span className="text-black/40 dark:text-white/40 font-normal">
+                    <span className="text-black/40 dark:text-solarized-base01 font-normal">
                       ({team.user.name})
                     </span>
                   )}
                   {isYou && <Badge variant="info">You</Badge>}
                 </span>
-                <span className="text-black/60 dark:text-white/60 font-normal">
+                <span className="text-black/60 dark:text-solarized-base0 font-normal">
                   {hasPoints && (
                     <>
-                      <span className="font-medium text-indigo-600 dark:text-indigo-400">
+                      <span className="font-medium text-indigo-600 dark:text-solarized-blue">
                         {totalPoints} pts
                       </span>{" "}
                       &middot;{" "}

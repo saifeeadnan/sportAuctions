@@ -57,7 +57,7 @@ export function ColumnPicker({
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
           }}
-          className="basis-full flex flex-col gap-3 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-4"
+          className="basis-full flex flex-col gap-3 rounded-xl border border-black/10 dark:border-solarized-base01/30 bg-black/[0.02] dark:bg-solarized-base02 p-4"
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
             <button type="button" className="underline underline-offset-2" onClick={() => onChange(new Set())}>
@@ -70,7 +70,7 @@ export function ColumnPicker({
             >
               Hide all
             </button>
-            <span className="text-black/50 dark:text-white/50">
+            <span className="text-black/50 dark:text-solarized-base01">
               {headings.length - hiddenCount} of {headings.length} showing
             </span>
             <button type="button" className="ml-auto underline underline-offset-2" onClick={() => setOpen(false)}>

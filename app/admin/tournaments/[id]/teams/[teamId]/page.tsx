@@ -55,7 +55,7 @@ export default async function TournamentTeamRosterPage({
           <h1 className="text-xl font-semibold">{team.name}</h1>
           {canRename && <RenameTeamForm teamId={team.id} name={team.name} />}
         </div>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           {team.tournament.name} &middot;{" "}
           {team.manager ? `Manager: ${team.manager.name}` : "No manager assigned"}
         </p>
@@ -71,13 +71,13 @@ export default async function TournamentTeamRosterPage({
                 <img
                   src={`/api/teams/${team.id}/sponsor-image`}
                   alt={`${team.name} sponsor`}
-                  className="h-32 w-32 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1"
+                  className="h-32 w-32 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1"
                 />
               </div>
               <DeleteTeamSponsorImageButton teamId={team.id} />
             </>
           ) : (
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               No sponsor picture uploaded yet.
             </p>
           )}
@@ -93,14 +93,14 @@ export default async function TournamentTeamRosterPage({
       </section>
 
       {team.entries.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           This team hasn&apos;t participated in an auction yet.
         </p>
       ) : (
         team.entries.map((entry) => (
           <section key={entry.id}>
             <h2 className="text-lg font-medium mb-1">{entry.auction.name}</h2>
-            <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+            <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
               Status: {entry.status} &middot; Budget remaining: {String(entry.budgetRemaining)}{" "}
               &middot; Slots: {entry.slotsFilled}/{entry.slotsTotal}
             </p>

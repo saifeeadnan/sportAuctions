@@ -69,20 +69,20 @@ export function StatsTableTemplate({ player, visibleFields, photoWidth, photoHei
       </div>
 
       <div className="grid grid-cols-2 gap-2 w-full">
-        <div className="rounded-lg bg-black/[0.03] dark:bg-white/[0.05] py-2 px-1">
+        <div className="rounded-lg bg-black/[0.03] dark:bg-solarized-base02 py-2 px-1">
           <p className="text-sm font-bold">{player.basePrice}</p>
-          <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-white/50 mt-0.5">
+          <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-solarized-base01 mt-0.5">
             Base price
           </p>
         </div>
-        <div className="rounded-lg bg-black/[0.03] dark:bg-white/[0.05] py-2 px-1">
+        <div className="rounded-lg bg-black/[0.03] dark:bg-solarized-base02 py-2 px-1">
           <p className="text-sm font-bold">{player.bidCount}</p>
-          <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-white/50 mt-0.5">Bids</p>
+          <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-solarized-base01 mt-0.5">Bids</p>
         </div>
         {tiles.map((row) => (
-          <div key={row.label} className="rounded-lg bg-black/[0.03] dark:bg-white/[0.05] py-2 px-1">
+          <div key={row.label} className="rounded-lg bg-black/[0.03] dark:bg-solarized-base02 py-2 px-1">
             <p className="text-sm font-bold">{row.value}</p>
-            <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-white/50 mt-0.5">
+            <p className="text-[10px] uppercase tracking-wide text-black/50 dark:text-solarized-base01 mt-0.5">
               {row.label}
             </p>
           </div>

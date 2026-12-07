@@ -285,7 +285,7 @@ export function AuctioneerConsole({
   if (state.status !== "BIDDING") {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           This auction is currently in status <strong>{state.status}</strong>, not bidding.
         </p>
         <Link href={`/admin/auctions/${state.id}`} className={`${buttonSecondary} self-start`}>
@@ -376,7 +376,7 @@ export function AuctioneerConsole({
           </div>
 
           {visibleQueue.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               No remaining players in this category.
             </p>
           ) : (
@@ -384,7 +384,7 @@ export function AuctioneerConsole({
               {visibleQueue.map((p) => (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between gap-2 px-2 py-1 text-sm rounded-md hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors border-b border-black/5 dark:border-white/5 last:border-0"
+                  className="flex items-center justify-between gap-2 px-2 py-1 text-sm rounded-md hover:bg-black/[0.03] dark:hover:bg-solarized-base01/20 transition-colors border-b border-black/5 dark:border-solarized-base01/20 last:border-0"
                 >
                   <span className="flex items-center gap-1.5 truncate">
                     <span className="truncate">{p.name}</span>
@@ -406,7 +406,7 @@ export function AuctioneerConsole({
         <section className={`${card} p-3`}>
           <h2 className="text-base font-medium mb-2">On the clock</h2>
           {contestedNotices.length > 0 && (
-            <div className="flex items-center justify-between gap-2 flex-wrap rounded-md border border-amber-400/40 bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm mb-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap rounded-md border border-amber-400/40 bg-amber-50 dark:bg-solarized-yellow/10 px-3 py-2 text-sm mb-3">
               <span>
                 ⚠ Also bid on this lot but lost the race to the current leader:{" "}
                 <span className="font-medium">{contestedNotices.map((n) => n.teamName).join(", ")}</span>
@@ -438,7 +438,7 @@ export function AuctioneerConsole({
                       {onClock.currentBidderTeamName}
                     </>
                   ) : (
-                    <span className="text-black/60 dark:text-white/60">
+                    <span className="text-black/60 dark:text-solarized-base0">
                       No live bids yet — base price {onClock.basePrice}
                     </span>
                   )}
@@ -457,7 +457,7 @@ export function AuctioneerConsole({
                 )}
 
                 <details open={!onClock.currentBid}>
-                  <summary className="cursor-pointer select-none text-xs text-center text-black/50 dark:text-white/50">
+                  <summary className="cursor-pointer select-none text-xs text-center text-black/50 dark:text-solarized-base01">
                     {onClock.currentBid
                       ? "Place a bid on a team's behalf, or record the sale manually"
                       : "Place a bid or record the sale manually"}
@@ -555,7 +555,7 @@ export function AuctioneerConsole({
         </summary>
         <div className="px-4 pb-4">
           {soldPlayers.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">No players allocated yet.</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">No players allocated yet.</p>
           ) : (
             <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
               {state.teams.map((team) => {
@@ -565,23 +565,23 @@ export function AuctioneerConsole({
                 return (
                   <div
                     key={team.id}
-                    className="min-w-0 rounded-lg border border-black/[0.06] dark:border-white/10 p-3"
+                    className="min-w-0 rounded-lg border border-black/[0.06] dark:border-solarized-base01/30 p-3"
                   >
                     <p className="text-sm font-medium mb-2">
                       {team.teamName}{" "}
-                      <span className="text-black/50 dark:text-white/50">
+                      <span className="text-black/50 dark:text-solarized-base01">
                         ({teamPlayers.length})
                       </span>
                     </p>
                     {teamPlayers.length === 0 ? (
-                      <p className="text-xs text-black/50 dark:text-white/50">No players yet.</p>
+                      <p className="text-xs text-black/50 dark:text-solarized-base01">No players yet.</p>
                     ) : (
                       <ul className="flex flex-col gap-1.5">
                         {teamPlayers.map((p) => (
                           <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
                             <span className="truncate" title={p.name}>
                               {shortName(p.name)}{" "}
-                              <span className="text-black/50 dark:text-white/50">
+                              <span className="text-black/50 dark:text-solarized-base01">
                                 ({p.soldPrice})
                               </span>
                             </span>

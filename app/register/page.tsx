@@ -33,7 +33,7 @@ export default async function RegisterPage({
 
   return (
     <div className="mx-auto max-w-sm px-4 py-16">
-      <LogoMark className="h-10 w-10 mx-auto mb-3 text-black dark:text-white" />
+      <LogoMark className="h-10 w-10 mx-auto mb-3 text-black dark:text-solarized-base1" />
       <p className="text-center font-semibold tracking-tight mb-1">LeagueForge</p>
       <div className="flex justify-center mb-6">
         <PoweredByBytzSport />
@@ -44,23 +44,23 @@ export default async function RegisterPage({
         </h1>
 
         {!league ? (
-          <p className="mt-4 text-sm text-red-600 dark:text-red-400">
+          <p className="mt-4 text-sm text-red-600 dark:text-solarized-red">
             This registration link is invalid — ask your league admin for a new one.
           </p>
         ) : (
           <>
-            <p className="text-sm text-black/60 dark:text-white/60 mb-6">
+            <p className="text-sm text-black/60 dark:text-solarized-base0 mb-6">
               Joining <span className="font-medium">{league.name}</span>
             </p>
 
             {error && (
-              <p className="mb-4 text-sm text-red-600 dark:text-red-400">
+              <p className="mb-4 text-sm text-red-600 dark:text-solarized-red">
                 {ERROR_MESSAGES[error] ?? "Something went wrong."}
               </p>
             )}
 
             {success ? (
-              <p className="text-sm text-emerald-600 dark:text-emerald-400">
+              <p className="text-sm text-emerald-600 dark:text-solarized-green">
                 You're all set — this league has been added and is pending approval from its
                 admin. You'll be able to{" "}
                 <Link href="/login" className="underline underline-offset-2">
@@ -72,7 +72,7 @@ export default async function RegisterPage({
               <form action={registerSelfAction} className="flex flex-col gap-3">
                 <input type="hidden" name="leagueId" value={league.id} />
                 <input type="hidden" name="loginId" value={loginId} />
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   Login ID: <span className="font-medium">{loginId}</span> —{" "}
                   <Link href={startOverHref} className="underline underline-offset-2">
                     not you?
@@ -100,7 +100,7 @@ export default async function RegisterPage({
               <form action={joinLeagueWithExistingLoginAction} className="flex flex-col gap-3">
                 <input type="hidden" name="leagueId" value={league.id} />
                 <input type="hidden" name="loginId" value={loginId} />
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   We found an existing account for <span className="font-medium">{loginId}</span>.
                   Enter its password to add this league to it —{" "}
                   <Link href={startOverHref} className="underline underline-offset-2">
@@ -121,7 +121,7 @@ export default async function RegisterPage({
                 <label className="flex flex-col gap-1 text-sm">
                   Login ID
                   <input name="loginId" type="text" required className={inputClass} />
-                  <span className="text-xs text-black/50 dark:text-white/50">
+                  <span className="text-xs text-black/50 dark:text-solarized-base01">
                     The Login ID your name was uploaded under on this league's roster. Already
                     registered for another league? Use that same Login ID here.
                   </span>

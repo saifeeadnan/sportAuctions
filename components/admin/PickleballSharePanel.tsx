@@ -54,7 +54,7 @@ export function PickleballSharePanel({
       <h2 className="text-sm font-medium">Public link</h2>
       {!token ? (
         <div className="flex items-center gap-3">
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             Not shared. Publish to create a link anyone can open without logging in, showing live results and
             standings.
           </p>
@@ -65,7 +65,7 @@ export function PickleballSharePanel({
       ) : (
         <>
           <div className="flex items-center flex-wrap gap-2">
-            <code className="rounded bg-black/5 dark:bg-white/10 px-2 py-1 text-xs break-all">/pickleball/{token}</code>
+            <code className="rounded bg-black/5 dark:bg-solarized-base01/30 px-2 py-1 text-xs break-all">/pickleball/{token}</code>
             <CopyInviteLinkButton path={`/pickleball/${token}`} label="Copy public link" />
             <a href={`/pickleball/${token}`} target="_blank" rel="noopener noreferrer" className={`${buttonSecondary} px-2 py-1 text-xs`}>
               Open
@@ -85,14 +85,14 @@ export function PickleballSharePanel({
               type="button"
               disabled={busy !== null}
               onClick={() => run("stop", "Stop sharing? The public link will stop working for everyone who has it.")}
-              className="text-xs text-red-600 dark:text-red-400 underline underline-offset-2 disabled:opacity-50"
+              className="text-xs text-red-600 dark:text-solarized-red underline underline-offset-2 disabled:opacity-50"
             >
               {busy === "stop" ? "Stopping…" : "Stop sharing"}
             </button>
           </div>
         </>
       )}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
     </section>
   );
 }

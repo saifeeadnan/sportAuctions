@@ -136,7 +136,7 @@ export function PredictionPicker({
             return (
               <li
                 key={p.id}
-                className="flex flex-col gap-1 px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors"
+                className="flex flex-col gap-1 px-3 py-2 rounded-lg hover:bg-black/[0.03] dark:hover:bg-solarized-base01/20 transition-colors"
               >
                 <div className="flex items-center gap-2 text-sm">
                   <span className="flex-1">{p.name}</span>
@@ -180,12 +180,12 @@ export function PredictionPicker({
                     className={`${inputClass} w-24 text-xs py-1`}
                   />
                 </div>
-                {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+                {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
               </li>
             );
           })}
           {visiblePlayers.length === 0 && (
-            <li className="px-3 py-2 text-sm text-black/50 dark:text-white/50">
+            <li className="px-3 py-2 text-sm text-black/50 dark:text-solarized-base01">
               No players left to predict.
             </li>
           )}

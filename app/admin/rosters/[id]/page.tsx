@@ -91,20 +91,20 @@ export default async function RosterDetailPage({
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">{roster.name}</h1>
-      <p className="text-sm text-black/60 dark:text-white/60">
+      <p className="text-sm text-black/60 dark:text-solarized-base0">
         {roster.players.length} players
       </p>
       <div className="flex items-center gap-4 flex-wrap mb-5">
         <RenameRosterForm rosterId={roster.id} name={roster.name} />
         <a
           href={`/api/rosters/${roster.id}/export.csv`}
-          className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+          className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
         >
           Export CSV
         </a>
         <a
           href={`/api/rosters/${roster.id}/export.xlsx`}
-          className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+          className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
         >
           Export XLSX
         </a>
@@ -113,31 +113,31 @@ export default async function RosterDetailPage({
       <div className={`${card} mb-6 px-4 py-3 flex flex-col gap-2`}>
         <h2 className="text-sm font-medium">Peer seeding</h2>
         {seeding.status === "not-started" && (
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             Not started — roster members haven&apos;t been asked to rate each other yet.
           </p>
         )}
         {seeding.status === "scheduled" && seeding.window && (
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             Opens <span className="font-medium">{formatDateTime(seeding.window.opensAt)}</span> · closes{" "}
             {formatDateTime(seeding.window.closesAt)}
           </p>
         )}
         {seeding.status === "open" && seeding.window && (
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             <Badge variant="warning">Open</Badge> until{" "}
             <span className="font-medium">{formatDateTime(seeding.window.closesAt)}</span> ·{" "}
             {seeding.participation.submitted}/{seeding.participation.eligible} members have rated
           </p>
         )}
         {seeding.status === "closed" && seeding.window && (
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             <Badge variant="info">Closed</Badge> {formatDateTime(seeding.window.closesAt)} — ready to finalize ·{" "}
             {seeding.participation.submitted}/{seeding.participation.eligible} members rated
           </p>
         )}
         {seeding.status === "finalized" && seeding.window && (
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             <Badge variant="success">Finalized</Badge>
           </p>
         )}
@@ -153,7 +153,7 @@ export default async function RosterDetailPage({
           {(seeding.status === "closed" || seeding.status === "finalized") && (
             <Link
               href={withLeagueParam(`/admin/rosters/${roster.id}/seeding`, leagueParam)}
-              className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+              className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
             >
               Review &amp; finalize seeding
             </Link>
@@ -162,7 +162,7 @@ export default async function RosterDetailPage({
       </div>
 
       {readOnly ? (
-        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-white/60`}>
+        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-solarized-base0`}>
           Add player — this league is read-only.
         </div>
       ) : (
@@ -185,7 +185,7 @@ export default async function RosterDetailPage({
       <div className={`${card} overflow-x-auto`}>
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="text-left border-b border-black/10 dark:border-white/10">
+            <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
               <th className="py-2 pl-4 pr-4">#</th>
               {columns.map((col) => (
                 <th key={col.field} className="py-2 pr-4">
@@ -195,7 +195,7 @@ export default async function RosterDetailPage({
                   >
                     {col.label}
                     {sortField === col.field && (
-                      <span className="text-black/50 dark:text-white/50">
+                      <span className="text-black/50 dark:text-solarized-base01">
                         {sortDir === "asc" ? "▲" : "▼"}
                       </span>
                     )}
@@ -207,8 +207,8 @@ export default async function RosterDetailPage({
           </thead>
           <tbody>
             {roster.players.map((player, index) => (
-              <tr key={player.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
-                <td className="py-2 pl-4 pr-4 text-black/50 dark:text-white/50">{index + 1}</td>
+              <tr key={player.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
+                <td className="py-2 pl-4 pr-4 text-black/50 dark:text-solarized-base01">{index + 1}</td>
                 <td className="py-2 pr-4">
                   <div className="flex items-center gap-2">
                     {player.photoUrl ? (
@@ -219,7 +219,7 @@ export default async function RosterDetailPage({
                         className="h-7 w-7 rounded-full object-cover shrink-0"
                       />
                     ) : (
-                      <span className="h-7 w-7 rounded-full bg-black/5 dark:bg-white/10 shrink-0" />
+                      <span className="h-7 w-7 rounded-full bg-black/5 dark:bg-solarized-base01/30 shrink-0" />
                     )}
                     {player.name}
                   </div>

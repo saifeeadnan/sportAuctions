@@ -92,7 +92,7 @@ export default async function TournamentDetailPage({
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold mb-1">{tournament.name}</h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Roster: {tournament.roster?.name ?? "Not attached yet"} &middot; {tournament.teams.length}/
           {tournament.numTeams} teams &middot; squad size {tournament.squadSize} &middot;{" "}
           {formatCalendarDate(tournament.startDate)} – {formatCalendarDate(tournament.endDate)}
@@ -108,7 +108,7 @@ export default async function TournamentDetailPage({
         <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
           Actions
         </summary>
-        <div className="divide-y divide-black/5 dark:divide-white/5 border-t border-black/5 dark:border-white/5">
+        <div className="divide-y divide-black/5 dark:divide-white/5 border-t border-black/5 dark:border-solarized-base01/20">
           <details>
             <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
               {rulesDocument ? "Replace rules document" : "Upload rules document"}
@@ -132,7 +132,7 @@ export default async function TournamentDetailPage({
           </details>
 
           {readOnly ? (
-            <div className="px-4 py-3 text-sm text-black/40 dark:text-white/40">
+            <div className="px-4 py-3 text-sm text-black/40 dark:text-solarized-base01">
               Add team — league is read-only
             </div>
           ) : canAddTeam ? (
@@ -143,13 +143,13 @@ export default async function TournamentDetailPage({
               <AddTeamForm tournamentId={tournament.id} managers={managers} />
             </details>
           ) : (
-            <div className="px-4 py-3 text-sm text-black/60 dark:text-white/60">
+            <div className="px-4 py-3 text-sm text-black/60 dark:text-solarized-base0">
               Maximum number of teams reached.
             </div>
           )}
 
           {readOnly ? (
-            <div className="px-4 py-3 text-sm text-black/40 dark:text-white/40">
+            <div className="px-4 py-3 text-sm text-black/40 dark:text-solarized-base01">
               Add sponsor — league is read-only
             </div>
           ) : (
@@ -171,18 +171,18 @@ export default async function TournamentDetailPage({
           )}
 
           {readOnly ? (
-            <div className="px-4 py-3 text-sm text-black/40 dark:text-white/40">
+            <div className="px-4 py-3 text-sm text-black/40 dark:text-solarized-base01">
               New auction — league is read-only
             </div>
           ) : tournament.rosterId ? (
             <Link
               href={withLeagueParam(`/admin/tournaments/${tournament.id}/auctions/new`, leagueParam)}
-              className="block px-4 py-3 text-sm font-medium hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
+              className="block px-4 py-3 text-sm font-medium hover:bg-black/[0.02] dark:hover:bg-solarized-base02 transition-colors"
             >
               New auction
             </Link>
           ) : (
-            <div className="px-4 py-3 text-sm text-black/60 dark:text-white/60">
+            <div className="px-4 py-3 text-sm text-black/60 dark:text-solarized-base0">
               Attach a roster before creating an auction.
             </div>
           )}
@@ -195,7 +195,7 @@ export default async function TournamentDetailPage({
         </summary>
         <div className="px-4 pb-4">
           {sponsors.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">No sponsors added yet.</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">No sponsors added yet.</p>
           ) : (
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {sponsors.map((sponsor) => (
@@ -210,7 +210,7 @@ export default async function TournamentDetailPage({
                   <img
                     src={sponsor.logoUrl ?? `/api/tournament-sponsors/${sponsor.id}`}
                     alt={sponsor.name}
-                    className="h-20 w-20 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-2"
+                    className="h-20 w-20 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-2"
                   />
                   <Badge variant={SPONSOR_TIER_BADGE_VARIANT[sponsor.tier]}>
                     {SPONSOR_TIER_LABELS[sponsor.tier]}
@@ -236,7 +236,7 @@ export default async function TournamentDetailPage({
       <section>
         <h2 className="text-lg font-medium mb-3">Teams</h2>
         {tournament.teams.length === 0 ? (
-          <p className="text-black/60 dark:text-white/60 mb-4">No teams yet.</p>
+          <p className="text-black/60 dark:text-solarized-base0 mb-4">No teams yet.</p>
         ) : (
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
             {tournament.teams.map((team) => (
@@ -259,10 +259,10 @@ export default async function TournamentDetailPage({
                     <img
                       src={`/api/teams/${team.id}/sponsor-image`}
                       alt={`${team.name} sponsor`}
-                      className="h-14 w-14 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1.5"
+                      className="h-14 w-14 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1.5"
                     />
                   ) : (
-                    <div className="h-14 w-14 rounded border border-dashed border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] text-black/30 dark:text-white/30">
+                    <div className="h-14 w-14 rounded border border-dashed border-black/10 dark:border-solarized-base01/30 flex items-center justify-center text-[10px] text-black/30 dark:text-solarized-base01">
                       No logo
                     </div>
                   )}
@@ -270,7 +270,7 @@ export default async function TournamentDetailPage({
                     {team.name}
                   </span>
                 </Link>
-                <span className="text-xs text-black/60 dark:text-white/60 text-center">
+                <span className="text-xs text-black/60 dark:text-solarized-base0 text-center">
                   {team.manager ? team.manager.name : "No manager assigned"}
                   {team.managerOccupiesSlot ? " (occupies a slot)" : ""}
                 </span>
@@ -283,7 +283,7 @@ export default async function TournamentDetailPage({
       <section>
         <h2 className="text-lg font-medium mb-3">Auctions</h2>
         {auctions.length === 0 ? (
-          <p className="text-black/60 dark:text-white/60">No auctions yet.</p>
+          <p className="text-black/60 dark:text-solarized-base0">No auctions yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {auctions.map((a) => (

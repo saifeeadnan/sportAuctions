@@ -23,7 +23,7 @@ export default async function PickleballScorePage({ params }: { params: Promise<
   return (
     <div data-wide className="flex flex-col gap-6">
       <div>
-        <Link href={`/admin/pickleball/${eventId}`} className="text-xs text-black/50 dark:text-white/50 hover:underline">
+        <Link href={`/admin/pickleball/${eventId}`} className="text-xs text-black/50 dark:text-solarized-base01 hover:underline">
           ← {pointer.tournament.name}
         </Link>
         <h1 className="text-xl font-semibold">Scoring</h1>

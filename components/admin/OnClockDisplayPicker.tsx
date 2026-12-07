@@ -72,7 +72,7 @@ export function OnClockDisplayPicker({
               className={`${card} p-3 flex flex-col gap-2 text-left transition-colors ${
                 template === t
                   ? "ring-2 ring-indigo-500/60 border-indigo-500/40"
-                  : "hover:border-black/15 dark:hover:border-white/20"
+                  : "hover:border-black/15 dark:hover:border-solarized-base01/50"
               }`}
             >
               <OnClockCard
@@ -84,7 +84,7 @@ export function OnClockDisplayPicker({
               />
               <div>
                 <p className="text-sm font-medium">{ON_CLOCK_TEMPLATE_LABELS[t]}</p>
-                <p className="text-xs text-black/50 dark:text-white/50">
+                <p className="text-xs text-black/50 dark:text-solarized-base01">
                   {ON_CLOCK_TEMPLATE_DESCRIPTIONS[t]}
                 </p>
               </div>

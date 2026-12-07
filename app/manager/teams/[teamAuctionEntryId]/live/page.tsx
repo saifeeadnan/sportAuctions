@@ -62,7 +62,7 @@ export default async function ManagerLivePage({
         sponsors={sponsors}
       />
       <h1 className="text-lg font-semibold mb-3">
-        <span className="text-black/50 dark:text-white/50 font-normal">
+        <span className="text-black/50 dark:text-solarized-base01 font-normal">
           {entry.team.tournament.league.name} / {state.tournamentName} /{" "}
         </span>
         {state.name}

@@ -118,7 +118,7 @@ export function UploadPointsForm({ auctionId }: { auctionId: string }) {
         </button>
       </form>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
       {preview && (
         <div className="flex flex-col gap-3">
@@ -129,7 +129,7 @@ export function UploadPointsForm({ auctionId }: { auctionId: string }) {
           </p>
 
           {preview.errors.length > 0 && (
-            <ul className="text-sm text-red-600 dark:text-red-400 flex flex-col gap-1">
+            <ul className="text-sm text-red-600 dark:text-solarized-red flex flex-col gap-1">
               {preview.errors.map((err, i) => (
                 <li key={i}>
                   Row {err.rowNumber}: {err.message}
@@ -142,7 +142,7 @@ export function UploadPointsForm({ auctionId }: { auctionId: string }) {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="text-left border-b border-black/10 dark:border-white/10">
+                  <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                     <th className="py-2 pr-4 whitespace-nowrap">Player</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Login ID</th>
                     <th className="py-2 pr-4 whitespace-nowrap">Points</th>
@@ -150,7 +150,7 @@ export function UploadPointsForm({ auctionId }: { auctionId: string }) {
                 </thead>
                 <tbody>
                   {preview.sample.map((row, i) => (
-                    <tr key={i} className="border-b border-black/5 dark:border-white/5">
+                    <tr key={i} className="border-b border-black/5 dark:border-solarized-base01/20">
                       <td className="py-2 pr-4 whitespace-nowrap">{row.name ?? "—"}</td>
                       <td className="py-2 pr-4 whitespace-nowrap">{row.loginId ?? "—"}</td>
                       <td className="py-2 pr-4 whitespace-nowrap">{row.points}</td>
@@ -173,17 +173,17 @@ export function UploadPointsForm({ auctionId }: { auctionId: string }) {
 
       {result && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-emerald-600 dark:text-emerald-400">
+          <p className="text-sm text-emerald-600 dark:text-solarized-green">
             {result.uploadedAt
               ? `Saved points upload at ${formatDateTime(result.uploadedAt)} — updated points for ${result.updatedCount} player(s).`
               : "No rows matched a player in this auction — nothing was saved."}
           </p>
           {result.unmatched.length > 0 && (
             <>
-              <p className="text-sm text-amber-700 dark:text-amber-400">
+              <p className="text-sm text-amber-700 dark:text-solarized-yellow">
                 {result.unmatched.length} row(s) didn&apos;t match any player in this auction:
               </p>
-              <ul className="text-sm text-black/60 dark:text-white/60 flex flex-col gap-1">
+              <ul className="text-sm text-black/60 dark:text-solarized-base0 flex flex-col gap-1">
                 {result.unmatched.map((err, i) => (
                   <li key={i}>
                     Row {err.rowNumber}: {err.message}

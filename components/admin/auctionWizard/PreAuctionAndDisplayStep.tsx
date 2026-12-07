@@ -30,7 +30,7 @@ export function PreAuctionAndDisplayStep({
           <span>
             <span className="font-medium">Skip the pre-auction draft</span>
             <br />
-            <span className="text-black/60 dark:text-white/60">
+            <span className="text-black/60 dark:text-solarized-base0">
               Teams go straight into live bidding once this auction starts — no private draft
               phase beforehand. You can&apos;t change this after the auction is created.
             </span>
@@ -40,7 +40,7 @@ export function PreAuctionAndDisplayStep({
 
       <div className={`${card} p-4`}>
         <h2 className="text-sm font-medium mb-3">On-the-clock display</h2>
-        <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+        <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
           How the player currently up for bid is shown during live bidding. You can change this
           any time later, including mid-auction, from the auction&apos;s Settings.
         </p>

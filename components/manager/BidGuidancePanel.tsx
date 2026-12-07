@@ -25,7 +25,7 @@ export function BidGuidancePanel({
   reason: string;
 }) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-black/10 dark:border-white/10 px-3 py-2">
+    <div className="flex flex-col gap-1 rounded-lg border border-black/10 dark:border-solarized-base01/30 px-3 py-2">
       <div className="flex items-center gap-2">
         <Badge variant={SIGNAL_VARIANT[signal]}>{SIGNAL_LABEL[signal]}</Badge>
         {suggestedMaxBid != null && (
@@ -35,8 +35,8 @@ export function BidGuidancePanel({
       <p
         className={`text-xs ${
           signal === "SPOILER"
-            ? "text-red-600 dark:text-red-400"
-            : "text-black/60 dark:text-white/60"
+            ? "text-red-600 dark:text-solarized-red"
+            : "text-black/60 dark:text-solarized-base0"
         }`}
       >
         {reason}

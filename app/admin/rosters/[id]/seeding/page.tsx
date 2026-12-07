@@ -25,11 +25,11 @@ export default async function RosterSeedingPage({
   return (
     <div>
       <h1 className="text-xl font-semibold mb-1">{roster.name} — resolve seeding</h1>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-1">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-1">
         Rating window: {formatDateTime(seeding.window.opensAt)} – {formatDateTime(seeding.window.closesAt)} ·{" "}
         {seeding.participation.submitted} of {seeding.participation.eligible} eligible members rated.
       </p>
-      <p className="text-sm text-black/60 dark:text-white/60 mb-5">
+      <p className="text-sm text-black/60 dark:text-solarized-base0 mb-5">
         Rows are ordered by average seed (lower = better). Reorder with the ▲/▼ buttons to break ties or
         override the suggestion, then finalize to publish a unique seed per player.
       </p>

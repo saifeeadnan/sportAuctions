@@ -148,8 +148,8 @@ export function SponsorRibbon({
   const compact = size === "compact";
 
   return (
-    <div className={showTopBorder ? "mt-4 pt-4 border-t border-black/[0.08] dark:border-white/10" : ""}>
-      <p className={`text-xs text-black/50 dark:text-white/50 ${compact ? "mb-1" : "mb-2"}`}>
+    <div className={showTopBorder ? "mt-4 pt-4 border-t border-black/[0.08] dark:border-solarized-base01/30" : ""}>
+      <p className={`text-xs text-black/50 dark:text-solarized-base01 ${compact ? "mb-1" : "mb-2"}`}>
         {sponsors.length === 1 ? "Exclusive Sponsor" : "Sponsors"}
       </p>
       <div className={`flex flex-nowrap items-center justify-center overflow-x-auto ${compact ? "gap-3 pb-1" : "gap-4 pb-2"}`}>
@@ -162,10 +162,10 @@ export function SponsorRibbon({
                 src={sponsor.logoUrl ?? `/api/tournament-sponsors/${sponsor.id}`}
                 alt={sponsor.name}
                 title={sponsor.name}
-                className={`${logoSize[sponsor.tier]} rounded object-contain bg-white dark:bg-white/10 border ${compact ? "p-1" : "p-2"} transition-all duration-700 ${
+                className={`${logoSize[sponsor.tier]} rounded object-contain bg-white dark:bg-solarized-base01/30 border ${compact ? "p-1" : "p-2"} transition-all duration-700 ${
                   isFeatured
-                    ? "border-indigo-400 dark:border-indigo-500 shadow-[0_0_0_4px_rgba(99,102,241,0.25)] scale-[1.08]"
-                    : "border-black/10 dark:border-white/10"
+                    ? "border-indigo-400 dark:border-solarized-blue shadow-[0_0_0_4px_rgba(99,102,241,0.25)] scale-[1.08]"
+                    : "border-black/10 dark:border-solarized-base01/30"
                 }`}
               />
               <span

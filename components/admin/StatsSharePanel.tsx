@@ -43,15 +43,15 @@ export function StatsSharePanel({
     <section className={`${card} px-4 py-3 flex flex-col gap-2`}>
       <h2 className="text-sm font-medium">Public link</h2>
       {!token ? (
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Not shared. Publish one of the uploads below to create a link anyone can open without logging in.
         </p>
       ) : (
         <>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             {publishedName ? (
               <>
-                Showing <span className="font-medium text-black dark:text-white">{publishedName}</span>. The link
+                Showing <span className="font-medium text-black dark:text-solarized-base1">{publishedName}</span>. The link
                 stays the same when you publish a different upload.
               </>
             ) : (
@@ -59,7 +59,7 @@ export function StatsSharePanel({
             )}
           </p>
           <div className="flex items-center flex-wrap gap-2">
-            <code className="rounded bg-black/5 dark:bg-white/10 px-2 py-1 text-xs break-all">/stats/{token}</code>
+            <code className="rounded bg-black/5 dark:bg-solarized-base01/30 px-2 py-1 text-xs break-all">/stats/{token}</code>
             <CopyInviteLinkButton path={`/stats/${token}`} label="Copy public link" />
             <a
               href={`/stats/${token}`}
@@ -83,14 +83,14 @@ export function StatsSharePanel({
               type="button"
               disabled={busy !== null}
               onClick={() => run("stop", "Stop sharing? The public link will stop working for everyone who has it.")}
-              className="text-xs text-red-600 dark:text-red-400 underline underline-offset-2 disabled:opacity-50"
+              className="text-xs text-red-600 dark:text-solarized-red underline underline-offset-2 disabled:opacity-50"
             >
               {busy === "stop" ? "Stopping…" : "Stop sharing"}
             </button>
           </div>
         </>
       )}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
     </section>
   );
 }

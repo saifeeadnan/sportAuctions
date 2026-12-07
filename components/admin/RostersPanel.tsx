@@ -33,7 +33,7 @@ export async function RostersPanel({ selectedLeagueId }: { selectedLeagueId?: st
       <h2 className="text-lg font-medium mb-4">Player rosters</h2>
 
       {myLeagueReadOnly ? (
-        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-white/60`}>
+        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-solarized-base0`}>
           Upload roster — this league is read-only.
         </div>
       ) : (
@@ -54,7 +54,7 @@ export async function RostersPanel({ selectedLeagueId }: { selectedLeagueId?: st
       )}
 
       {rosters.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No rosters yet.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No rosters yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {rosters.map((roster) => (
@@ -64,7 +64,7 @@ export async function RostersPanel({ selectedLeagueId }: { selectedLeagueId?: st
                 className="flex-1 flex items-center justify-between hover:underline"
               >
                 <span>{roster.name}</span>
-                <span className="text-sm text-black/60 dark:text-white/60 mr-4">
+                <span className="text-sm text-black/60 dark:text-solarized-base0 mr-4">
                   {roster._count.players} players
                 </span>
               </Link>

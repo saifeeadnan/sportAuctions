@@ -26,15 +26,15 @@ export function AdminLeagueSidebar({ leagues }: { leagues: League[] }) {
   const itemClass = (active: boolean) =>
     `block rounded-md px-3 py-1.5 text-sm transition-colors ${
       active
-        ? "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-medium"
-        : "text-black/70 dark:text-white/70 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+        ? "bg-indigo-500/10 text-indigo-700 dark:text-solarized-blue font-medium"
+        : "text-black/70 dark:text-solarized-base0 hover:bg-black/[0.04] dark:hover:bg-solarized-base02"
     }`;
 
   // Folder-node labels only toggle expand/collapse (no navigation of their
   // own) — actual navigation happens on the leaf links nested underneath,
   // same convention a file-explorer tree uses.
   const nodeSummaryClass =
-    "cursor-pointer select-none px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white";
+    "cursor-pointer select-none px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1";
 
   // Site-ADMIN-only — this sidebar only ever renders for a site Admin in the
   // first place (a League Admin never gets it), so no extra role gating is

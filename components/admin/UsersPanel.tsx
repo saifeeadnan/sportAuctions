@@ -107,7 +107,7 @@ export async function UsersPanel({
       <h2 className="text-lg font-medium mb-4">Users</h2>
 
       {myLeagueReadOnly ? (
-        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-white/60`}>
+        <div className={`${card} mb-6 px-4 py-3 text-sm text-black/60 dark:text-solarized-base0`}>
           Add a user — this league is read-only.
         </div>
       ) : (
@@ -181,7 +181,7 @@ export async function UsersPanel({
               <label className="flex flex-col gap-1 text-sm">
                 Login ID, email, or phone
                 <input name="identifier" type="text" required className={inputClass} />
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-black/50 dark:text-solarized-base01">
                   For someone who already has a login from another league — adds this league to
                   their existing account instead of creating a second one.
                 </span>
@@ -241,12 +241,12 @@ export async function UsersPanel({
 
       {effectiveActiveRole === "ADMIN" ? (
         adminUsers.length === 0 ? (
-          <p className="text-sm text-black/60 dark:text-white/60">No admin users yet.</p>
+          <p className="text-sm text-black/60 dark:text-solarized-base0">No admin users yet.</p>
         ) : (
           <div className={card}>
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="text-left border-b border-black/10 dark:border-white/10">
+                <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                   <th className="py-2 pl-4 pr-4">Name</th>
                   <th className="py-2 pr-4">Login ID</th>
                   <th className="py-2 pr-4"></th>
@@ -254,7 +254,7 @@ export async function UsersPanel({
               </thead>
               <tbody>
                 {adminUsers.map((user) => (
-                  <tr key={user.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                  <tr key={user.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                     <td className="py-2 pl-4 pr-4">
                       <div className="flex items-center gap-2">
                         {user.name}
@@ -292,14 +292,14 @@ export async function UsersPanel({
           </div>
         )
       ) : visibleMemberships.length === 0 ? (
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           No {ROLE_LABELS[effectiveActiveRole].toLowerCase()} users yet.
         </p>
       ) : (
         <div className={card}>
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="text-left border-b border-black/10 dark:border-white/10">
+              <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                 <th className="py-2 pl-4 pr-4">Name</th>
                 <th className="py-2 pr-4">Login ID</th>
                 {showLeagueColumn && <th className="py-2 pr-4">League</th>}
@@ -308,7 +308,7 @@ export async function UsersPanel({
             </thead>
             <tbody>
               {visibleMemberships.map((m) => (
-                <tr key={m.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                <tr key={m.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                   <td className="py-2 pl-4 pr-4">
                     <div className="flex items-center gap-2">
                       {m.user.name}
@@ -325,7 +325,7 @@ export async function UsersPanel({
                     />
                   </td>
                   {showLeagueColumn && (
-                    <td className="py-2 pr-4 text-black/60 dark:text-white/60">{m.league.name}</td>
+                    <td className="py-2 pr-4 text-black/60 dark:text-solarized-base0">{m.league.name}</td>
                   )}
                   <td className="py-2 pr-4">
                     <div className="flex items-center justify-end gap-3">

@@ -92,7 +92,7 @@ export default async function DraftPage({
         <h1 className="text-xl font-semibold mb-1">
           {entry.team.name} &middot; {entry.auction.name}
         </h1>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Status: {entry.status} &middot; pick up to {cap} player(s) &middot; budget available:{" "}
           {String(entry.budgetRemaining)}
         </p>
@@ -136,7 +136,7 @@ export default async function DraftPage({
             />
           ) : allocated ? (
             <div className="flex flex-col gap-3">
-              <p className="text-sm text-black/60 dark:text-white/60">
+              <p className="text-sm text-black/60 dark:text-solarized-base0">
                 The pre-auction draft has been resolved — uniquely-picked players are confirmed to
                 your roster, and any contested picks moved to the live auction pool.
               </p>
@@ -148,7 +148,7 @@ export default async function DraftPage({
               )}
             </div>
           ) : (
-            <p className="text-black/60 dark:text-white/60">
+            <p className="text-black/60 dark:text-solarized-base0">
               The draft window for this auction is closed.
             </p>
           )}

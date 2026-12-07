@@ -74,15 +74,15 @@ export function PickleballDangerZone({
           type="button"
           disabled={busy !== null}
           onClick={handleDelete}
-          className="text-xs text-red-600 dark:text-red-400 underline underline-offset-2 disabled:opacity-50"
+          className="text-xs text-red-600 dark:text-solarized-red underline underline-offset-2 disabled:opacity-50"
         >
           {busy === "delete" ? "Deleting…" : "Delete event"}
         </button>
       </div>
       {!anyGameDataEntered && (
-        <p className="text-xs text-black/40 dark:text-white/40">Nothing entered yet — reset has nothing to clear.</p>
+        <p className="text-xs text-black/40 dark:text-solarized-base01">Nothing entered yet — reset has nothing to clear.</p>
       )}
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
     </section>
   );
 }

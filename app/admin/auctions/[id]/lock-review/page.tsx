@@ -88,7 +88,7 @@ export default async function LockReviewPage({
           <h1 className="text-xl font-semibold mb-1">
             {isOpen ? "Review submitted drafts" : "Submitted drafts"}
           </h1>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             {auction.tournament.name} &middot; {auction.name} &middot; {submissions.length} pick(s)
             submitted &middot; {contestedCount} contested player(s)
             {!isOpen && " · pre-auction is locked, this is read-only"}
@@ -112,12 +112,12 @@ export default async function LockReviewPage({
       )}
 
       {submissions.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No draft picks have been submitted yet.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No draft picks have been submitted yet.</p>
       ) : (
         <div className={`${card} overflow-x-auto`}>
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="text-left border-b border-black/10 dark:border-white/10">
+              <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                 <th className="py-2 pl-4 pr-4">Player</th>
                 {teamNames.map((teamName) => (
                   <th key={teamName} className="py-2 pr-4 text-center">
@@ -132,14 +132,14 @@ export default async function LockReviewPage({
                 return (
                   <tr
                     key={row.playerId}
-                    className={`border-b border-black/5 dark:border-white/5 last:border-0 ${
+                    className={`border-b border-black/5 dark:border-solarized-base01/20 last:border-0 ${
                       isContested ? "bg-amber-500/10" : ""
                     }`}
                   >
                     <td className="py-2 pl-4 pr-4">
                       {row.playerName}
                       {isContested && (
-                        <span className="text-amber-600 dark:text-amber-400 font-medium">
+                        <span className="text-amber-600 dark:text-solarized-yellow font-medium">
                           {" "}
                           ({row.teams.length})
                         </span>
@@ -160,7 +160,7 @@ export default async function LockReviewPage({
 
       {isOpen ? (
         <>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             Contested players will be sent to the live auction pool instead of being
             auto-allocated. Uniquely-picked players will be confirmed to their team immediately at
             category base price.

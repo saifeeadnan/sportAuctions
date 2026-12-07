@@ -31,7 +31,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-black/60 dark:text-white/60 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-black/60 dark:text-solarized-base0 hover:bg-black/[0.04] dark:hover:bg-solarized-base02 transition-colors"
     >
       {isDark ? (
         <svg

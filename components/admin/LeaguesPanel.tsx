@@ -37,11 +37,11 @@ export async function LeaguesPanel() {
             <input name="logo" type="file" accept="image/jpeg,image/png" className={`text-sm ${inputClass}`} />
           </label>
           <details>
-            <summary className="cursor-pointer select-none w-fit text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors">
+            <summary className="cursor-pointer select-none w-fit text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1 transition-colors">
               Settings (optional)
             </summary>
             <div className="mt-2 flex flex-col gap-3">
-              <p className="text-xs text-black/60 dark:text-white/60 max-w-md">
+              <p className="text-xs text-black/60 dark:text-solarized-base0 max-w-md">
                 Leave any of these blank for unlimited/unset — they can be set or changed
                 anytime later. Past the end date, the league becomes read-only.
               </p>
@@ -84,7 +84,7 @@ export async function LeaguesPanel() {
       </details>
 
       {leagues.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">No leagues yet.</p>
+        <p className="text-black/60 dark:text-solarized-base0">No leagues yet.</p>
       ) : (
         <ul className="flex flex-col gap-1.5">
           {leagues.map((league) => (
@@ -96,15 +96,15 @@ export async function LeaguesPanel() {
                     <img
                       src={`/api/leagues/${league.id}/logo`}
                       alt={`${league.name} logo`}
-                      className="h-[34px] w-[34px] rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-0.5 shrink-0"
+                      className="h-[34px] w-[34px] rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-0.5 shrink-0"
                     />
                   ) : null}
                   {league.name}{" "}
-                  <span className="text-black/50 dark:text-white/50">({league.type})</span>
+                  <span className="text-black/50 dark:text-solarized-base01">({league.type})</span>
                   {isLeagueReadOnly(league) && <Badge variant="warning">Read-only</Badge>}
                 </span>
                 <span className="flex items-center gap-3 flex-wrap">
-                  <span className="text-sm text-black/60 dark:text-white/60">
+                  <span className="text-sm text-black/60 dark:text-solarized-base0">
                     {league._count.memberships} users &middot; {league._count.rosters} rosters &middot;{" "}
                     {league._count.tournaments} tournaments
                   </span>
@@ -119,7 +119,7 @@ export async function LeaguesPanel() {
                 </span>
               </div>
               <details>
-                <summary className="cursor-pointer select-none w-fit text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors">
+                <summary className="cursor-pointer select-none w-fit text-xs text-black/50 dark:text-solarized-base01 hover:text-black dark:hover:text-solarized-base1 transition-colors">
                   {league.logo ? "Replace logo" : "Upload logo"}
                 </summary>
                 <div className="mt-2 mb-1 flex flex-col gap-2 max-w-xs">

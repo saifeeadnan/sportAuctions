@@ -32,7 +32,7 @@ export function BiddingMechanicsStep({
           <span>
             <span className="font-medium">Enable a countdown timer</span>
             <br />
-            <span className="text-black/60 dark:text-white/60">
+            <span className="text-black/60 dark:text-solarized-base0">
               A visible countdown shown while a player is on the clock, resetting on every new
               bid. Purely visual — it never records a sale or marks a player unsold on its own,
               you still do that yourself. You can&apos;t change this after the auction is
@@ -66,7 +66,7 @@ export function BiddingMechanicsStep({
           <span>
             <span className="font-medium">Re-offer unsold players at a reduced price</span>
             <br />
-            <span className="text-black/60 dark:text-white/60">
+            <span className="text-black/60 dark:text-solarized-base0">
               The first time a player goes unsold, its base price drops by this percentage for
               every future re-offer — the discount only ever applies once per player, even if it
               goes unsold again later. You can&apos;t change this after the auction is created.

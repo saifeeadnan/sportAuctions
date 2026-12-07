@@ -94,7 +94,7 @@ export default async function ManagerTeamDetailPage({
           <img
             src={`/api/teams/${team.id}/sponsor-image`}
             alt={`${team.name} sponsor`}
-            className="h-32 w-32 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1 shrink-0"
+            className="h-32 w-32 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1 shrink-0"
           />
         )}
         <div className="min-w-0 flex-1 flex flex-col gap-3">
@@ -103,11 +103,11 @@ export default async function ManagerTeamDetailPage({
               <h1 className="text-xl font-semibold">{team.name}</h1>
               {canRename && <RenameTeamForm teamId={team.id} name={team.name} />}
             </div>
-            <p className="text-sm text-black/60 dark:text-white/60">{hierarchy}</p>
+            <p className="text-sm text-black/60 dark:text-solarized-base0">{hierarchy}</p>
           </div>
           <details className="w-full max-w-sm">
             <summary className="cursor-pointer select-none text-sm font-medium">Sponsor logo</summary>
-            <div className="mt-2 flex items-center flex-wrap gap-x-3 gap-y-2 rounded-lg border border-black/[0.08] dark:border-white/10 p-2">
+            <div className="mt-2 flex items-center flex-wrap gap-x-3 gap-y-2 rounded-lg border border-black/[0.08] dark:border-solarized-base01/30 p-2">
               <UploadTeamSponsorImageForm teamId={team.id} compact />
               {team.sponsorImage && <DeleteTeamSponsorImageButton teamId={team.id} />}
             </div>
@@ -120,7 +120,7 @@ export default async function ManagerTeamDetailPage({
         return (
           <details key={auction.id} open={openByDefault}>
             <summary className={`${card} cursor-pointer select-none px-4 py-3`}>
-              <span className="text-sm text-black/50 dark:text-white/50">{hierarchy} / </span>
+              <span className="text-sm text-black/50 dark:text-solarized-base01">{hierarchy} / </span>
               <span className="text-lg font-medium">{auction.name}</span>
               <span className="ml-2 align-middle">
                 <Badge variant={entry?.status === "ALLOCATED_PRE_AUCTION" ? "warning" : "neutral"}>
@@ -129,7 +129,7 @@ export default async function ManagerTeamDetailPage({
               </span>
             </summary>
             <div className="pt-3">
-              <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+              <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
                 Preview of the player pool — bidding hasn&apos;t started, so nothing here is final yet.
               </p>
               <PlayerPoolPreview
@@ -158,7 +158,7 @@ export default async function ManagerTeamDetailPage({
 
       {liveOrDoneEntries.length === 0 ? (
         previewAuctions.length === 0 && (
-          <p className="text-black/60 dark:text-white/60">
+          <p className="text-black/60 dark:text-solarized-base0">
             This team hasn&apos;t participated in an auction yet.
           </p>
         )
@@ -175,14 +175,14 @@ export default async function ManagerTeamDetailPage({
           return (
             <details key={entry.id} open={openByDefault}>
               <summary className={`${card} cursor-pointer select-none px-4 py-3`}>
-                <span className="text-sm text-black/50 dark:text-white/50">{hierarchy} / </span>
+                <span className="text-sm text-black/50 dark:text-solarized-base01">{hierarchy} / </span>
                 <span className="text-lg font-medium">{entry.auction.name}</span>
                 <span className="ml-2 align-middle">
                   <Badge variant={ENTRY_STATUS_VARIANT[entry.status] ?? "neutral"}>{entry.status}</Badge>
                 </span>
               </summary>
               <div className="pt-3">
-                <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+                <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
                   Budget remaining: {String(entry.budgetRemaining)} &middot; Slots: {entry.slotsFilled}/
                   {entry.slotsTotal}
                 </p>

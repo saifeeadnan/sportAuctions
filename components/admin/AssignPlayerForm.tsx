@@ -66,7 +66,7 @@ export function AssignPlayerForm({
   }
 
   if (players.length === 0) {
-    return <p className="text-sm text-black/60 dark:text-white/60">No unassigned players remain.</p>;
+    return <p className="text-sm text-black/60 dark:text-solarized-base0">No unassigned players remain.</p>;
   }
 
   return (
@@ -125,7 +125,7 @@ export function AssignPlayerForm({
         />
       </label>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
       <button
         type="submit"

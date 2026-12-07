@@ -116,11 +116,11 @@ export default async function TeamRosterPage({
             </a>
           </div>
         </div>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           {entry.auction.tournament.name} &middot; {entry.auction.name} &middot; status:{" "}
           {entry.status}
         </p>
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-black/60 dark:text-solarized-base0">
           Budget remaining: {String(entry.budgetRemaining)} &middot; Slots: {entry.slotsFilled}/
           {entry.slotsTotal}
         </p>
@@ -130,7 +130,7 @@ export default async function TeamRosterPage({
         <section className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-medium">Auction analytics dashboard</h2>
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               {entry.analyticsEnabled
                 ? "Enabled — this team's manager can set a bidding strategy and see live guidance."
                 : "Not enabled for this team."}
@@ -178,11 +178,11 @@ export default async function TeamRosterPage({
       {entry.auction.status === "COMPLETED" && (
         <section>
           <h2 className="text-lg font-medium mb-1">Roster changes</h2>
-          <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+          <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
             For fixing a final roster after the auction — e.g. replacing an injured player.
           </p>
           {readOnly ? (
-            <div className={`${card} px-4 py-3 text-sm text-black/40 dark:text-white/40`}>
+            <div className={`${card} px-4 py-3 text-sm text-black/40 dark:text-solarized-base01`}>
               This league is read-only — roster changes can no longer be made.
             </div>
           ) : (
@@ -213,19 +213,19 @@ export default async function TeamRosterPage({
           <h2 className="text-lg font-medium mb-1">
             Pre-auction draft picks ({draftPicks.length})
           </h2>
-          <p className="text-sm text-black/60 dark:text-white/60 mb-3">
+          <p className="text-sm text-black/60 dark:text-solarized-base0 mb-3">
             Not yet confirmed — these become final once pre-auction is locked and overlaps are
             resolved.
           </p>
           {draftPicks.length === 0 ? (
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/60 dark:text-solarized-base0">
               No draft picks submitted yet.
             </p>
           ) : (
             <div className={`${card} overflow-x-auto`}>
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="text-left border-b border-black/10 dark:border-white/10">
+                  <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                     <th className="py-2 pl-4 pr-4">Player</th>
                     <th className="py-2 pr-4">Category</th>
                     <th className="py-2 pr-4">Base price</th>
@@ -235,7 +235,7 @@ export default async function TeamRosterPage({
                 </thead>
                 <tbody>
                   {draftPicks.map((pick) => (
-                    <tr key={pick.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                    <tr key={pick.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                       <td className="py-2 pl-4 pr-4">{pick.auctionPlayer.player.name}</td>
                       <td className="py-2 pr-4">{pick.auctionPlayer.category.name}</td>
                       <td className="py-2 pr-4">{String(pick.auctionPlayer.category.basePrice)}</td>

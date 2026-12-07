@@ -51,7 +51,7 @@ export default async function AuctionResultsPage({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold mb-1">{auction.name} — results</h1>
-          <p className="text-sm text-black/60 dark:text-white/60">
+          <p className="text-sm text-black/60 dark:text-solarized-base0">
             {auction.tournament.name} &middot; status: {auction.status}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default async function AuctionResultsPage({
       </div>
 
       {auction.status === "COMPLETED" && readOnly && (
-        <p className="text-sm text-black/40 dark:text-white/40">
+        <p className="text-sm text-black/40 dark:text-solarized-base01">
           This league is read-only — team captains can no longer be changed.
         </p>
       )}
@@ -82,10 +82,10 @@ export default async function AuctionResultsPage({
                 <img
                   src={`/api/teams/${entry.team.id}/sponsor-image`}
                   alt={`${entry.team.name} logo`}
-                  className="h-14 w-14 shrink-0 rounded object-contain bg-white dark:bg-white/10 border border-black/10 dark:border-white/10 p-1.5"
+                  className="h-14 w-14 shrink-0 rounded object-contain bg-white dark:bg-solarized-base01/30 border border-black/10 dark:border-solarized-base01/30 p-1.5"
                 />
               ) : (
-                <div className="h-14 w-14 shrink-0 rounded border border-dashed border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] text-black/30 dark:text-white/30">
+                <div className="h-14 w-14 shrink-0 rounded border border-dashed border-black/10 dark:border-solarized-base01/30 flex items-center justify-center text-[10px] text-black/30 dark:text-solarized-base01">
                   No logo
                 </div>
               )}
@@ -113,7 +113,7 @@ export default async function AuctionResultsPage({
                     </div>
                   )}
                 </div>
-                <p className="text-sm text-black/60 dark:text-white/60">
+                <p className="text-sm text-black/60 dark:text-solarized-base0">
                   Budget left {String(entry.budgetRemaining)} &middot; Spent {totalSpent} on{" "}
                   {entry.playersWon.length} player(s) &middot; Slots {entry.slotsFilled}/{entry.slotsTotal}
                 </p>
@@ -137,12 +137,12 @@ export default async function AuctionResultsPage({
               </div>
             )}
             {entry.playersWon.length === 0 ? (
-              <p className="text-sm text-black/60 dark:text-white/60">No players won.</p>
+              <p className="text-sm text-black/60 dark:text-solarized-base0">No players won.</p>
             ) : (
               <div className={`${card} overflow-x-auto`}>
                 <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="text-left border-b border-black/10 dark:border-white/10">
+                    <tr className="text-left border-b border-black/10 dark:border-solarized-base01/30">
                       <th className="py-2 pl-4 pr-4">Player</th>
                       <th className="py-2 pr-4">Category</th>
                       <th className="py-2 pr-4">Price</th>
@@ -151,7 +151,7 @@ export default async function AuctionResultsPage({
                   </thead>
                   <tbody>
                     {entry.playersWon.map((ap) => (
-                      <tr key={ap.id} className="border-b border-black/5 dark:border-white/5 last:border-0">
+                      <tr key={ap.id} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
                         <td className="py-2 pl-4 pr-4">
                           <div className="flex items-center gap-2">
                             {ap.player.name}
@@ -184,9 +184,9 @@ export default async function AuctionResultsPage({
       <section>
         <h2 className="text-lg font-medium mb-1">Unsold players ({auction.auctionPlayers.length})</h2>
         {auction.auctionPlayers.length === 0 ? (
-          <p className="text-sm text-black/60 dark:text-white/60">None.</p>
+          <p className="text-sm text-black/60 dark:text-solarized-base0">None.</p>
         ) : (
-          <ul className="text-sm text-black/60 dark:text-white/60">
+          <ul className="text-sm text-black/60 dark:text-solarized-base0">
             {auction.auctionPlayers.map((ap) => (
               <li key={ap.id}>{ap.player.name}</li>
             ))}

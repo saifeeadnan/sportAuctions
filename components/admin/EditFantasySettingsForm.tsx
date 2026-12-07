@@ -46,7 +46,7 @@ export function EditFantasySettingsForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2"
+        className="text-xs font-medium text-indigo-600 dark:text-solarized-blue hover:underline underline-offset-2"
       >
         Fantasy settings ({PRICING_MODEL_LABELS[pricingModel]}
         {!selfPickRequired && ", self-pick optional"}
@@ -77,7 +77,7 @@ export function EditFantasySettingsForm({
 
   return (
     <div className="flex flex-col gap-2 mt-2 mb-1 max-w-sm">
-      <p className="text-xs text-black/60 dark:text-white/60">
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
         Controls how fantasy picks are priced and who can build a team for this auction.
       </p>
       <label className="flex flex-col gap-1 text-xs">
@@ -143,7 +143,7 @@ export function EditFantasySettingsForm({
           Cancel
         </button>
       </div>
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600 dark:text-solarized-red">{error}</p>}
     </div>
   );
 }

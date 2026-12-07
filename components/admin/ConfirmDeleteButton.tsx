@@ -30,7 +30,7 @@ export function ConfirmDeleteButton({
   if (disabledReason) {
     return (
       <span
-        className={className ?? "text-xs text-black/40 dark:text-white/40"}
+        className={className ?? "text-xs text-black/40 dark:text-solarized-base01"}
         title={disabledReason}
       >
         {label}
@@ -65,7 +65,7 @@ export function ConfirmDeleteButton({
         disabled={loading}
         className={
           className ??
-          "text-xs text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 underline underline-offset-2 transition-colors disabled:opacity-50"
+          "text-xs text-red-600 dark:text-solarized-red hover:text-red-700 dark:hover:text-solarized-red underline underline-offset-2 transition-colors disabled:opacity-50"
         }
       >
         {loading ? loadingLabel : label}

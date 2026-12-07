@@ -40,7 +40,7 @@ export default async function ManagerHomePage() {
       <h1 className="text-xl font-semibold mb-6">Tournaments</h1>
 
       {teams.length === 0 ? (
-        <p className="text-black/60 dark:text-white/60">
+        <p className="text-black/60 dark:text-solarized-base0">
           You haven&apos;t been assigned to a team yet.
         </p>
       ) : (
@@ -60,7 +60,7 @@ export default async function ManagerHomePage() {
                 >
                   <span>
                     {team.tournament.name}{" "}
-                    <span className="text-black/50 dark:text-white/50">&middot;</span>{" "}
+                    <span className="text-black/50 dark:text-solarized-base01">&middot;</span>{" "}
                     <span className="font-medium underline underline-offset-2">{team.name}</span>
                   </span>
                   {latestEntry && (
@@ -76,7 +76,7 @@ export default async function ManagerHomePage() {
                     href={`/tournaments/${team.tournamentId}/rules`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs underline underline-offset-2 text-black/60 dark:text-white/60"
+                    className="text-xs underline underline-offset-2 text-black/60 dark:text-solarized-base0"
                   >
                     Rules
                   </a>

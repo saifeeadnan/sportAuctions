@@ -44,17 +44,17 @@ export function ReviewStep({
     <div className="flex flex-col gap-4 max-w-lg">
       <div className={`${card} p-4 flex flex-col gap-3 text-sm`}>
         <div>
-          <p className="text-black/50 dark:text-white/50">Auction</p>
+          <p className="text-black/50 dark:text-solarized-base01">Auction</p>
           <p className="font-medium">{name || "(untitled)"}</p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Team budget &amp; type</p>
+          <p className="text-black/50 dark:text-solarized-base01">Team budget &amp; type</p>
           <p className="font-medium">
             {teamBudget || "—"} &middot; {AUCTION_TYPE_LABELS[auctionType]}
           </p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Categories ({namedCategories.length})</p>
+          <p className="text-black/50 dark:text-solarized-base01">Categories ({namedCategories.length})</p>
           <ul className="list-disc list-inside">
             {namedCategories.map((c) => (
               <li key={c.name}>
@@ -66,17 +66,17 @@ export function ReviewStep({
           </ul>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Player pool</p>
+          <p className="text-black/50 dark:text-solarized-base01">Player pool</p>
           <p className="font-medium">
             {assignedPlayerCount} of {totalPlayerCount} players assigned to a category
           </p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Pre-auction draft</p>
+          <p className="text-black/50 dark:text-solarized-base01">Pre-auction draft</p>
           <p className="font-medium">{skipPreAuctionDraft ? "Skipped — straight to bidding" : "Required"}</p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">On-the-clock display</p>
+          <p className="text-black/50 dark:text-solarized-base01">On-the-clock display</p>
           <p className="font-medium">
             {ON_CLOCK_TEMPLATE_LABELS[onClockTemplate]}
             {onClockVisibleFields.length > 0
@@ -85,13 +85,13 @@ export function ReviewStep({
           </p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Bidding timer</p>
+          <p className="text-black/50 dark:text-solarized-base01">Bidding timer</p>
           <p className="font-medium">
             {lotTimerEnabled ? `${lotTimerSeconds || "—"}s per bid` : "No timer"}
           </p>
         </div>
         <div>
-          <p className="text-black/50 dark:text-white/50">Re-auction of unsold players</p>
+          <p className="text-black/50 dark:text-solarized-base01">Re-auction of unsold players</p>
           <p className="font-medium">
             {reAuctionEnabled
               ? `Enabled — ${reAuctionDiscountPercent || "—"}% off on first re-offer`
@@ -100,7 +100,7 @@ export function ReviewStep({
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-solarized-red">{error}</p>}
 
       <button type="button" onClick={onSubmit} disabled={loading} className={`${buttonPrimary} self-start`}>
         {loading ? "Creating…" : "Create auction"}
