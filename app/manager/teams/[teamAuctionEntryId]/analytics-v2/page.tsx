@@ -11,7 +11,22 @@ import { getStrategyForEntry } from "@/lib/services/auctionStrategy.service";
 import { getPredictionsForEntry } from "@/lib/services/auctionPrediction.service";
 import { listSavedStrategies } from "@/lib/services/savedStrategy.service";
 import { AnalyticsV2Dashboard } from "@/components/manager/AnalyticsV2Dashboard";
+import { createChatProvider } from "@/lib/services/chatProviders/factory";
 import type { PlayerPrediction } from "@/lib/auction/projectedStandings";
+
+// Resolved here (server-side) rather than inside the chat panel so the
+// model name is visible immediately, not only after the first question.
+// Constructing a provider is cheap (just builds an SDK client, no network
+// call) — but still guarded, since a missing API key would otherwise
+// crash this whole page for every manager, not just chat.
+function resolveChatModelLabel(): { providerName: string; model: string } | null {
+  try {
+    const { providerName, model } = createChatProvider();
+    return { providerName, model };
+  } catch {
+    return null;
+  }
+}
 
 export default async function ManagerAnalyticsV2Page({
   params,
@@ -211,6 +226,7 @@ export default async function ManagerAnalyticsV2Page({
       }}
       activeStrategyName={activeSavedStrategy?.name ?? null}
       savedStrategies={savedStrategies}
+      chatModelLabel={resolveChatModelLabel()}
     />
   );
 }

@@ -49,13 +49,9 @@ export function ChatAssistantPanel({
 
   return (
     <div className={`${card} p-4 flex flex-col gap-3`}>
-      <div>
-        <h3 className="text-sm font-medium">Ask the assistant (prototype)</h3>
-        <p className="text-xs text-black/60 dark:text-solarized-base0">
-          Answers are grounded in your real budget, strategy, and bid-guidance numbers — never invented. Running on
-          Gemini&apos;s free tier, for testing only.
-        </p>
-      </div>
+      <p className="text-xs text-black/60 dark:text-solarized-base0">
+        Answers are grounded in your real budget, strategy, and bid-guidance numbers — never invented.
+      </p>
 
       <div className="flex flex-col gap-2 min-h-[8rem] max-h-80 overflow-y-auto">
         {messages.length === 0 && (

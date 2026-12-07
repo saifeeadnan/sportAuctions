@@ -46,7 +46,8 @@ async function main() {
   console.log(`Context: budget ${context.budgetRemaining}L, ${context.slotsFilled}/${context.slotsTotal} slots, must-haves: ${context.mustHaveNames.join(", ") || "none"}`);
   console.log(`Question: ${question}\n`);
 
-  const provider = createChatProvider();
+  const { provider, model } = createChatProvider();
+  console.log(`Model: ${providerName}/${model}`);
   const history: ChatTurn[] = [
     {
       role: "user",

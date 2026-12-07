@@ -151,6 +151,19 @@ export const CHAT_TOOLS: ToolDefinition[] = [
       "Who is currently on the clock (actively being bid on) in this auction right now, if anyone — their name, category, base price, and current bid. Call this whenever the manager refers to \"the current player\" or \"whoever's on the clock\" without naming them.",
     parameters: { type: "object", properties: {}, required: [] },
   },
+  {
+    name: "getBidHistory",
+    description:
+      "Real bid activity for a specific player — every bid is public during a live auction (same as watching it happen in the room), so this covers any team, not just the manager's own. Give teamName to get just that team's bid count/amounts on the player ('how many bids did Delhi Capitals make for X'); omit it to get a full breakdown by every team that bid.",
+    parameters: {
+      type: "object",
+      properties: {
+        playerName: { type: "string", description: "The player's exact name" },
+        teamName: { type: "string", description: "Optional — scope to just this team's bids on the player" },
+      },
+      required: ["playerName"],
+    },
+  },
 ];
 
 async function buildBidGuidance(
@@ -267,6 +280,48 @@ async function buildCurrentLot(entryId: string) {
   };
 }
 
+// Real per-bid records (Bid: auctionPlayerId, teamAuctionEntryId, amount,
+// createdAt) — public by nature (every bid in a live auction is visible to
+// everyone watching), so this covers any team, not just the caller's own.
+async function buildBidHistory(entryId: string, playerName: string, teamName?: string) {
+  const state = await loadState(entryId);
+  const target = state.players.find((p) => p.name.toLowerCase() === playerName.toLowerCase());
+  if (!target) return { error: `No player named "${playerName}" found in this auction.` };
+
+  let teamEntryId: string | undefined;
+  if (teamName) {
+    const team = state.teams.find((t) => t.teamName.toLowerCase() === teamName.toLowerCase());
+    if (!team) return { error: `No team named "${teamName}" found in this auction.` };
+    teamEntryId = team.id;
+  }
+
+  const bids = await prisma.bid.findMany({
+    where: { auctionPlayerId: target.id, ...(teamEntryId ? { teamAuctionEntryId: teamEntryId } : {}) },
+    orderBy: { createdAt: "asc" },
+  });
+
+  if (teamEntryId) {
+    return {
+      player: target.name,
+      teamName: state.teams.find((t) => t.id === teamEntryId)!.teamName,
+      bidCount: bids.length,
+      amounts: bids.map((b) => Number(b.amount)),
+    };
+  }
+
+  const teamNameByEntryId = new Map(state.teams.map((t) => [t.id, t.teamName]));
+  const byTeam = new Map<string, { teamName: string; bidCount: number; amounts: number[] }>();
+  for (const b of bids) {
+    const tName = teamNameByEntryId.get(b.teamAuctionEntryId) ?? "unknown";
+    if (!byTeam.has(tName)) byTeam.set(tName, { teamName: tName, bidCount: 0, amounts: [] });
+    const entry = byTeam.get(tName)!;
+    entry.bidCount += 1;
+    entry.amounts.push(Number(b.amount));
+  }
+
+  return { player: target.name, totalBidCount: bids.length, byTeam: Array.from(byTeam.values()) };
+}
+
 export async function executeTool(name: string, entryId: string, args: Record<string, unknown>): Promise<unknown> {
   switch (name) {
     case "getTeamSnapshot":
@@ -281,6 +336,12 @@ export async function executeTool(name: string, entryId: string, args: Record<st
       );
     case "getCurrentLot":
       return await buildCurrentLot(entryId);
+    case "getBidHistory":
+      return await buildBidHistory(
+        entryId,
+        String(args.playerName ?? ""),
+        args.teamName != null ? String(args.teamName) : undefined
+      );
     default:
       throw new Error(`Unknown tool: ${name}`);
   }

@@ -134,6 +134,7 @@ model User {
   sponsorClicks            SponsorClickEvent[]
   auctionCorrections       AuctionCorrectionLog[]
   auditLogs                AuditLog[]
+  chatAuditLogs            ChatAuditLog[]
   pointsUploads            FantasyPointsUpload[]
   statsUploads             TournamentStatsUpload[]
   pickleballEventsCreated  PickleballEvent[]       @relation("PickleballEventCreatedBy")
@@ -753,6 +754,35 @@ model AuditLog {
   @@map("audit_logs")
 }
 
+// One row per manager chat-assistant turn — see
+// docs/MANAGER_CHAT_ASSISTANT_PLAN.md. Deliberately a separate table from
+// AuditLog rather than squeezed into its entityType/action/before/after
+// shape: a chat turn isn't a mutation with a before/after diff, it's a
+// question and an answer, so it gets its own fields instead. Immutable,
+// append-only — nothing in the app ever updates or deletes a row here.
+model ChatAuditLog {
+  id                 String           @id @default(cuid())
+  teamAuctionEntryId String
+  teamAuctionEntry   TeamAuctionEntry @relation(fields: [teamAuctionEntryId], references: [id], onDelete: Cascade)
+  actorUserId        String?
+  actor              User?            @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  provider           String
+  model              String
+  question           String
+  answer             String
+  // Each tool call made while answering, e.g. ["getBidGuidance({...})"] —
+  // the same strings ChatLoopResult.toolCallsMade already produces, kept
+  // for debugging/auditing what grounded a given answer.
+  toolCallsMade       Json
+  inputTokens        Int
+  outputTokens       Int
+  createdAt          DateTime         @default(now())
+
+  @@index([teamAuctionEntryId])
+  @@index([createdAt])
+  @@map("chat_audit_logs")
+}
+
 model AuctionCategory {
   id                 String   @id @default(cuid())
   auctionId          String
@@ -919,6 +949,7 @@ model TeamAuctionEntry {
   categoryEstimatesMade  RivalCategoryBudgetEstimate[] @relation("CategoryEstimatesMadeBy")
   categoryEstimatesAbout RivalCategoryBudgetEstimate[] @relation("CategoryEstimateTarget")
   savedStrategies        SavedAuctionStrategy[]        @relation("SavedStrategyOwner")
+  chatAuditLogs          ChatAuditLog[]
 
   @@unique([teamId, auctionId])
   @@index([auctionId])

@@ -58,6 +58,7 @@ export function AnalyticsV2Dashboard({
   estimateForm,
   activeStrategyName,
   savedStrategies,
+  chatModelLabel,
 }: {
   auctionId: string;
   initialState: AuctionState;
@@ -86,6 +87,9 @@ export function AnalyticsV2Dashboard({
   };
   activeStrategyName: string | null;
   savedStrategies: SavedStrategyOption[];
+  /** null when chat isn't configured (missing API key) — resolved
+   * server-side once per page load, not per question. */
+  chatModelLabel: { providerName: string; model: string } | null;
 }) {
   const [tab, setTab] = useState<Tab>("live");
   // Owned here, not inside LiveBidGuidancePanel — that panel only renders
@@ -213,7 +217,14 @@ export function AnalyticsV2Dashboard({
               </section>
 
               <section className="flex flex-col gap-2">
-                <h2 className="text-sm font-medium">Ask the assistant</h2>
+                <h2 className="text-sm font-medium">
+                  Ask the assistant
+                  {chatModelLabel && (
+                    <span className="ml-2 text-xs font-normal text-black/50 dark:text-solarized-base01">
+                      ({chatModelLabel.providerName} · {chatModelLabel.model})
+                    </span>
+                  )}
+                </h2>
                 <ChatAssistantPanel
                   teamAuctionEntryId={myTeamEntryId}
                   onClockPlayerName={liveState.players.find((p) => p.status === "IN_BIDDING")?.name ?? null}

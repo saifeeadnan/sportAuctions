@@ -43,7 +43,7 @@ function toGroqMessages(history: ChatTurn[]): ChatCompletionMessageParam[] {
   });
 }
 
-export function createGroqProvider(apiKey: string): ChatModelProvider {
+export function createGroqProvider(apiKey: string): ChatModelProvider & { model: string } {
   const client = new Groq({ apiKey });
   // The SDK's own README consistently uses this as its example model —
   // trusted over a possibly-stale external model-name list, same practice
@@ -54,6 +54,7 @@ export function createGroqProvider(apiKey: string): ChatModelProvider {
   const model = process.env.GROQ_MODEL_NAME ?? "openai/gpt-oss-20b";
 
   return {
+    model,
     async send({ systemPrompt, tools, history }): Promise<ChatModelResponse> {
       const messages: ChatCompletionMessageParam[] = [
         { role: "system", content: systemPrompt },

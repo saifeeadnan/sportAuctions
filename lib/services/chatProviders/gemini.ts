@@ -45,7 +45,7 @@ function toGeminiContents(history: ChatTurn[]): Content[] {
 // Matches the "graceful timeout + fallback" safeguard from the plan doc.
 const REQUEST_TIMEOUT_MS = 20_000;
 
-export function createGeminiProvider(apiKey: string): ChatModelProvider {
+export function createGeminiProvider(apiKey: string): ChatModelProvider & { model: string } {
   const ai = new GoogleGenAI({ apiKey });
   // Free-tier Flash quota is a HARD 20 requests/day, per model (confirmed
   // live via a real 429 RESOURCE_EXHAUSTED during this feature's own
@@ -59,6 +59,7 @@ export function createGeminiProvider(apiKey: string): ChatModelProvider {
   const model = process.env.GEMINI_MODEL_NAME ?? "gemini-3.1-flash-lite";
 
   return {
+    model,
     async send({ systemPrompt, tools, history }): Promise<ChatModelResponse> {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);

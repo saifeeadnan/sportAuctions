@@ -40,9 +40,9 @@ export async function askChatAssistantAction(
    * round-trip. Null elsewhere; the assistant's getCurrentLot tool is
    * still the fallback either way, this is purely a shortcut. */
   onClockPlayerName: string | null = null
-): Promise<ActionResult<{ answer: string; toolCallsMade: string[] }>> {
+): Promise<ActionResult<{ answer: string; toolCallsMade: string[]; providerName: string; model: string }>> {
   return toActionResult(async () => {
-    await requireOwnedAnalyticsEntry(teamAuctionEntryId);
+    const { session } = await requireOwnedAnalyticsEntry(teamAuctionEntryId);
 
     const context = await gatherChatContext(teamAuctionEntryId);
     const onClockLine = onClockPlayerName ? `\nCurrently on the clock: ${onClockPlayerName}` : "";
@@ -51,10 +51,31 @@ export async function askChatAssistantAction(
       { role: "user", text: `My team's context: ${JSON.stringify(context)}${onClockLine}\n\nMy question: ${question}` },
     ];
 
-    const provider = createChatProvider();
+    const { provider, providerName, model } = createChatProvider();
     try {
       const result = await runChatLoop(provider, teamAuctionEntryId, history);
-      return { answer: result.text, toolCallsMade: result.toolCallsMade };
+      // Audit record — see docs/MANAGER_CHAT_ASSISTANT_PLAN.md. Append-only,
+      // best-effort: a logging failure must never fail the manager's actual
+      // question, so it's caught and reported separately rather than
+      // thrown.
+      try {
+        await prisma.chatAuditLog.create({
+          data: {
+            teamAuctionEntryId,
+            actorUserId: session.user.id,
+            provider: providerName,
+            model,
+            question,
+            answer: result.text,
+            toolCallsMade: result.toolCallsMade,
+            inputTokens: result.totalInputTokens,
+            outputTokens: result.totalOutputTokens,
+          },
+        });
+      } catch (logErr) {
+        console.error("[chatAssistant] failed to write ChatAuditLog:", logErr);
+      }
+      return { answer: result.text, toolCallsMade: result.toolCallsMade, providerName, model };
     } catch (err) {
       // A timeout, a Gemini-side 5xx, or any other provider/network failure
       // is an EXPECTED failure mode for this feature (see the plan's
