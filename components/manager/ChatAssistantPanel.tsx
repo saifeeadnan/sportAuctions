@@ -65,7 +65,7 @@ export function ChatAssistantPanel({
               className={`text-sm whitespace-pre-wrap rounded-lg px-3 py-2 ${
                 m.role === "user"
                   ? "bg-indigo-600 dark:bg-solarized-blue text-white"
-                  : "bg-black/[0.04] dark:bg-solarized-base02"
+                  : "bg-indigo-50 dark:bg-solarized-base02"
               }`}
             >
               {m.text}
