@@ -7,7 +7,7 @@
 import { prisma } from "@/lib/prisma";
 import { getAuctionState, type AuctionState } from "@/lib/services/auctionState.service";
 import { getStrategyForEntry } from "@/lib/services/auctionStrategy.service";
-import { computeBidGuidance, computeLiveCategoryAvgPrice } from "@/lib/auction/guidance";
+import { computeBidGuidance, computeLiveCategoryAvgPrice, splitBudgetAcrossPendingMustHaves } from "@/lib/auction/guidance";
 import { computeMaxBid } from "@/lib/auction/maxBid";
 import type { ChatModelProvider, ChatTurn, ToolDefinition } from "./chatProviders/types";
 
@@ -252,11 +252,21 @@ async function buildBidGuidance(
     (p) => p.id !== target.id && p.categoryName === target.categoryName && p.status !== "SOLD" && effectiveMustHaveIds.includes(p.id)
   ).length;
 
+  const isTargetMustHave = effectiveMustHaveIds.includes(target.id);
   const guidance = computeBidGuidance({
     basePrice: Number(target.basePrice),
-    isMustHave: effectiveMustHaveIds.includes(target.id),
+    isMustHave: isTargetMustHave,
     isAvoid: strategy.avoidIds.includes(target.id),
-    categoryTargetAvgPrice: targetsByCategory[target.categoryName] ?? null,
+    // Split across every must-have (including this one) sharing the
+    // category, not the full undivided target — see
+    // splitBudgetAcrossPendingMustHaves's own doc comment for the real bug
+    // this fixes (two must-haves in one category were each shown the full
+    // target as if the other didn't exist).
+    categoryTargetAvgPrice: splitBudgetAcrossPendingMustHaves(
+      targetsByCategory[target.categoryName] ?? null,
+      isTargetMustHave,
+      otherMustHavesRemainingInCategory
+    ),
     liveCategoryAvgPrice: computeLiveCategoryAvgPrice(state.players, target.categoryName),
     legalMaxBid,
     otherMustHavesRemainingInCategory,

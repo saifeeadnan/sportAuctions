@@ -2,7 +2,12 @@
 
 import type { AuctionState } from "@/lib/services/auctionState.service";
 import { computeMaxBid } from "@/lib/auction/maxBid";
-import { computeBidGuidance, computeLiveCategoryAvgPrice, type GuidanceSignal } from "@/lib/auction/guidance";
+import {
+  computeBidGuidance,
+  computeLiveCategoryAvgPrice,
+  splitBudgetAcrossPendingMustHaves,
+  type GuidanceSignal,
+} from "@/lib/auction/guidance";
 import { card } from "@/lib/ui";
 import { Badge } from "@/components/ui/Badge";
 
@@ -76,11 +81,16 @@ export function LiveBidGuidancePanel({
       mustHaveIds.includes(p.id)
   ).length;
 
+  const onClockIsMustHave = mustHaveIds.includes(onClock.id);
   const guidance = computeBidGuidance({
     basePrice: Number(onClock.basePrice),
-    isMustHave: mustHaveIds.includes(onClock.id),
+    isMustHave: onClockIsMustHave,
     isAvoid: avoidIds.includes(onClock.id),
-    categoryTargetAvgPrice: budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+    categoryTargetAvgPrice: splitBudgetAcrossPendingMustHaves(
+      budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+      onClockIsMustHave,
+      otherMustHavesRemainingInCategory
+    ),
     liveCategoryAvgPrice: computeLiveCategoryAvgPrice(state.players, onClock.categoryName),
     legalMaxBid,
     otherMustHavesRemainingInCategory,

@@ -13,7 +13,12 @@ import { TeamStrengthSummary } from "@/components/manager/TeamStrengthSummary";
 import { RosterRibbon } from "@/components/roster/RosterRibbon";
 import { BidControl } from "@/components/auction/BidControl";
 import { computeMaxBid } from "@/lib/auction/maxBid";
-import { computeBidGuidance, computeLiveCategoryAvgPrice, type InitialStrategy } from "@/lib/auction/guidance";
+import {
+  computeBidGuidance,
+  computeLiveCategoryAvgPrice,
+  splitBudgetAcrossPendingMustHaves,
+  type InitialStrategy,
+} from "@/lib/auction/guidance";
 import { openAnalyticsDashboardWindow, openAnalyticsV2DashboardWindow, isTouchPrimaryDevice } from "@/lib/auction/popupWindow";
 import { isCricketLeague } from "@/lib/leagueSport";
 import { countInCategory } from "@/lib/auction/categoryCaps";
@@ -119,13 +124,18 @@ export function LiveAuctionView({
       ).length
     : 0;
 
+  const onClockIsMustHave = initialStrategy?.mustHaveIds.includes(onClock?.id ?? "") ?? false;
   const guidance =
     analyticsEnabled && onClock
       ? computeBidGuidance({
           basePrice: Number(onClock.basePrice),
-          isMustHave: initialStrategy?.mustHaveIds.includes(onClock.id) ?? false,
+          isMustHave: onClockIsMustHave,
           isAvoid: initialStrategy?.avoidIds.includes(onClock.id) ?? false,
-          categoryTargetAvgPrice: initialStrategy?.budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+          categoryTargetAvgPrice: splitBudgetAcrossPendingMustHaves(
+            initialStrategy?.budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+            onClockIsMustHave,
+            otherMustHavesRemainingInCategory
+          ),
           liveCategoryAvgPrice: computeLiveCategoryAvgPrice(state.players, onClock.categoryName),
           legalMaxBid: myMaxBid,
           otherMustHavesRemainingInCategory,

@@ -4,7 +4,12 @@ import { useState } from "react";
 import { useAuctionSocket } from "@/hooks/useAuctionSocket";
 import type { AuctionState } from "@/lib/services/auctionState.service";
 import { computeMaxBid } from "@/lib/auction/maxBid";
-import { computeBidGuidance, computeLiveCategoryAvgPrice, type InitialStrategy } from "@/lib/auction/guidance";
+import {
+  computeBidGuidance,
+  computeLiveCategoryAvgPrice,
+  splitBudgetAcrossPendingMustHaves,
+  type InitialStrategy,
+} from "@/lib/auction/guidance";
 import {
   computeProjectedStandings,
   computeRivalAffordabilityWarnings,
@@ -104,12 +109,17 @@ export function AnalyticsDashboardPage({
     ? computeLiveCategoryAvgPrice(state.players, onClock.categoryName)
     : null;
 
+  const onClockIsMustHave = onClock ? initialStrategy.mustHaveIds.includes(onClock.id) : false;
   const guidance = onClock
     ? computeBidGuidance({
         basePrice: Number(onClock.basePrice),
-        isMustHave: initialStrategy.mustHaveIds.includes(onClock.id),
+        isMustHave: onClockIsMustHave,
         isAvoid: initialStrategy.avoidIds.includes(onClock.id),
-        categoryTargetAvgPrice: initialStrategy.budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+        categoryTargetAvgPrice: splitBudgetAcrossPendingMustHaves(
+          initialStrategy.budgetTargetsByCategoryName[onClock.categoryName] ?? null,
+          onClockIsMustHave,
+          otherMustHavesRemainingInCategory
+        ),
         liveCategoryAvgPrice,
         legalMaxBid: myMaxBid,
         otherMustHavesRemainingInCategory,

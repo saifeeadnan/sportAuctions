@@ -45,31 +45,18 @@ function orderPoolByCategoryPriority(
 
 // Other must-have picks still in play in the same category, not counting
 // this one — mirrors the live equivalent (components/manager/LiveBidGuidancePanel.tsx).
+// soldIds is the run's own running set (see soldIdsSoFar in simulateAuctionRun)
+// — an O(1)-membership Set the caller already maintains incrementally, not
+// rebuilt here, since this runs once per lot across every lot in every run.
 function countOtherMustHavesRemaining(
   player: AnalyticsPlayer,
   mustHaveIds: ReadonlySet<string>,
   players: AnalyticsPlayer[],
-  salesSoFar: SaleEvent[]
+  soldIds: ReadonlySet<string>
 ): number {
-  const soldIds = new Set(salesSoFar.map((s) => s.playerId));
   return players.filter(
     (p) => p.id !== player.id && p.categoryId === player.categoryId && mustHaveIds.has(p.id) && !soldIds.has(p.id)
   ).length;
-}
-
-// Any team's cumulative spend in this category so far this run — feeds both
-// self's budget-target gate and, for rivals, the manager's own "My
-// estimates" (RivalCategoryEstimateInput) gate below.
-function teamSpentInCategory(
-  teamId: string,
-  categoryId: string,
-  players: AnalyticsPlayer[],
-  salesSoFar: SaleEvent[]
-): number {
-  const categoryPlayerIds = new Set(players.filter((p) => p.categoryId === categoryId).map((p) => p.id));
-  return salesSoFar
-    .filter((s) => s.teamId === teamId && categoryPlayerIds.has(s.playerId))
-    .reduce((sum, s) => sum + s.price, 0);
 }
 
 // Rival teams the manager has estimated a category budget for, that have
@@ -82,24 +69,27 @@ function teamSpentInCategory(
 // The estimate is forward-looking only (how much MORE a rival spends from
 // here, never counting what they'd already spent/retained in this category
 // before the simulation even started), so the cap is checked against spend
-// accrued DURING this run — salesSoFar minus the original, pre-simulation
-// `sales` baseline — not against salesSoFar's cumulative-ever total.
+// accrued DURING this run — the running spentByTeamCategory minus its fixed
+// pre-simulation baselineSpentByTeamCategory — not against the cumulative-
+// ever total. Both maps are keyed `${teamId}:${categoryId}` and maintained
+// incrementally by the caller (O(1) per lookup) rather than re-scanned here
+// — this runs once per lot across every lot in every run, so an O(n) scan
+// here would be the same quadratic blowup this whole refactor exists to fix.
 function rivalsOverEstimatedCategoryBudget(
   teams: { id: string }[],
   selfTeamId: string,
   categoryId: string,
   rivalEstimateByTeamCategory: ReadonlyMap<string, number>,
-  players: AnalyticsPlayer[],
-  sales: SaleEvent[],
-  salesSoFar: SaleEvent[]
+  baselineSpentByTeamCategory: ReadonlyMap<string, number>,
+  spentByTeamCategory: ReadonlyMap<string, number>
 ): ReadonlySet<string> {
   const over = new Set<string>();
   for (const team of teams) {
     if (team.id === selfTeamId) continue;
-    const cap = rivalEstimateByTeamCategory.get(`${team.id}:${categoryId}`);
+    const key = `${team.id}:${categoryId}`;
+    const cap = rivalEstimateByTeamCategory.get(key);
     if (cap == null) continue;
-    const baselineSpent = teamSpentInCategory(team.id, categoryId, players, sales);
-    const spentDuringRun = teamSpentInCategory(team.id, categoryId, players, salesSoFar) - baselineSpent;
+    const spentDuringRun = (spentByTeamCategory.get(key) ?? 0) - (baselineSpentByTeamCategory.get(key) ?? 0);
     if (spentDuringRun >= cap) over.add(team.id);
   }
   return over;
@@ -142,6 +132,29 @@ export function simulateAuctionRun(snapshot: AuctionAnalyticsSnapshot, seed: num
   const salesSoFar: SaleEvent[] = [...sales];
   const lots: SimulatedLot[] = [];
 
+  // Perf: every value below is maintained incrementally as sales happen
+  // (O(1) per lot) instead of re-scanning players/salesSoFar from scratch —
+  // this loop runs once per lot, across every lot in every run (up to
+  // DEFAULT_RUN_COUNT=100 runs x the full remaining pool each), so an O(n)
+  // or O(n^2) re-scan in here is the single biggest cost in the whole
+  // simulation once the remaining pool is large (e.g. a freshly-seeded
+  // auction with nothing sold yet).
+  const categoryIdByPlayerId = new Map(players.map((p) => [p.id, p.categoryId]));
+  // `${teamId}:${categoryId}` -> cumulative spend. baseline is fixed (from
+  // the pre-simulation `sales`); spentByTeamCategory starts there too and
+  // grows as this run's own sales happen.
+  const baselineSpentByTeamCategory = new Map<string, number>();
+  for (const s of sales) {
+    const categoryId = categoryIdByPlayerId.get(s.playerId);
+    if (categoryId == null) continue;
+    const key = `${s.teamId}:${categoryId}`;
+    baselineSpentByTeamCategory.set(key, (baselineSpentByTeamCategory.get(key) ?? 0) + s.price);
+  }
+  const spentByTeamCategory = new Map(baselineSpentByTeamCategory);
+  // Mirrors salesSoFar's own player-id membership, just O(1) to check
+  // instead of salesSoFar.some(...)'s O(n) scan.
+  const soldIdsSoFar = new Set(sales.map((s) => s.playerId));
+
   // Waterfall: whatever's left of a higher-base-price category's own
   // budget target once self is done bidding in it (target minus actual
   // self spend there, never negative) rolls down into the next category
@@ -164,7 +177,7 @@ export function simulateAuctionRun(snapshot: AuctionAnalyticsSnapshot, seed: num
       if (lastCategoryId != null) {
         const prevTarget = effectiveBudgetTargetByCategoryId.get(lastCategoryId);
         if (prevTarget != null) {
-          const spentInPrev = teamSpentInCategory(selfTeamId, lastCategoryId, players, salesSoFar);
+          const spentInPrev = spentByTeamCategory.get(`${selfTeamId}:${lastCategoryId}`) ?? 0;
           waterfallCarry += Math.max(prevTarget - spentInPrev, 0);
         }
       }
@@ -212,15 +225,14 @@ export function simulateAuctionRun(snapshot: AuctionAnalyticsSnapshot, seed: num
           mustHaveIds,
           avoidIds,
           budgetTargetByCategoryId: effectiveBudgetTargetByCategoryId,
-          selfCategorySpentSoFar: teamSpentInCategory(selfTeamId, player.categoryId, players, salesSoFar),
+          selfCategorySpentSoFar: spentByTeamCategory.get(`${selfTeamId}:${player.categoryId}`) ?? 0,
           teamsOverEstimatedCategoryBudget: rivalsOverEstimatedCategoryBudget(
             teams,
             selfTeamId,
             player.categoryId,
             rivalEstimateByTeamCategory,
-            players,
-            sales,
-            salesSoFar
+            baselineSpentByTeamCategory,
+            spentByTeamCategory
           ),
           // The manager's own predicted price for this player still applies
           // as a ceiling even once it's reached here — either it was a
@@ -231,10 +243,10 @@ export function simulateAuctionRun(snapshot: AuctionAnalyticsSnapshot, seed: num
           // Symmetric floor from the same prediction's low end, if one was
           // given.
           priceFloor: prediction?.predictedMinAmount ?? null,
-          otherMustHavesRemainingInCategory: countOtherMustHavesRemaining(player, mustHaveIds, remainingPlayers, salesSoFar),
+          otherMustHavesRemainingInCategory: countOtherMustHavesRemaining(player, mustHaveIds, remainingPlayers, soldIdsSoFar),
           remainingLotsAfterThis: shuffledPlayers.length - i - 1,
           remainingPoolBasePricesForSelf: remainingPlayers
-            .filter((p) => p.id !== player.id && !salesSoFar.some((s) => s.playerId === p.id))
+            .filter((p) => p.id !== player.id && !soldIdsSoFar.has(p.id))
             .map((p) => p.basePrice),
           players,
           salesSoFar,
@@ -244,6 +256,9 @@ export function simulateAuctionRun(snapshot: AuctionAnalyticsSnapshot, seed: num
     lots.push(lot);
     if (!("unsold" in lot)) {
       salesSoFar.push({ playerId: lot.playerId, teamId: lot.teamId, price: lot.price, timestamp: "" });
+      soldIdsSoFar.add(lot.playerId);
+      const spentKey = `${lot.teamId}:${category.id}`;
+      spentByTeamCategory.set(spentKey, (spentByTeamCategory.get(spentKey) ?? 0) + lot.price);
       const state = teamState.get(lot.teamId)!;
       teamState.set(lot.teamId, {
         budgetRemaining: state.budgetRemaining - lot.price,

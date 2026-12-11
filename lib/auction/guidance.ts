@@ -34,6 +34,35 @@ export function computeLiveCategoryAvgPrice(
 }
 
 /**
+ * The manager's category budget target, divided evenly across every
+ * must-have (including this one) still pending in that category — so two
+ * must-haves sharing one target each get a sized-down, actionable number
+ * instead of each independently being shown the FULL target (which, taken
+ * literally, is only actually available to whichever one gets bid on
+ * first — a real, reported bug: the chat assistant and live bid-guidance
+ * panels were suggesting the full, undivided target for EVERY pending
+ * must-have in the category, not a safe per-player split).
+ *
+ * Deliberately NOT used by the simulation engine (lib/auction-analytics/
+ * simulateLot.ts's resolveContestedLot) — that engine already tracks real
+ * running spend per category across a run (selfCategorySpentSoFar) and
+ * explicitly wants a "depleting pool," not an upfront even split (see its
+ * own doc comments); call sites advising a manager on ONE live decision
+ * right now (the chat assistant, the live auction view, the analytics
+ * popup's guidance panel, the v2 live bid guidance panel) should use this.
+ */
+export function splitBudgetAcrossPendingMustHaves(
+  categoryTargetAvgPrice: number | null,
+  isMustHave: boolean,
+  otherMustHavesRemainingInCategory: number
+): number | null {
+  if (categoryTargetAvgPrice == null || !isMustHave || otherMustHavesRemainingInCategory === 0) {
+    return categoryTargetAvgPrice;
+  }
+  return categoryTargetAvgPrice / (otherMustHavesRemainingInCategory + 1);
+}
+
+/**
  * The manager's personalized bid/pass signal for the player currently on the
  * clock. `legalMaxBid` (from computeMaxBid, lib/auction/maxBid.ts) is always
  * the hard ceiling — this never suggests more than that, even for a
