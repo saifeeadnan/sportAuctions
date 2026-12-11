@@ -9,6 +9,9 @@ import { getAuctionState, type AuctionState } from "@/lib/services/auctionState.
 import { getStrategyForEntry } from "@/lib/services/auctionStrategy.service";
 import { computeBidGuidance, computeLiveCategoryAvgPrice, splitBudgetAcrossPendingMustHaves } from "@/lib/auction/guidance";
 import { computeMaxBid } from "@/lib/auction/maxBid";
+import { loadAuctionAnalyticsSnapshot } from "@/lib/auction/analyticsAdapter";
+import { computePlayerValueScores } from "@/lib/auction-analytics/playerValue";
+import { computeWishlistFeasibility } from "@/lib/auction-analytics/wishlistFeasibility";
 import type { ChatModelProvider, ChatTurn, ToolDefinition } from "./chatProviders/types";
 
 async function loadState(entryId: string): Promise<AuctionState> {
@@ -416,6 +419,44 @@ async function buildUnsoldList(entryId: string): Promise<{ name: string; categor
     .map((p) => ({ name: p.name, category: p.categoryName, basePrice: Number(p.basePrice) }));
 }
 
+/** The manager's own real wishlist-feasibility status (COMFORTABLE/TIGHT/
+ * SHORT) — the EXACT same computeWishlistFeasibility the "Wishlist status"
+ * badge/panel on Live Analytics uses (lib/auction-analytics/
+ * wishlistFeasibility.ts), not a re-derived or guessed version. A real,
+ * reported bug: without this, "why does my wishlist say short" had nothing
+ * to answer from and invented a plausible-sounding but wrong reason (it
+ * guessed "not in the open pool", when the real computation is purely
+ * budget-vs-estimated-cost and has no concept of pool membership at all).
+ * Null when there's no self team/snapshot (shouldn't happen for a real
+ * entryId, but the underlying loader can return null). */
+async function buildWishlistStatus(entryId: string) {
+  const entry = await prisma.teamAuctionEntry.findUniqueOrThrow({ where: { id: entryId } });
+  const snapshot = await loadAuctionAnalyticsSnapshot(entry.auctionId, entryId);
+  const selfTeam = snapshot?.teams.find((t) => t.id === snapshot.selfTeamId);
+  if (!snapshot || !selfTeam) return null;
+
+  const valueScores = computePlayerValueScores(snapshot.players);
+  const feasibility = computeWishlistFeasibility(selfTeam, snapshot.players, snapshot.sales, snapshot.wishlist, valueScores);
+  const playerNameById = new Map(snapshot.players.map((p) => [p.id, p.name]));
+
+  return {
+    status: feasibility.status,
+    budgetRemaining: feasibility.budgetRemaining,
+    // Combined estimated cost of every still-AVAILABLE must-have, each
+    // priced at this category's live average sold price so far (falling
+    // back to base price if nothing in it has sold yet) — never the
+    // manager's own budget TARGET, which this calculation doesn't use at
+    // all (that's a separate, self-set planning number, not a market
+    // estimate).
+    totalEstimatedRemainingCost: feasibility.totalEstimatedRemainingCost,
+    items: feasibility.items.map((i) => ({
+      player: playerNameById.get(i.playerId) ?? i.playerId,
+      status: i.status, // "WON" | "LOST" | "AVAILABLE"
+      estimatedPrice: i.estimatedPrice,
+    })),
+  };
+}
+
 /** The fixed instructions plus the full, real sale history as of right
  * now — rebuilt for every question, not cached, so "who was sold last" /
  * "what did X go for" / "list every Elite sale" all answer directly from
@@ -423,12 +464,16 @@ async function buildUnsoldList(entryId: string): Promise<{ name: string; categor
 async function buildSystemPrompt(entryId: string): Promise<string> {
   const soldHistory = await buildSoldHistory(entryId);
   const unsoldPlayers = await buildUnsoldList(entryId);
+  const wishlistStatus = await buildWishlistStatus(entryId);
   return (
     `${CHAT_SYSTEM_PROMPT}\n\nFull live-bid sale history so far, chronological (excludes retained/` +
     `pre-assigned players, already covered by the sold counts above): ` +
     `${JSON.stringify(soldHistory)}\n\nPlayers currently UNSOLD — came up for bidding and got no winning ` +
     `bid, still in the open pool to be offered again (${unsoldPlayers.length} total): ` +
-    JSON.stringify(unsoldPlayers)
+    `${JSON.stringify(unsoldPlayers)}\n\nYour real wishlist-feasibility status (the same calculation behind ` +
+    `the "Wishlist status" badge/panel — COMFORTABLE/TIGHT/SHORT is purely budget-vs-estimated-cost, nothing ` +
+    `to do with whether a player is in the open pool): ` +
+    JSON.stringify(wishlistStatus)
   );
 }
 
@@ -437,10 +482,17 @@ export const CHAT_SYSTEM_PROMPT =
   "Your context message already gives you real data directly — the manager's own budget/slots/must-haves/" +
   "avoids/budget targets, an allTeams list with every team's budget/slots (PUBLIC data, already visible " +
   "to everyone on the live auction view), the full live-bid sale history, and the full list of players " +
-  "currently UNSOLD (came up for bidding, got no winning bid, back in the open pool). For 'how many players " +
-  "went unsold' / 'which players are unsold', read the count/list directly from that UNSOLD data — do NOT " +
-  "say none went unsold just because the sale history or getTeamSnapshot's sold counts don't mention them; " +
-  "sold and unsold are two separate, both-real lists. Read numbers straight out of that context and state " +
+  "currently UNSOLD (came up for bidding, got no winning bid, back in the open pool), and your real " +
+  "wishlist-feasibility status (COMFORTABLE/TIGHT/SHORT). For 'how many players went unsold' / 'which " +
+  "players are unsold', read the count/list directly from that UNSOLD data — do NOT say none went unsold " +
+  "just because the sale history or getTeamSnapshot's sold counts don't mention them; sold and unsold are " +
+  "two separate, both-real lists. For 'why does my wishlist say short/tight/comfortable', explain it using " +
+  "the wishlistStatus data's own numbers (budgetRemaining, totalEstimatedRemainingCost, and each item's " +
+  "estimatedPrice) — that status is PURELY budget-vs-estimated-cost; it has NOTHING to do with whether a " +
+  "player is in the open pool, sold, or secured, so never say it is. Each AVAILABLE item's estimatedPrice is " +
+  "the category's live average sold price so far (or base price if nothing in that category has sold yet) " +
+  "— NOT the manager's own budget target, a different, self-set planning number this status doesn't use. " +
+  "Read numbers straight out of that context and state " +
   "them directly — you do NOT need a tool call for anything already given to you there, including another " +
   "team's budget or slots from allTeams. Only call a tool for something NOT already in context: bid " +
   "guidance for a named player, resolving who's on the clock, or a what-if calculation. " +

@@ -81,8 +81,12 @@ export async function saveStrategy(
     throw new ValidationError("A category can only have one budget target");
   }
   for (const target of budgetTargets) {
-    if (target.targetAvgPrice <= 0) {
-      throw new ValidationError("Budget target must be greater than 0");
+    // 0 is allowed and meaningful — computeBidGuidance treats it as "don't
+    // pay above base price" for a must-have and "pass on this category
+    // entirely" for anything else, a real "spend nothing more here"
+    // strategy, not a nonsensical value. Only negative is rejected.
+    if (target.targetAvgPrice < 0) {
+      throw new ValidationError("Budget target cannot be negative");
     }
   }
 
@@ -257,7 +261,8 @@ export async function upsertCategoryBudgetTarget(
     return;
   }
 
-  if (targetAvgPrice <= 0) throw new ValidationError("Budget target must be greater than 0");
+  // 0 is allowed and meaningful — see saveStrategy's identical check for why.
+  if (targetAvgPrice < 0) throw new ValidationError("Budget target cannot be negative");
 
   await prisma.$transaction(async (tx) => {
     await tx.auctionCategoryBudgetTarget.upsert({
