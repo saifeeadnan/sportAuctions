@@ -17,8 +17,8 @@ describe("computeWishlistFeasibility", () => {
       { playerId: "p3", type: "MUST_HAVE" },
     ];
     const sales: SaleEvent[] = [
-      { playerId: "p1", teamId: "me", price: 20, timestamp: "t1" },
-      { playerId: "p2", teamId: "rival", price: 15, timestamp: "t2" },
+      { playerId: "p1", teamId: "me", price: 20, timestamp: "t1", soldVia: "LIVE_BID" },
+      { playerId: "p2", teamId: "rival", price: 15, timestamp: "t2", soldVia: "LIVE_BID" },
     ];
 
     const summary = computeWishlistFeasibility(ME, players, sales, wishlist, []);
@@ -30,6 +30,19 @@ describe("computeWishlistFeasibility", () => {
     // p3's estimate comes from the live category average of what's sold so
     // far in "gold": (20 + 15) / 2 = 17.5.
     expect(byId.p3.estimatedPrice).toBe(17.5);
+  });
+
+  it("excludes non-LIVE_BID sales (retained/traded players) from the live average — a real reported bug: their real-world historical cost skewed the estimate wildly high and made an easily-affordable wishlist look SHORT", () => {
+    const players = [player("p1", 5), player("p2", 5)];
+    const wishlist: WishlistEntry[] = [{ playerId: "p2", type: "MUST_HAVE" }];
+    // A superstar retention at a real historical cost far above base price —
+    // must never feed the "what will a live bid actually cost" estimate.
+    const sales: SaleEvent[] = [{ playerId: "p1", teamId: "rival", price: 2000, timestamp: "t1", soldVia: "ADMIN_ASSIGNED" }];
+
+    const summary = computeWishlistFeasibility(ME, players, sales, wishlist, []);
+    // Nothing LIVE_BID has sold in "gold" yet, so this falls back to p2's
+    // own base price (5) — NOT any average involving the 2000 retention.
+    expect(summary.items[0].estimatedPrice).toBe(5);
   });
 
   it("falls back to a player's base price when nothing in its category has sold yet", () => {

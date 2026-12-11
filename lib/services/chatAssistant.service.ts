@@ -419,6 +419,43 @@ async function buildUnsoldList(entryId: string): Promise<{ name: string; categor
     .map((p) => ({ name: p.name, category: p.categoryName, basePrice: Number(p.basePrice) }));
 }
 
+/** Per-category sale-price stats, split into the two kinds that must never
+ * be confused with each other (a real, reported bug: the chat assistant had
+ * no data for "average cost of RETAINED Marquee players" at all, so a
+ * question specifically about retained/traded cost had nothing to answer
+ * from — distinct from the already-fixed wishlist-feasibility estimate,
+ * which correctly uses ONLY the live-bid average for "what will a player
+ * still in the pool cost"):
+ *   - retainedOrTraded: real historical acquisition cost (soldVia
+ *     ADMIN_ASSIGNED/ADMIN_REPLACED/PRE_AUCTION_DRAFT/null) — what a team
+ *     actually paid/was assigned before this live auction, often a
+ *     retained superstar's premium. NOT a market estimate for anyone else.
+ *   - liveBid: real current market rate (soldVia LIVE_BID) — what this
+ *     category is actually fetching in today's live bidding, the same
+ *     number the wishlist-feasibility estimate and computeBidGuidance's
+ *     live-average fallback both use.
+ * Both are real; neither substitutes for the other. */
+async function buildCategoryPriceStats(entryId: string) {
+  const state = await loadState(entryId);
+  const byCategory = new Map<string, { retainedOrTraded: number[]; liveBid: number[] }>();
+  for (const p of state.players) {
+    if (p.status !== "SOLD" || p.soldPrice == null) continue;
+    const bucket = byCategory.get(p.categoryName) ?? { retainedOrTraded: [], liveBid: [] };
+    const price = Number(p.soldPrice);
+    (p.soldVia === "LIVE_BID" ? bucket.liveBid : bucket.retainedOrTraded).push(price);
+    byCategory.set(p.categoryName, bucket);
+  }
+
+  const avg = (prices: number[]) => (prices.length > 0 ? prices.reduce((sum, n) => sum + n, 0) / prices.length : null);
+  return Array.from(byCategory.entries()).map(([category, b]) => ({
+    category,
+    retainedOrTradedCount: b.retainedOrTraded.length,
+    retainedOrTradedAvgPrice: avg(b.retainedOrTraded),
+    liveBidCount: b.liveBid.length,
+    liveBidAvgPrice: avg(b.liveBid),
+  }));
+}
+
 /** The manager's own real wishlist-feasibility status (COMFORTABLE/TIGHT/
  * SHORT) — the EXACT same computeWishlistFeasibility the "Wishlist status"
  * badge/panel on Live Analytics uses (lib/auction-analytics/
@@ -465,6 +502,7 @@ async function buildSystemPrompt(entryId: string): Promise<string> {
   const soldHistory = await buildSoldHistory(entryId);
   const unsoldPlayers = await buildUnsoldList(entryId);
   const wishlistStatus = await buildWishlistStatus(entryId);
+  const categoryPriceStats = await buildCategoryPriceStats(entryId);
   return (
     `${CHAT_SYSTEM_PROMPT}\n\nFull live-bid sale history so far, chronological (excludes retained/` +
     `pre-assigned players, already covered by the sold counts above): ` +
@@ -472,8 +510,10 @@ async function buildSystemPrompt(entryId: string): Promise<string> {
     `bid, still in the open pool to be offered again (${unsoldPlayers.length} total): ` +
     `${JSON.stringify(unsoldPlayers)}\n\nYour real wishlist-feasibility status (the same calculation behind ` +
     `the "Wishlist status" badge/panel — COMFORTABLE/TIGHT/SHORT is purely budget-vs-estimated-cost, nothing ` +
-    `to do with whether a player is in the open pool): ` +
-    JSON.stringify(wishlistStatus)
+    `to do with whether a player is in the open pool): ${JSON.stringify(wishlistStatus)}\n\nPer-category sale-` +
+    `price stats, split into retainedOrTraded (real historical acquisition cost — retentions/trades, NOT a ` +
+    `market estimate) and liveBid (real current market rate from actual live bidding): ` +
+    JSON.stringify(categoryPriceStats)
   );
 }
 
@@ -492,6 +532,14 @@ export const CHAT_SYSTEM_PROMPT =
   "player is in the open pool, sold, or secured, so never say it is. Each AVAILABLE item's estimatedPrice is " +
   "the category's live average sold price so far (or base price if nothing in that category has sold yet) " +
   "— NOT the manager's own budget target, a different, self-set planning number this status doesn't use. " +
+  "You also have categoryPriceStats, per category, with TWO distinct, both-real numbers you must never " +
+  "confuse: retainedOrTradedAvgPrice (what teams actually paid/were assigned for ALREADY-RETAINED players " +
+  "in that category — a real historical cost, often inflated by a retained superstar's premium) and " +
+  "liveBidAvgPrice (what that category is actually fetching in today's live bidding — the SAME number " +
+  "behind the wishlist-feasibility estimate above and a must-have's live-average fallback). A question about " +
+  "'retained'/'already on rosters' players wants retainedOrTradedAvgPrice; a question about what a player " +
+  "still in the pool will likely cost wants liveBidAvgPrice (or the category's base price if that's null, " +
+  "i.e. nothing has sold via live bidding yet) — NEVER answer one when asked the other. " +
   "Read numbers straight out of that context and state " +
   "them directly — you do NOT need a tool call for anything already given to you there, including another " +
   "team's budget or slots from allTeams. Only call a tool for something NOT already in context: bid " +

@@ -37,9 +37,16 @@ export function computeWishlistFeasibility(
 
   // This category's live average sold price so far — the estimate basis for
   // an unresolved must-have, falling back to its own base price if nothing
-  // in its category has sold yet.
+  // in its category has sold yet. Only soldVia "LIVE_BID" counts — same
+  // real bug rivalCategoryEstimate.ts's own live-average calc already hit
+  // and fixed: a pre-assigned retained/traded player's price is their
+  // real-world historical cost (often a retained superstar's premium),
+  // not what today's live auction would pay, so blending it in skews the
+  // estimate wildly high and can make an easily-affordable wishlist look
+  // SHORT.
   const categoryTotals = new Map<string, { sum: number; count: number }>();
   for (const sale of sales) {
+    if (sale.soldVia !== "LIVE_BID") continue;
     const categoryId = playerById.get(sale.playerId)?.categoryId;
     if (!categoryId) continue;
     const entry = categoryTotals.get(categoryId) ?? { sum: 0, count: 0 };
