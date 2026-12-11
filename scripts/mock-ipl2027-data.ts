@@ -125,7 +125,7 @@ export const REAL_REMAINING_PURSE_LAKH: Record<string, number> = {
   rr: 2705,
   mi: 3025,
   rcb: 1415,
-  gt: 875,
+  gt: 905,
   pbks: 1860,
 };
 
@@ -148,7 +148,14 @@ export const OFFICIAL_TEAM_SNAPSHOT: Record<
   kkr: { players: 17, overseas: 5, spentCr: 88.35, openSlots: 8, overseasSlots: 3 },
   lsg: { players: 18, overseas: 5, spentCr: 82.55, openSlots: 7, overseasSlots: 3 },
   mi: { players: 16, overseas: 6, spentCr: 99.75, openSlots: 9, overseasSlots: 2 },
-  pbks: { players: 19, overseas: 6, spentCr: 111.4, openSlots: 6, overseasSlots: 2 },
+  // players/overseas/openSlots/overseasSlots updated for Marco Jansen's Nov
+  // 30, 2026 retirement (see the "Punjab Kings (18 — see note)" comment
+  // above ROSTER_PLAYERS) — his vacated slot was an overseas one, and
+  // ESPNcricinfo's own Dec 2026 preview independently hedges the same way
+  // ("likely to be three overseas slots" pending confirmation). spentCr is
+  // left as-is — the real ₹7cr already spent on Jansen, not yet confirmed
+  // refunded (see REAL_REMAINING_PURSE_LAKH's pbks comment).
+  pbks: { players: 18, overseas: 5, spentCr: 111.4, openSlots: 7, overseasSlots: 3 },
   rcb: { players: 20, overseas: 7, spentCr: 115.85, openSlots: 5, overseasSlots: 1 },
   rr: { players: 19, overseas: 5, spentCr: 102.95, openSlots: 6, overseasSlots: 3 },
   srh: { players: 18, overseas: 5, spentCr: 89.85, openSlots: 7, overseasSlots: 3 },
@@ -194,6 +201,18 @@ export type RosterPlayer = {
  * per-player costs, only team aggregates), category is a reasonable
  * real-world-knowledge judgment call, not itself sourced. */
 const IPLT20_ASSET = (path: string) => `https://www.iplt20.com/api/team-assets?pathname=${path}&brand=ipl`;
+/** Below: real per-player photos sourced directly from each franchise's own
+ * official website (confirmed server-rendered, not JS-injected, one page
+ * fetch per team) — a better source than iplt20.com's own API for players it
+ * doesn't cover. Not available for CSK (site 403s automated fetches), RCB or
+ * LSG (both JS-render their roster; no photo URL is present in server HTML). */
+const MI_ASSET = (id: number) => `https://www.mumbaiindians.com/static-assets/images/players/large/action-shots/${id}.png?v=4.16&w=400`;
+const PBKS_ASSET = (id: number) => `https://www.punjabkingsipl.in/static-assets/images/players/${id}.png?v=6.72`;
+const KKR_ASSET = (id: number) => `https://www.kkr.in/static-assets/images/players/${id}.png?v=112.14`;
+const DC_ASSET = (id: number) => `https://www.delhicapitals.in/static-assets/images/players/ipl/${id}.png?v=2.74`;
+const GT_ASSET = (id: number) => `https://www.gujarattitansipl.com/static-assets/images/players/${id}.png?v=6.83`;
+const RR_ASSET = (id: number) => `https://www.rajasthanroyals.com/static-assets/images/players/${id}.png?v=7.96`;
+const SRH_ASSET = (hash: string) => `https://d1zakxcsliwds.cloudfront.net/image-pool/${hash}.png`;
 
 export const ROSTER_PLAYERS: RosterPlayer[] = [
   // ===== Royal Challengers Bengaluru (20) =====
@@ -224,36 +243,36 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "mi", name: "Jasprit Bumrah", position: "Bowler", category: "Elite", costLakh: 1800, source: "2025-retention-cost", photoUrl: IPLT20_ASSET("player/8903/1854/16096.png") },
   { teamSlug: "mi", name: "Tilak Varma", position: "Batsman", category: "B-Tier", costLakh: 640, source: "2025-retention-cost", photoUrl: IPLT20_ASSET("player/8903/1854/69845.png") },
   { teamSlug: "mi", name: "Arshdeep Singh", position: "Bowler", category: "A-Tier", costLakh: 1800, source: "trade", tradedFrom: "pbks", photoUrl: IPLT20_ASSET("player/8903/2040/67190.png") },
-  { teamSlug: "mi", name: "Quinton de Kock", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal" },
-  { teamSlug: "mi", name: "Mitchell Santner", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "mi", name: "Shardul Thakur", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "mi", name: "Will Jacks", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "mi", name: "Ryan Rickelton", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "mi", name: "Corbin Bosch", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "mi", name: "Sherfane Rutherford", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "mi", name: "Naman Dhir", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "mi", name: "Ashwani Kumar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "mi", name: "Raj Angad Bawa", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "mi", name: "Raghu Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "mi", name: "Quinton de Kock", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal", photoUrl: MI_ASSET(28035) },
+  { teamSlug: "mi", name: "Mitchell Santner", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: MI_ASSET(57903) },
+  { teamSlug: "mi", name: "Shardul Thakur", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: MI_ASSET(63345) },
+  { teamSlug: "mi", name: "Will Jacks", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: MI_ASSET(66927) },
+  { teamSlug: "mi", name: "Ryan Rickelton", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: MI_ASSET(64941) },
+  { teamSlug: "mi", name: "Corbin Bosch", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: MI_ASSET(63605) },
+  { teamSlug: "mi", name: "Sherfane Rutherford", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: MI_ASSET(67285) },
+  { teamSlug: "mi", name: "Naman Dhir", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: MI_ASSET(100353) },
+  { teamSlug: "mi", name: "Ashwani Kumar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: MI_ASSET(74296) },
+  { teamSlug: "mi", name: "Raj Angad Bawa", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: MI_ASSET(89168) },
+  { teamSlug: "mi", name: "Raghu Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: MI_ASSET(67726) },
 
   // ===== Kolkata Knight Riders (17) =====
   { teamSlug: "kkr", name: "Cameron Green", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: IPLT20_ASSET("player/8903/1873/65397.png") },
-  { teamSlug: "kkr", name: "Sunil Narine", position: "All-rounder", category: "Elite", costLakh: 1400, source: "2025-retention-cost" },
-  { teamSlug: "kkr", name: "Varun Chakaravarthy", position: "Bowler", category: "A-Tier", costLakh: 1200, source: "2025-retention-cost" },
-  { teamSlug: "kkr", name: "Rinku Singh", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost" },
-  { teamSlug: "kkr", name: "Harshit Rana", position: "Bowler", category: "B-Tier", costLakh: 800, source: "2025-retention-cost" },
-  { teamSlug: "kkr", name: "Ramandeep Singh", position: "All-rounder", category: "C-Tier", costLakh: 700, source: "2025-retention-cost" },
-  { teamSlug: "kkr", name: "Rovman Powell", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "kkr", name: "Finn Allen", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "kkr", name: "Tim Seifert", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "kkr", name: "Manish Pandey", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "kkr", name: "Vaibhav Arora", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "kkr", name: "Angkrish Raghuvanshi", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "kkr", name: "Anukul Roy", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "kkr", name: "Kartik Tyagi", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "kkr", name: "Prashant Solanki", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "kkr", name: "Sarthak Ranjan", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "kkr", name: "Saurabh Dubey", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "kkr", name: "Sunil Narine", position: "All-rounder", category: "Elite", costLakh: 1400, source: "2025-retention-cost", photoUrl: KKR_ASSET(11229) },
+  { teamSlug: "kkr", name: "Varun Chakaravarthy", position: "Bowler", category: "A-Tier", costLakh: 1200, source: "2025-retention-cost", photoUrl: KKR_ASSET(67469) },
+  { teamSlug: "kkr", name: "Rinku Singh", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost", photoUrl: KKR_ASSET(64727) },
+  { teamSlug: "kkr", name: "Harshit Rana", position: "Bowler", category: "B-Tier", costLakh: 800, source: "2025-retention-cost", photoUrl: KKR_ASSET(93526) },
+  { teamSlug: "kkr", name: "Ramandeep Singh", position: "All-rounder", category: "C-Tier", costLakh: 700, source: "2025-retention-cost", photoUrl: KKR_ASSET(66953) },
+  { teamSlug: "kkr", name: "Rovman Powell", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: KKR_ASSET(65291) },
+  { teamSlug: "kkr", name: "Finn Allen", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: KKR_ASSET(66046) },
+  { teamSlug: "kkr", name: "Tim Seifert", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: KKR_ASSET(63867) },
+  { teamSlug: "kkr", name: "Manish Pandey", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: KKR_ASSET(4276) },
+  { teamSlug: "kkr", name: "Vaibhav Arora", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: KKR_ASSET(74298) },
+  { teamSlug: "kkr", name: "Angkrish Raghuvanshi", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: KKR_ASSET(88352) },
+  { teamSlug: "kkr", name: "Anukul Roy", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: KKR_ASSET(66983) },
+  { teamSlug: "kkr", name: "Kartik Tyagi", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: KKR_ASSET(67735) },
+  { teamSlug: "kkr", name: "Prashant Solanki", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: KKR_ASSET(72042) },
+  { teamSlug: "kkr", name: "Sarthak Ranjan", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: KKR_ASSET(65945) },
+  { teamSlug: "kkr", name: "Saurabh Dubey", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: KKR_ASSET(74123) },
 
   // ===== Sunrisers Hyderabad (18) =====
   { teamSlug: "srh", name: "Pat Cummins", position: "All-rounder", category: "Marquee", costLakh: 1800, source: "2025-retention-cost", photoUrl: IPLT20_ASSET("player/8903/1153/14153.png") },
@@ -262,38 +281,42 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   // silhouette for him (confirmed by MD5-identical response), not a real photo.
   { teamSlug: "srh", name: "Nathan Ellis", position: "Bowler", category: "C-Tier", costLakh: 200, source: "trade", tradedFrom: "csk" },
   { teamSlug: "srh", name: "T Natarajan", position: "Bowler", category: "B-Tier", costLakh: 500, source: "trade", tradedFrom: "dc", photoUrl: IPLT20_ASSET("player/8903/1396/37001.png") },
-  { teamSlug: "srh", name: "Heinrich Klaasen", position: "Wicketkeeper", category: "Marquee", costLakh: 2300, source: "2025-retention-cost" },
-  { teamSlug: "srh", name: "Abhishek Sharma", position: "Batsman", category: "Elite", costLakh: 1400, source: "2025-retention-cost" },
-  { teamSlug: "srh", name: "Nitish Kumar Reddy", position: "All-rounder", category: "B-Tier", costLakh: 800, source: "2025-retention-cost" },
-  { teamSlug: "srh", name: "Ishan Kishan", position: "Wicketkeeper", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "srh", name: "Brydon Carse", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "srh", name: "Harsh Dubey", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "srh", name: "Aniket Verma", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "srh", name: "Eshan Malinga", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Praful Hinge", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Sakib Hussain", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Salil Arora", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Shivang Kumar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Smaran Ravichandran", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "srh", name: "Krains Fuletra", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "srh", name: "Heinrich Klaasen", position: "Wicketkeeper", category: "Marquee", costLakh: 2300, source: "2025-retention-cost", photoUrl: SRH_ASSET("c87cd11c723e4ed7a86f147389a29dce") },
+  { teamSlug: "srh", name: "Abhishek Sharma", position: "Batsman", category: "Elite", costLakh: 1400, source: "2025-retention-cost", photoUrl: SRH_ASSET("6f132a786c2d40b9aaf406a39bf64c9d") },
+  { teamSlug: "srh", name: "Nitish Kumar Reddy", position: "All-rounder", category: "B-Tier", costLakh: 800, source: "2025-retention-cost", photoUrl: SRH_ASSET("b14052c12a5a4a74b79a506d061fc2f5") },
+  { teamSlug: "srh", name: "Ishan Kishan", position: "Wicketkeeper", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: SRH_ASSET("e2dedcec226e44f5a099d3cf887000a9") },
+  { teamSlug: "srh", name: "Brydon Carse", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: SRH_ASSET("d59bec96e00d44dfb2d4037129e34978") },
+  { teamSlug: "srh", name: "Harsh Dubey", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: SRH_ASSET("f26f24b29ba542ef9bc74235946297a2") },
+  { teamSlug: "srh", name: "Aniket Verma", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: SRH_ASSET("614a2c5b812547e3a729834dac2fb7d1") },
+  { teamSlug: "srh", name: "Eshan Malinga", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("218e58a9085740fcb3ddcefa17f2b55b") },
+  { teamSlug: "srh", name: "Praful Hinge", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("fba122d046d245c7ad0f92ee0a4b2c7f") },
+  { teamSlug: "srh", name: "Sakib Hussain", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("573be17b60bc42bb8e10f56b0071b6a6") },
+  { teamSlug: "srh", name: "Salil Arora", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("ca9e68b28e124e6fbabeea7c327a4175") },
+  { teamSlug: "srh", name: "Shivang Kumar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("f7f6e62eacc642c4948017ed50c24a36") },
+  { teamSlug: "srh", name: "Smaran Ravichandran", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("cdef284303e142d68091f0aba35d637d") },
+  { teamSlug: "srh", name: "Krains Fuletra", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: SRH_ASSET("9fecac6eed314bb292f0ba807e53243b") },
 
   // ===== Delhi Capitals (16) =====
   { teamSlug: "dc", name: "KL Rahul", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal", photoUrl: IPLT20_ASSET("player/8903/1396/20451.png") },
   { teamSlug: "dc", name: "Axar Patel", position: "All-rounder", category: "A-Tier", costLakh: 1650, source: "2025-retention-cost", photoUrl: IPLT20_ASSET("player/8903/1396/17616.png") },
   { teamSlug: "dc", name: "Rishabh Pant", position: "Wicketkeeper", category: "Marquee", costLakh: 1500, source: "trade", tradedFrom: "lsg", photoUrl: IPLT20_ASSET("player/8903/2880/17617.png") },
   { teamSlug: "dc", name: "Zeeshan Ansari", position: "Bowler", category: "D-Tier", costLakh: 40, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/20236.png") },
-  { teamSlug: "dc", name: "Tristan Stubbs", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost" },
-  { teamSlug: "dc", name: "David Miller", position: "Batsman", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "dc", name: "Kyle Jamieson", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "dc", name: "Mukesh Kumar", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "dc", name: "Lungisani Ngidi", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "dc", name: "Prithvi Shaw", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "dc", name: "Vipraj Nigam", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "dc", name: "Ashutosh Sharma", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "dc", name: "Auqib Dar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "dc", name: "Sameer Rizvi", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "dc", name: "Madhav Tiwari", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "dc", name: "Tripurana Vijay", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "dc", name: "Tristan Stubbs", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost", photoUrl: DC_ASSET(74761) },
+  { teamSlug: "dc", name: "David Miller", position: "Batsman", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: DC_ASSET(5313) },
+  { teamSlug: "dc", name: "Kyle Jamieson", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: DC_ASSET(63865) },
+  { teamSlug: "dc", name: "Mukesh Kumar", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: DC_ASSET(65723) },
+  // Site spells this "Lungi Ngidi" (same real player as our "Lungisani Ngidi").
+  { teamSlug: "dc", name: "Lungisani Ngidi", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: DC_ASSET(64225) },
+  { teamSlug: "dc", name: "Prithvi Shaw", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: DC_ASSET(66812) },
+  { teamSlug: "dc", name: "Vipraj Nigam", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: DC_ASSET(88677) },
+  { teamSlug: "dc", name: "Ashutosh Sharma", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: DC_ASSET(68176) },
+  // Was "Auqib Dar" — corrected to "Auqib Nabi", the name both
+  // delhicapitals.in's own squad page AND ESPNcricinfo's Dec 2026 auction
+  // preview independently use; nothing confirms "Dar" as correct.
+  { teamSlug: "dc", name: "Auqib Nabi", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: DC_ASSET(70172) },
+  { teamSlug: "dc", name: "Sameer Rizvi", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: DC_ASSET(71376) },
+  { teamSlug: "dc", name: "Madhav Tiwari", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: DC_ASSET(124649) },
+  { teamSlug: "dc", name: "Tripurana Vijay", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: DC_ASSET(90635) },
 
   // ===== Lucknow Super Giants (18) =====
   { teamSlug: "lsg", name: "Kuldeep Yadav", position: "Bowler", category: "Elite", costLakh: 1350, source: "trade", tradedFrom: "dc", photoUrl: IPLT20_ASSET("player/8903/1396/20030.png") },
@@ -361,47 +384,56 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "pbks", name: "Hardik Pandya", position: "All-rounder", category: "Elite", costLakh: 1800, source: "trade", tradedFrom: "mi", photoUrl: IPLT20_ASSET("player/8903/1854/16093.png") },
   // Shreyas Iyer's real cost is his 2025 AUCTION price (not a retention) —
   // PBKS's captain, confirmed retained for this cycle too.
-  { teamSlug: "pbks", name: "Shreyas Iyer", position: "Batsman", category: "Marquee", costLakh: 2675, source: "2025-auction-price" },
-  { teamSlug: "pbks", name: "Shashank Singh", position: "All-rounder", category: "C-Tier", costLakh: 550, source: "2025-retention-cost" },
-  { teamSlug: "pbks", name: "Prabhsimran Singh", position: "Wicketkeeper", category: "C-Tier", costLakh: 400, source: "2025-retention-cost" },
-  { teamSlug: "pbks", name: "Marcus Stoinis", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "pbks", name: "Yuzvendra Chahal", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "pbks", name: "Azmatullah Omarzai", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "pbks", name: "Harpreet Brar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Priyansh Arya", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Ben Dwarshuis", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Cooper Connolly", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Xavier Bartlett", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Yash Thakur", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "pbks", name: "Harnoor Pannu", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "pbks", name: "Musheer Khan", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "pbks", name: "Suryansh Shedge", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "pbks", name: "Vishnu Vinod", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "pbks", name: "Vyshak Vijaykumar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "pbks", name: "Shreyas Iyer", position: "Batsman", category: "Marquee", costLakh: 2675, source: "2025-auction-price", photoUrl: PBKS_ASSET(63961) },
+  { teamSlug: "pbks", name: "Shashank Singh", position: "All-rounder", category: "C-Tier", costLakh: 550, source: "2025-retention-cost", photoUrl: PBKS_ASSET(63520) },
+  { teamSlug: "pbks", name: "Prabhsimran Singh", position: "Wicketkeeper", category: "C-Tier", costLakh: 400, source: "2025-retention-cost", photoUrl: PBKS_ASSET(70222) },
+  { teamSlug: "pbks", name: "Marcus Stoinis", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: PBKS_ASSET(4311) },
+  { teamSlug: "pbks", name: "Yuzvendra Chahal", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: PBKS_ASSET(9844) },
+  { teamSlug: "pbks", name: "Azmatullah Omarzai", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: PBKS_ASSET(67516) },
+  { teamSlug: "pbks", name: "Harpreet Brar", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(70500) },
+  { teamSlug: "pbks", name: "Priyansh Arya", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(71366) },
+  { teamSlug: "pbks", name: "Ben Dwarshuis", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(64473) },
+  { teamSlug: "pbks", name: "Cooper Connolly", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(74410) },
+  { teamSlug: "pbks", name: "Xavier Bartlett", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(66516) },
+  { teamSlug: "pbks", name: "Yash Thakur", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: PBKS_ASSET(66819) },
+  // Site spells this "Harnoor Singh" (same real player as our "Harnoor Pannu").
+  { teamSlug: "pbks", name: "Harnoor Pannu", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: PBKS_ASSET(89196) },
+  { teamSlug: "pbks", name: "Musheer Khan", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: PBKS_ASSET(94786) },
+  // Received from GT in exchange for Suryansh Shedge — see the GT section
+  // above (our earlier data had this swap backwards). photoUrl is still his
+  // real photo (just hosted on gujarattitansipl.com, where it was originally
+  // sourced — team-hosting isn't what makes it valid).
+  { teamSlug: "pbks", name: "Gurnoor Brar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "trade", tradedFrom: "gt", photoUrl: GT_ASSET(90572) },
+  { teamSlug: "pbks", name: "Vishnu Vinod", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: PBKS_ASSET(64783) },
+  { teamSlug: "pbks", name: "Vyshak Vijaykumar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: PBKS_ASSET(67628) },
 
   // ===== Gujarat Titans (22) =====
   { teamSlug: "gt", name: "Harshal Patel", position: "All-rounder", category: "A-Tier", costLakh: 400, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/18000.png") },
   { teamSlug: "gt", name: "Rashid Khan", position: "Bowler", category: "Marquee", costLakh: 1800, source: "2025-retention-cost" },
-  { teamSlug: "gt", name: "Shubman Gill", position: "Batsman", category: "Elite", costLakh: 1650, source: "2025-retention-cost" },
-  { teamSlug: "gt", name: "Sai Sudharsan", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost" },
-  { teamSlug: "gt", name: "Rahul Tewatia", position: "All-rounder", category: "B-Tier", costLakh: 800, source: "2025-retention-cost" },
-  { teamSlug: "gt", name: "Jos Buttler", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal" },
+  { teamSlug: "gt", name: "Shubman Gill", position: "Batsman", category: "Elite", costLakh: 1650, source: "2025-retention-cost", photoUrl: GT_ASSET(66818) },
+  { teamSlug: "gt", name: "Sai Sudharsan", position: "Batsman", category: "A-Tier", costLakh: 1000, source: "2025-retention-cost", photoUrl: GT_ASSET(69500) },
+  { teamSlug: "gt", name: "Rahul Tewatia", position: "All-rounder", category: "B-Tier", costLakh: 800, source: "2025-retention-cost", photoUrl: GT_ASSET(64440) },
+  { teamSlug: "gt", name: "Jos Buttler", position: "Wicketkeeper", category: "Elite", costLakh: 150, source: "nominal", photoUrl: GT_ASSET(9782) },
   { teamSlug: "gt", name: "Kagiso Rabada", position: "Bowler", category: "Elite", costLakh: 150, source: "nominal" },
   { teamSlug: "gt", name: "Mohammad Siraj", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "gt", name: "Washington Sundar", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "gt", name: "Glenn Phillips", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "gt", name: "Jason Holder", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal" },
+  { teamSlug: "gt", name: "Washington Sundar", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: GT_ASSET(65859) },
+  { teamSlug: "gt", name: "Glenn Phillips", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: GT_ASSET(65295) },
+  { teamSlug: "gt", name: "Jason Holder", position: "All-rounder", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: GT_ASSET(10232) },
   { teamSlug: "gt", name: "Prasidh Krishna", position: "Bowler", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "gt", name: "Tom Banton", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal" },
+  { teamSlug: "gt", name: "Tom Banton", position: "Wicketkeeper", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: GT_ASSET(66923) },
   { teamSlug: "gt", name: "Jayant Yadav", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "gt", name: "R. Sai Kishore", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "gt", name: "Nishant Sindhu", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "gt", name: "Anuj Rawat", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "gt", name: "Ashok Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "gt", name: "Gurnoor Singh Brar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "gt", name: "Kumar Kushagra", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "gt", name: "R. Sai Kishore", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: GT_ASSET(66438) },
+  { teamSlug: "gt", name: "Nishant Sindhu", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: GT_ASSET(88873) },
+  { teamSlug: "gt", name: "Anuj Rawat", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: GT_ASSET(67752) },
+  { teamSlug: "gt", name: "Ashok Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: GT_ASSET(91316) },
+  // Traded to PBKS for Suryansh Shedge (confirmed by ESPNcricinfo's Dec 2026
+  // team-by-team auction preview) — our earlier data had this swap backwards.
+  // photoUrl is still his real photo (just hosted on punjabkingsipl.in, where
+  // it was originally sourced — team-hosting isn't what makes it valid).
+  { teamSlug: "gt", name: "Suryansh Shedge", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "trade", tradedFrom: "pbks", photoUrl: PBKS_ASSET(71951) },
+  { teamSlug: "gt", name: "Kumar Kushagra", position: "Wicketkeeper", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: GT_ASSET(74097) },
   { teamSlug: "gt", name: "Manav Suthar", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "gt", name: "Mohd. Arshad Khan", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "gt", name: "Mohd. Arshad Khan", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: GT_ASSET(82839) },
 
   // ===== Rajasthan Royals (19) =====
   { teamSlug: "rr", name: "Mohammed Shami", position: "Bowler", category: "A-Tier", costLakh: 800, source: "trade", tradedFrom: "lsg", photoUrl: IPLT20_ASSET("player/8903/2880/11458.png") },
@@ -409,23 +441,23 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   // Ravindra Jadeja and Ravi Bishnoi both moved RR's way via the same
   // already-settled earlier trade/transfer activity as Samson above
   // (confirmed via follow-up search) — real 2025 costs reused as-is.
-  { teamSlug: "rr", name: "Ravindra Jadeja", position: "All-rounder", category: "Elite", costLakh: 1800, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Ravi Bishnoi", position: "Bowler", category: "A-Tier", costLakh: 1100, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Yashasvi Jaiswal", position: "Batsman", category: "Marquee", costLakh: 1800, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Riyan Parag", position: "All-rounder", category: "A-Tier", costLakh: 1400, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Dhruv Jurel", position: "Wicketkeeper", category: "A-Tier", costLakh: 1400, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Sandeep Sharma", position: "Bowler", category: "C-Tier", costLakh: 400, source: "2025-retention-cost" },
-  { teamSlug: "rr", name: "Jofra Archer", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal" },
-  { teamSlug: "rr", name: "Vaibhav Sooryavanshi", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "rr", name: "Dasun Shanaka", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "rr", name: "Lhuan-dre Pretorius", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "rr", name: "Donovan Ferreira", position: "Wicketkeeper", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "rr", name: "Nandre Burger", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal" },
-  { teamSlug: "rr", name: "Aman Rao Perala", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "rr", name: "Brijesh Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "rr", name: "Shubham Dubey", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "rr", name: "Sushant Mishra", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
-  { teamSlug: "rr", name: "Yash Raj Punja", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal" },
+  { teamSlug: "rr", name: "Ravindra Jadeja", position: "All-rounder", category: "Elite", costLakh: 1800, source: "2025-retention-cost", photoUrl: RR_ASSET(3850) },
+  { teamSlug: "rr", name: "Ravi Bishnoi", position: "Bowler", category: "A-Tier", costLakh: 1100, source: "2025-retention-cost", photoUrl: RR_ASSET(71288) },
+  { teamSlug: "rr", name: "Yashasvi Jaiswal", position: "Batsman", category: "Marquee", costLakh: 1800, source: "2025-retention-cost", photoUrl: RR_ASSET(69238) },
+  { teamSlug: "rr", name: "Riyan Parag", position: "All-rounder", category: "A-Tier", costLakh: 1400, source: "2025-retention-cost", photoUrl: RR_ASSET(66939) },
+  { teamSlug: "rr", name: "Dhruv Jurel", position: "Wicketkeeper", category: "A-Tier", costLakh: 1400, source: "2025-retention-cost", photoUrl: RR_ASSET(71370) },
+  { teamSlug: "rr", name: "Sandeep Sharma", position: "Bowler", category: "C-Tier", costLakh: 400, source: "2025-retention-cost", photoUrl: RR_ASSET(10116) },
+  { teamSlug: "rr", name: "Jofra Archer", position: "Bowler", category: "A-Tier", costLakh: 100, source: "nominal", photoUrl: RR_ASSET(64254) },
+  { teamSlug: "rr", name: "Vaibhav Sooryavanshi", position: "Batsman", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: RR_ASSET(114349) },
+  { teamSlug: "rr", name: "Dasun Shanaka", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal", photoUrl: RR_ASSET(59067) },
+  { teamSlug: "rr", name: "Lhuan-dre Pretorius", position: "Batsman", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: RR_ASSET(109249) },
+  { teamSlug: "rr", name: "Donovan Ferreira", position: "Wicketkeeper", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: RR_ASSET(23487) },
+  { teamSlug: "rr", name: "Nandre Burger", position: "Bowler", category: "C-Tier", costLakh: 50, source: "nominal", photoUrl: RR_ASSET(66195) },
+  { teamSlug: "rr", name: "Aman Rao Perala", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: RR_ASSET(88692) },
+  { teamSlug: "rr", name: "Brijesh Sharma", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: RR_ASSET(133689) },
+  { teamSlug: "rr", name: "Shubham Dubey", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: RR_ASSET(83453) },
+  { teamSlug: "rr", name: "Sushant Mishra", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: RR_ASSET(71380) },
+  { teamSlug: "rr", name: "Yash Raj Punja", position: "All-rounder", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: RR_ASSET(100840) },
 ];
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -796,27 +828,29 @@ export const OPEN_POOL_PLAYERS: OpenPoolPlayer[] = [
 
 /**
  * 3. TEAM_STRATEGIES: NOT real data like the two lists above — this is
- * grounded analysis, not fact. Each team's must-have/avoid picks (chosen
- * only from OPEN_POOL_PLAYERS above) and per-category budget targets are
- * this session's read of real auction-preview coverage of each franchise's
- * actual needs (gaps left by this cycle's real releases/retentions, and in
- * some cases a specific named target from that coverage), translated into
- * this mock's own category ladder and in-game economy. Sources:
- * https://sports.yahoo.com/articles/ipl-2027-auction-every-team-172001170.html
- * (team-by-team needs/targets), https://www.yardbarker.com/cricket/articles/ipl_2027_auction_3_biggest_weaknesses_mumbai_indians_must_fix/s1_17781_44420265,
- * https://sports.yahoo.com/articles/kkr-likely-auction-targets-buy-085001914.html,
- * https://sports.yahoo.com/articles/ipl-2027-mini-auction-rcb-122112549.html,
- * https://whatsthescore.in/blog/csk-ipl-2027-squad-analysis-strongest-playing-xi.
- * Where a real named target isn't in our 76-player pool (it's registered in
- * a lower, unpublished tier), the closest same-role player actually in the
- * pool stands in instead — e.g. PBKS's real target Lockie Ferguson isn't
- * here, so Riley Meredith (same express-pace role, Elite tier) fills in.
- * Some avoids exist only to keep two teams from scripting a double-chase of
- * the same player they can't both realistically land (e.g. DC avoids Trent
- * Boult once he's KKR's must-have) — not a claim either team actually
- * avoided that real player. A couple of overlaps are left deliberately
- * intact where the real coverage names the SAME player as a target for two
- * teams (Shimron Hetmyer for both SRH and RR) — real contention, not a bug.
+ * grounded analysis, not fact. SUPERSEDED Dec 2026: every team's
+ * mustHaveNames/avoidNames below were rewritten from ESPNcricinfo's
+ * team-by-team "how the teams stack up right now and what they need for
+ * IPL 2027" preview (published ahead of the real Dec 16, 2026 auction) —
+ * each team's own "Gaps in the squad" + "Potential targets" lines, picked
+ * only from OPEN_POOL_PLAYERS above, cross-checked against each team's real
+ * remaining overseas-slot count (OFFICIAL_TEAM_SNAPSHOT) so no team's two
+ * must-haves both need an overseas slot it doesn't have (RCB, with only 1
+ * overseas slot left, got Shimron Hetmyer — its real overseas-slot-shaped
+ * need — plus a domestic backup target instead of a second overseas name).
+ * The earlier picks (sourced from older/vaguer general coverage before this
+ * more specific, dated preview existed) barely overlapped with it — only
+ * Spencer Johnson (MI) and Jake Fraser-McGurk (SRH) survived unchanged.
+ * Where the named target isn't in our 282-player register, it's dropped
+ * (PBKS's real target B Yeshwanth; DC's PV Satyanarayana Raju) rather than
+ * invented. Overlaps across teams are left deliberately intact where the
+ * preview itself names the SAME player for multiple teams (Shimron Hetmyer
+ * for DC/RCB/GT; Sonny Baker for CSK/MI/LSG/RR) — real contention among
+ * real franchises, not a bug. avoidNames are only ever a player the team
+ * itself just released (KKR/Umran Malik, RR/Shimron Hetmyer) or the
+ * headline name that doesn't fix their specific stated need (CSK/Ben
+ * Stokes, LSG/Rachin Ravindra) — both drawn directly from the preview's own
+ * text, never invented.
  */
 export type TeamStrategySeed = {
   teamSlug: string;
@@ -827,108 +861,98 @@ export type TeamStrategySeed = {
 
 export const TEAM_STRATEGIES: TeamStrategySeed[] = [
   {
-    // Pace attack is the real, widely-cited concern (Khaleel Ahmed and
-    // Nathan Ellis both left); no clean Indian-spin-allrounder fit exists
-    // in the open pool, so this strategy leans entirely on death pace.
+    // Real gap: "go shopping for at least one overseas seamer" after losing
+    // Ellis/Johnson/Henry/Khaleel. Both named targets are overseas Marquee
+    // pacers — CSK has exactly 2 overseas slots left, so both fit.
     teamSlug: "csk",
-    mustHaveNames: ["Matheesha Pathirana", "Gerald Coetzee"],
-    avoidNames: ["Ben Stokes"], // the marquee headline name, not the bowling fix they actually need
-    budgetTargetsByCategory: { Marquee: 450, "B-Tier": 90 },
+    mustHaveNames: ["Mahli Beardman", "Sonny Baker"],
+    avoidNames: ["Ben Stokes"], // the article's biggest headline name, not the seam-bowling fix CSK actually needs
+    budgetTargetsByCategory: { Marquee: 450 },
   },
   {
-    // Real coverage names both of these almost verbatim: a wrist-spinner to
-    // replace the released slow-bowling options, and overseas pace to share
-    // the new ball with Bumrah.
+    // Real gap: seam-bowling reinforcement after losing Boult/Chahar/
+    // Bhagat/Pandya — both named targets are overseas Marquee pacers, and
+    // MI has exactly 2 overseas slots left, so both fit.
     teamSlug: "mi",
-    mustHaveNames: ["Wanindu Hasaranga", "Spencer Johnson"],
-    // Jonny Bairstow (the original avoid here — De Kock already covers the
-    // keeper slot) isn't in the real final 282-player register; dropped
-    // rather than invented a replacement avoid with no real backing.
+    mustHaveNames: ["Sonny Baker", "Mahli Beardman"],
     avoidNames: [],
-    budgetTargetsByCategory: { Marquee: 500, "A-Tier": 130 },
+    budgetTargetsByCategory: { Marquee: 500 },
   },
   {
-    // Only 1 overseas slot (fewest in the league) — one overseas all-rounder
-    // pick has to do double duty as death-overs cover for David/Shepherd.
+    // Only 1 overseas slot left (fewest in the league) — Hetmyer (the
+    // article's own top-named target, an "allrounder or a batter" for that
+    // one slot) fills it; Saharan is the article's domestic backup name,
+    // matching the stated need for cover behind the injured Venkatesh Iyer.
     teamSlug: "rcb",
-    mustHaveNames: ["David Wiese", "Umesh Yadav"],
-    // David Warner (the original avoid here) isn't in the real final
-    // 282-player register — dropped rather than invented a replacement.
+    mustHaveNames: ["Shimron Hetmyer", "Uday Saharan"],
     avoidNames: [],
-    budgetTargetsByCategory: { Elite: 180, "B-Tier": 90 },
+    budgetTargetsByCategory: { Marquee: 220, "E-Tier": 40 },
   },
   {
-    // Rahane's retirement plus Pathirana's release left two real gaps: death
-    // pace and a middle-order Indian finisher. Rahmanullah Gurbaz (a third
-    // mustHave here originally) isn't in the real final 282-player register
-    // — dropped rather than invented a replacement keeper target.
+    // Real gap: a top-order partner for Finn Allen (Hope) plus fast-bowling
+    // depth after losing Pathirana/Mustafizur/Muzarabani/Umran Malik
+    // (Stokes). Both are the article's own top 2 named KKR targets.
     teamSlug: "kkr",
-    mustHaveNames: ["Trent Boult", "Rahul Tripathi"],
+    mustHaveNames: ["Shai Hope", "Ben Stokes"],
     avoidNames: ["Umran Malik"], // a player KKR itself just released
-    budgetTargetsByCategory: { Marquee: 480, "B-Tier": 100 },
+    budgetTargetsByCategory: { Marquee: 480 },
   },
   {
-    // Travis Head's opt-out leaves an opener-shaped hole; Hetmyer is also
-    // explicitly named in coverage as an SRH target (not just RR's below).
-    // David Warner (the original pick for the opener gap) isn't in the real
-    // final 282-player register — Jake Fraser-McGurk fills the same opener
-    // role (he was already in this file as "a second opener once Warner's
-    // in"; with Warner gone that's no longer redundant, it's the real fit).
+    // Real gap: the "Travis Head-sized hole" at the top of the order — both
+    // named targets are top-order Marquee batters, the article's own top 2
+    // for SRH.
     teamSlug: "srh",
-    mustHaveNames: ["Jake Fraser-McGurk", "Shimron Hetmyer"],
+    mustHaveNames: ["Shai Hope", "Jake Fraser-McGurk"],
     avoidNames: [],
     budgetTargetsByCategory: { Marquee: 520 },
   },
   {
-    // Starc's opt-out needs a like-for-like overseas pace leader; Nair is a
-    // plausible buy-back for the Indian middle-order cover they also lost.
+    // Real gap: "an opening batter of pedigree to partner KL Rahul" (Hope/
+    // Fraser-McGurk both fit) and seam depth behind Ngidi/Nabi/Mukesh
+    // Kumar (Boult) — all three are DC's own named targets; picking the top
+    // 2 (DC competes with SRH for the same opener names per the article).
     teamSlug: "dc",
-    mustHaveNames: ["Anrich Nortje", "Karun Nair"],
-    avoidNames: ["Trent Boult"], // leave the other marquee pacer to KKR
-    budgetTargetsByCategory: { Marquee: 460, "B-Tier": 90 },
+    mustHaveNames: ["Shai Hope", "Jake Fraser-McGurk"],
+    avoidNames: [],
+    budgetTargetsByCategory: { Marquee: 460 },
   },
   {
-    // Real coverage's named pace target (Lockie Ferguson) isn't in this
-    // pool — Meredith fills the same express-pace role at a cheaper tier,
-    // which also fits PBKS's more modest remaining purse.
+    // Real gap: replacing Arshdeep Singh (traded to MI) and Marco Jansen
+    // (retired) — Boult is PBKS's own top-named target; Beardman (also
+    // named for PBKS) is the second overseas option. Purse/slots are TBC
+    // pending the Jansen situation, so this leans more modest than LSG/MI's
+    // same-tier targets.
     teamSlug: "pbks",
-    mustHaveNames: ["Riley Meredith", "Deepak Hooda"],
-    // Jhye Richardson (the original avoid here — same role as Meredith,
-    // pricier tier) isn't in the real final 282-player register; dropped.
+    mustHaveNames: ["Trent Boult", "Mahli Beardman"],
     avoidNames: [],
-    budgetTargetsByCategory: { Elite: 190, "B-Tier": 90 },
+    budgetTargetsByCategory: { Marquee: 420 },
   },
   {
-    // Both of RR's own real releases are named as plausible buy-backs in
-    // coverage: Hetmyer for the No. 6/7 finisher slot, Deshpande for pace
-    // depth behind Archer/Shami.
+    // Real gap: a death bowler to ease Archer/Shami's load (Baker) and more
+    // Indian pace options (Avesh Khan) — both RR's own named targets.
     teamSlug: "rr",
-    mustHaveNames: ["Shimron Hetmyer", "Tushar Deshpande"],
-    // Kyle Mayers (the original avoid here) isn't in the real final
-    // 282-player register — dropped rather than invented a replacement.
-    avoidNames: [],
-    budgetTargetsByCategory: { Marquee: 470, "A-Tier": 130 },
+    mustHaveNames: ["Sonny Baker", "Avesh Khan"],
+    avoidNames: ["Shimron Hetmyer"], // a player RR itself just released
+    budgetTargetsByCategory: { Marquee: 470 },
   },
   {
-    // Smallest real remaining purse in the league — both picks sit in the
-    // same affordable Premium tier rather than reaching for Marquee. Kyle
-    // Mayers (the original other Premium pick) isn't in the real final
-    // 282-player register — Billy Stanlake is the only other real player at
-    // the 125-lakh Premium tier (the register has exactly 2: Forde and him).
+    // Real gap: a middle-order overseas batter for one of GT's 2 remaining
+    // overseas slots (Hetmyer, GT's own top-named target) plus domestic
+    // depth (Chaudhary) — GT has the smallest remaining purse in the
+    // league, so this is a focused, not wild, spend.
     teamSlug: "gt",
-    mustHaveNames: ["Billy Stanlake", "Matthew Forde"],
-    avoidNames: ["David Wiese"], // pricier Elite-tier alternative to this tier
-    budgetTargetsByCategory: { Premium: 160 },
+    mustHaveNames: ["Shimron Hetmyer", "Nikhil Chaudhary"],
+    avoidNames: [],
+    budgetTargetsByCategory: { Marquee: 250, "A-Tier": 130 },
   },
   {
-    // Largest remaining purse in the league, and it shows: both picks are
-    // Marquee-tier, going after a frontline pacer (replacing Shami/Avesh/
-    // Nortje) and an overseas top-order anchor. Jhye Richardson (the
-    // original pace pick) isn't in the real final 282-player register —
-    // Adam Milne (NZ express pace, also Marquee/200) fills the same need.
+    // Largest remaining purse in the league, and it shows: LSG's own top 2
+    // named targets, both overseas Marquee all-rounders/pace (Baker for the
+    // "biggest purse, could bid big" overseas seamer gap; Stokes as the
+    // headline all-rounder option if Inglis' availability stays uncertain).
     teamSlug: "lsg",
-    mustHaveNames: ["Adam Milne", "Daryl Mitchell"],
-    avoidNames: ["Rachin Ravindra"], // an opener-profile bat, not the anchor role they need
+    mustHaveNames: ["Sonny Baker", "Ben Stokes"],
+    avoidNames: ["Rachin Ravindra"], // an opener-profile bat, not the anchor role LSG needs
     budgetTargetsByCategory: { Marquee: 550 },
   },
 ];

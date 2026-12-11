@@ -154,9 +154,11 @@ export async function runAuctionSimulationAction(
     // into full roster displays for the run switcher — the rest are
     // summarized above but never individually shown.
     // Players every team already had BEFORE this simulation (retained/
-    // traded, pre-auction) — excluded from the per-run roster display below
-    // so it shows what the RUN itself decided, not the starting squads the
-    // manager can already see in full on the All Rosters tab.
+    // traded, pre-auction, or already won live) — INCLUDED in the per-run
+    // roster display below (tagged isPreExisting) so a mid-auction
+    // simulation shows each team's real, full projected squad and budget,
+    // not just this run's own new picks with the real starting point
+    // invisible.
     const preExistingPlayerIds = new Set(snapshot.sales.map((s) => s.playerId));
 
     const runDisplays: SimulationRunDisplay[] = runsForDisplay
@@ -178,20 +180,16 @@ export async function runAuctionSimulationAction(
           isSelf: r.teamId === snapshot.selfTeamId,
           budgetRemaining: r.budgetRemaining,
           teamStrength: r.teamStrength,
-          // r.entries.length BEFORE the pre-existing filter below — the
-          // team's real slot count, not just how many rows this run's
-          // trimmed-down player list happens to show.
           slotsFilled: r.entries.length,
           slotsTotal: totalSlotsByTeamId.get(r.teamId) ?? r.entries.length,
-          players: r.entries
-            .filter((e) => !preExistingPlayerIds.has(e.playerId))
-            .map((e) => ({
-              playerId: e.playerId,
-              playerName: playerNameById.get(e.playerId) ?? e.playerId,
-              categoryName: categoryNameById.get(e.categoryId) ?? e.categoryId,
-              price: e.price,
-              valueScore: e.valueScore,
-            })),
+          players: r.entries.map((e) => ({
+            playerId: e.playerId,
+            playerName: playerNameById.get(e.playerId) ?? e.playerId,
+            categoryName: categoryNameById.get(e.categoryId) ?? e.categoryId,
+            price: e.price,
+            valueScore: e.valueScore,
+            isPreExisting: preExistingPlayerIds.has(e.playerId),
+          })),
         }))
         .sort((a, b) => Number(b.isSelf) - Number(a.isSelf));
 

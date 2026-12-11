@@ -55,6 +55,12 @@ export type ChatContext = {
    * to come. */
   totalPlayersSold: number;
   totalPlayersRemaining: number;
+  /** Came up for bidding and got no winning bid (status UNSOLD) — still
+   * back in the open pool (counted in totalPlayersRemaining too) and can be
+   * put up again, but distinct from "never yet offered". Without this the
+   * assistant has no way to answer "how many went unsold" and will wrongly
+   * guess zero. */
+  totalPlayersUnsold: number;
   /** Same live-bid-only sold count, broken down per category name — every
    * category with at least one player in the auction appears here, even at
    * 0 sold. */
@@ -99,6 +105,7 @@ export async function gatherChatContext(entryId: string): Promise<ChatContext> {
     // counted as "remaining" either way.
     totalPlayersSold: state.players.filter((p) => p.status === "SOLD" && p.soldVia === "LIVE_BID").length,
     totalPlayersRemaining: state.players.filter((p) => p.status !== "SOLD").length,
+    totalPlayersUnsold: state.players.filter((p) => p.status === "UNSOLD").length,
     soldCountByCategory: state.players.reduce<Record<string, number>>((acc, p) => {
       acc[p.categoryName] = (acc[p.categoryName] ?? 0) + (p.status === "SOLD" && p.soldVia === "LIVE_BID" ? 1 : 0);
       return acc;
@@ -387,27 +394,46 @@ async function buildSoldHistory(entryId: string): Promise<SoldPlayerRecord[]> {
     });
 }
 
+/** Players currently sitting at status UNSOLD — came up for bidding and got
+ * no winning bid (or had a sale reverted via a correction), and are back in
+ * the open pool to be offered again. Built the same way buildSoldHistory is,
+ * for the same reason: without a real list/count here the assistant has
+ * nothing to answer "how many went unsold" from and will wrongly guess zero. */
+async function buildUnsoldList(entryId: string): Promise<{ name: string; category: string; basePrice: number }[]> {
+  const state = await loadState(entryId);
+  return state.players
+    .filter((p) => p.status === "UNSOLD")
+    .map((p) => ({ name: p.name, category: p.categoryName, basePrice: Number(p.basePrice) }));
+}
+
 /** The fixed instructions plus the full, real sale history as of right
  * now — rebuilt for every question, not cached, so "who was sold last" /
  * "what did X go for" / "list every Elite sale" all answer directly from
  * real data already in hand, no tool call needed. */
 async function buildSystemPrompt(entryId: string): Promise<string> {
   const soldHistory = await buildSoldHistory(entryId);
+  const unsoldPlayers = await buildUnsoldList(entryId);
   return (
     `${CHAT_SYSTEM_PROMPT}\n\nFull live-bid sale history so far, chronological (excludes retained/` +
     `pre-assigned players, already covered by the sold counts above): ` +
-    JSON.stringify(soldHistory)
+    `${JSON.stringify(soldHistory)}\n\nPlayers currently UNSOLD — came up for bidding and got no winning ` +
+    `bid, still in the open pool to be offered again (${unsoldPlayers.length} total): ` +
+    JSON.stringify(unsoldPlayers)
   );
 }
 
 export const CHAT_SYSTEM_PROMPT =
   "You are a concise auction assistant helping a fantasy-cricket-auction team manager. " +
   "Your context message already gives you real data directly — the manager's own budget/slots/must-haves/" +
-  "avoids/budget targets, and an allTeams list with every team's budget/slots (PUBLIC data, already visible " +
-  "to everyone on the live auction view). Read numbers straight out of that context and state them directly " +
-  "— you do NOT need a tool call for anything already given to you there, including another team's budget " +
-  "or slots from allTeams. Only call a tool for something NOT already in context: bid guidance for a named " +
-  "player, resolving who's on the clock, or a what-if calculation. " +
+  "avoids/budget targets, an allTeams list with every team's budget/slots (PUBLIC data, already visible " +
+  "to everyone on the live auction view), the full live-bid sale history, and the full list of players " +
+  "currently UNSOLD (came up for bidding, got no winning bid, back in the open pool). For 'how many players " +
+  "went unsold' / 'which players are unsold', read the count/list directly from that UNSOLD data — do NOT " +
+  "say none went unsold just because the sale history or getTeamSnapshot's sold counts don't mention them; " +
+  "sold and unsold are two separate, both-real lists. Read numbers straight out of that context and state " +
+  "them directly — you do NOT need a tool call for anything already given to you there, including another " +
+  "team's budget or slots from allTeams. Only call a tool for something NOT already in context: bid " +
+  "guidance for a named player, resolving who's on the clock, or a what-if calculation. " +
   "The one thing you do NOT have, for any team other than the manager's own, is their must-haves, avoids, " +
   "or budget targets — that's private and simply isn't given to you. If asked about a rival's strategy, say " +
   "plainly that you only have their public budget/slots, not their private plans — never invent one. " +

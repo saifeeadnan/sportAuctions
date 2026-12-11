@@ -7,6 +7,11 @@ export type RivalRosterPlayerDisplay = {
   categoryName: string;
   price: number;
   valueScore: number | null;
+  /** True for a player the team already had BEFORE this simulation run
+   * (retained/traded/already won live) — shown alongside this run's own
+   * picks so the displayed squad is the team's real projected outcome, not
+   * just the delta. */
+  isPreExisting?: boolean;
 };
 
 export type RivalRosterDisplay = {
@@ -15,10 +20,7 @@ export type RivalRosterDisplay = {
   isSelf: boolean;
   budgetRemaining: number;
   teamStrength: number;
-  /** The team's real total slots filled (pre-existing + any since) and
-   * roster size — independent of `players.length` below, which a caller
-   * (the Simulate tab) may have trimmed to just this run's own picks while
-   * the team's actual slot count still reflects everything. */
+  /** The team's real total slots filled (pre-existing + any since). */
   slotsFilled: number;
   slotsTotal: number;
   players: RivalRosterPlayerDisplay[];
@@ -66,7 +68,12 @@ export function RivalRostersPanel({ rosters }: { rosters: RivalRosterDisplay[] }
                 <tbody>
                   {r.players.map((p) => (
                     <tr key={p.playerId} className="border-b border-black/5 dark:border-solarized-base01/20 last:border-0">
-                      <td className="py-2 pr-4">{p.playerName}</td>
+                      <td className="py-2 pr-4">
+                        <span className="inline-flex items-center gap-2">
+                          {p.playerName}
+                          {p.isPreExisting && <Badge variant="neutral">Already secured</Badge>}
+                        </span>
+                      </td>
                       <td className="py-2 pr-4">{p.categoryName}</td>
                       <td className="py-2 pr-4 text-right tabular-nums">{p.price.toLocaleString()}</td>
                       <td className="py-2 pr-2 text-right tabular-nums">

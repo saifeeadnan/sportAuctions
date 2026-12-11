@@ -40,8 +40,8 @@ export function WishlistStatusBadge({
       <div className="flex items-center gap-2">
         <Badge variant={STATUS_VARIANT[summary.status]}>{STATUS_LABEL[summary.status]}</Badge>
         <span className="text-sm text-black/60 dark:text-solarized-base0">
-          ~{Math.round(summary.totalEstimatedRemainingCost).toLocaleString()} estimated for what&apos;s
-          still available
+          ~{Math.round(summary.totalEstimatedRemainingCost).toLocaleString()}{" "}
+          estimated for what&apos;s still available
         </span>
       </div>
       <span className="text-sm text-black/60 dark:text-solarized-base0">
