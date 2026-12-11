@@ -44,9 +44,16 @@ function snapToIncrement(rawAmount: number, basePrice: number, bidIncrement: num
   return Math.round(basePrice + steps * bidIncrement);
 }
 
+// Only soldVia "LIVE_BID" counts — the same real bug rivalCategoryEstimate.ts's
+// own live-average calc already hit and fixed (see its doc comment): a
+// pre-assigned retained/traded player's price is their real-world historical
+// cost, often a retained superstar's premium, not what today's live auction
+// would actually pay. Blending it in here pulled every rival's contested bid,
+// and self's own CONSIDER-branch fallback price, toward a wildly inflated
+// floor in any category with heavy retention activity (e.g. Marquee).
 function liveCategoryAvg(categoryId: string, players: AnalyticsPlayer[], salesSoFar: SaleEvent[]): number | null {
   const categoryPlayerIds = new Set(players.filter((p) => p.categoryId === categoryId).map((p) => p.id));
-  const categorySales = salesSoFar.filter((s) => categoryPlayerIds.has(s.playerId));
+  const categorySales = salesSoFar.filter((s) => categoryPlayerIds.has(s.playerId) && s.soldVia === "LIVE_BID");
   if (categorySales.length === 0) return null;
   return categorySales.reduce((sum, s) => sum + s.price, 0) / categorySales.length;
 }

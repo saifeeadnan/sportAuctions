@@ -140,4 +140,37 @@ first (unlocking password reset + notifications) with MFA following once it exis
 
 ---
 
+## Manager chat assistant — WIP
+
+A conversational assistant on the Live Analytics tab for plain-English questions ("should I bid on
+X?", "why is my wishlist short?", "how many players went unsold?"). Every number it states is
+grounded via real tool calls into the auction engine (`computeBidGuidance`/`computeMaxBid`/
+`computeWishlistFeasibility`), never invented by the model. Provider-agnostic
+(`ChatModelProvider` interface, Groq default / Gemini alternate), with per-manager usage tracked in
+a `ChatAuditLog` table. See `docs/MANAGER_CHAT_ASSISTANT_PLAN.md` for the full design.
+
+**Status:** shipped as a working POC, still being actively hardened. Several real grounding gaps
+were found and fixed in testing: no data for UNSOLD players (it guessed zero), a must-have's
+budget target not split across other pending must-haves sharing the same category, and the
+wishlist-feasibility estimate getting skewed by retained-player costs instead of real live-bid
+prices. Conversation history is client-state-only today (no persistence across reloads), and it
+only works for auctions run through this app — no Mode 2 standalone-auction support (see above).
+
+---
+
+## Monte Carlo auction simulation — WIP
+
+A "Simulate" tab on Analytics v2 that runs many randomized rollouts of the rest of a live auction
+(each rival resolved by a believable, budget/urgency-aware bidding model) to estimate how a
+manager's squad is likely to turn out, which lots they're likely to miss, and whether their
+wishlist/budget targets/predictions are realistic. See `docs/SIMULATION_ALGORITHM.md` for the full
+algorithm.
+
+**Status:** shipped and working, still being tuned. A real performance bug (an O(n^2)-ish
+re-scan per lot — invisible with a thinned-out pool, but ~13x slower on a freshly-seeded one) and
+the same must-have budget-splitting issue as the chat assistant above were both found and fixed in
+testing.
+
+---
+
 <!-- Add new items above this line, most recent first. -->

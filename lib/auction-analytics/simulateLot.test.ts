@@ -81,7 +81,7 @@ describe("resolvePredictedLot", () => {
     const prediction = { playerId: "p1", predictedWinnerTeamId: "rival", predictedAmount: null, predictedMinAmount: null };
     const teamState = new Map<string, TeamRunState>([["rival", { budgetRemaining: 1000, slotsRemaining: 5 }]]);
     const otherGoldPlayer = player("p0");
-    const salesSoFar: SaleEvent[] = [{ playerId: "p0", teamId: "rival", price: 30, timestamp: "t0" }];
+    const salesSoFar: SaleEvent[] = [{ playerId: "p0", teamId: "rival", price: 30, timestamp: "t0", soldVia: "LIVE_BID" }];
 
     const lot = resolvePredictedLot({
       player: p1,
@@ -94,6 +94,29 @@ describe("resolvePredictedLot", () => {
     });
 
     expect(lot).toMatchObject({ teamId: "rival", price: 30 });
+  });
+
+  it("excludes non-LIVE_BID sales (retained/traded players) from the live average — a real reported bug: their real-world historical cost skewed every rival's contested bid and self's own fallback price toward a wildly inflated floor", () => {
+    const prediction = { playerId: "p1", predictedWinnerTeamId: "rival", predictedAmount: null, predictedMinAmount: null };
+    const teamState = new Map<string, TeamRunState>([["rival", { budgetRemaining: 1000, slotsRemaining: 5 }]]);
+    const otherGoldPlayer = player("p0");
+    // A superstar retention at a real historical cost far above base price —
+    // must never feed the "what will a live bid actually cost" average.
+    const salesSoFar: SaleEvent[] = [{ playerId: "p0", teamId: "rival", price: 2000, timestamp: "t0", soldVia: "ADMIN_ASSIGNED" }];
+
+    const lot = resolvePredictedLot({
+      player: p1,
+      category: GOLD,
+      prediction,
+      teamState,
+      unit: 10,
+      players: [p1, otherGoldPlayer],
+      salesSoFar,
+    });
+
+    // Nothing LIVE_BID has sold in "gold" yet, so this falls back to p1's
+    // own base price (10) — NOT any average involving the 2000 retention.
+    expect(lot).toMatchObject({ teamId: "rival", price: 10 });
   });
 
   it("falls back to base price when no amount was predicted and nothing has sold in the category", () => {

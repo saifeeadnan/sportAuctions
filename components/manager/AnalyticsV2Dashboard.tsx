@@ -186,7 +186,7 @@ export function AnalyticsV2Dashboard({
 
         <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-6">
           {tab === "live" && (
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-6 flex-1 min-h-0">
               <section className="flex flex-col gap-2">
                 <h2 className="text-sm font-medium">On the clock</h2>
                 <LiveBidGuidancePanel
@@ -216,7 +216,7 @@ export function AnalyticsV2Dashboard({
                 <WishlistStatusBadge summary={wishlistSummary} hasItems={wishlistItems.length > 0} />
               </section>
 
-              <section className="flex flex-col gap-2">
+              <section className="flex flex-col gap-2 flex-1 min-h-0">
                 <h2 className="text-sm font-medium">
                   Ask the assistant
                   {chatModelLabel && (

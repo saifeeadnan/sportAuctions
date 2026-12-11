@@ -48,12 +48,12 @@ export function ChatAssistantPanel({
   }
 
   return (
-    <div className={`${card} p-4 flex flex-col gap-3`}>
+    <div className={`${card} p-4 flex flex-col gap-3 flex-1 min-h-0`}>
       <p className="text-xs text-black/60 dark:text-solarized-base0">
-        Answers are grounded in your real budget, strategy, and bid-guidance numbers — never invented.
+        Answers are grounded in your real budget, strategy, and bid-guidance numbers.
       </p>
 
-      <div className="flex flex-col gap-2 min-h-[8rem] max-h-80 overflow-y-auto">
+      <div className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
         {messages.length === 0 && (
           <p className="text-sm text-black/50 dark:text-solarized-base01">
             Try: &quot;Should I bid on &lt;player&gt;?&quot; or &quot;What&apos;s my budget situation?&quot;
@@ -65,7 +65,7 @@ export function ChatAssistantPanel({
               className={`text-sm whitespace-pre-wrap rounded-lg px-3 py-2 ${
                 m.role === "user"
                   ? "bg-indigo-600 dark:bg-solarized-blue text-white"
-                  : "bg-indigo-50 dark:bg-solarized-base02"
+                  : "bg-indigo-50 dark:bg-solarized-base01/20"
               }`}
             >
               {m.text}
