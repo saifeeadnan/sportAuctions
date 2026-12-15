@@ -14,7 +14,9 @@
 //    whose team changed via an earlier, already-settled trade before this
 //    cycle (e.g. Sanju Samson to CSK, Ravindra Jadeja to RR, Ravi Bishnoi to
 //    RR — all confirmed via a follow-up search, not assumed).
-// 2. OPEN_POOL_PLAYERS (282 players): the REAL, FINAL IPL 2027 auction
+// 2. OPEN_POOL_PLAYERS (281 players — 282 originally published, minus Jake
+//    Fraser-McGurk's Dec 2026 PSL-driven withdrawal, see below): the REAL,
+//    FINAL IPL 2027 auction
 //    register — superseding this module's earlier 76-player draft (which was
 //    only the top 5 published base-price tiers of the original 1,220-player
 //    registration list). The official list released Dec 3, 2026; sourced via
@@ -146,7 +148,12 @@ export const OFFICIAL_TEAM_SNAPSHOT: Record<
   dc: { players: 16, overseas: 4, spentCr: 90.5, openSlots: 9, overseasSlots: 4 },
   gt: { players: 22, overseas: 6, spentCr: 121.25, openSlots: 3, overseasSlots: 2 },
   kkr: { players: 17, overseas: 5, spentCr: 88.35, openSlots: 8, overseasSlots: 3 },
-  lsg: { players: 18, overseas: 5, spentCr: 82.55, openSlots: 7, overseasSlots: 3 },
+  // players/overseas/openSlots/overseasSlots updated for Mitchell Marsh's
+  // Dec 2026 IPL retirement (see the "Lucknow Super Giants (17 — see note)"
+  // comment above ROSTER_PLAYERS) — same treatment as PBKS's Jansen
+  // retirement. spentCr is left as-is (sourced from the official snapshot
+  // independently of our own roster cost fields, same reasoning as PBKS).
+  lsg: { players: 17, overseas: 4, spentCr: 82.55, openSlots: 8, overseasSlots: 4 },
   mi: { players: 16, overseas: 6, spentCr: 99.75, openSlots: 9, overseasSlots: 2 },
   // players/overseas/openSlots/overseasSlots updated for Marco Jansen's Nov
   // 30, 2026 retirement (see the "Punjab Kings (18 — see note)" comment
@@ -318,7 +325,14 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "dc", name: "Madhav Tiwari", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: DC_ASSET(124649) },
   { teamSlug: "dc", name: "Tripurana Vijay", position: "Batsman", category: "D-Tier", costLakh: 40, source: "nominal", photoUrl: DC_ASSET(90635) },
 
-  // ===== Lucknow Super Giants (18) =====
+  // ===== Lucknow Super Giants (17 — see note) =====
+  // Mitchell Marsh (originally listed here, Elite, nominal cost — his real
+  // contract was actually INR 3.4cr/~$365k per ESPNcricinfo, discovered only
+  // once this news broke) RETIRED from the IPL this week after signing a
+  // record $8.4m deal with PSL's Hyderabad Kingsmen (ESPNcricinfo, Dec 2026).
+  // Same treatment as Marco Jansen's PBKS retirement above: removed rather
+  // than kept as a ghost roster slot, his vacated slot (an overseas one —
+  // Marsh is Australian) left genuinely vacant.
   { teamSlug: "lsg", name: "Kuldeep Yadav", position: "Bowler", category: "Elite", costLakh: 1350, source: "trade", tradedFrom: "dc", photoUrl: IPLT20_ASSET("player/8903/1396/20030.png") },
   // Sam Curran: no real photoUrl — same fallback-silhouette case as Ellis above.
   { teamSlug: "lsg", name: "Sam Curran", position: "All-rounder", category: "B-Tier", costLakh: 240, source: "trade", tradedFrom: "rr" },
@@ -326,7 +340,6 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "lsg", name: "Mayank Yadav", position: "Bowler", category: "A-Tier", costLakh: 1100, source: "2025-retention-cost" },
   { teamSlug: "lsg", name: "Ayush Badoni", position: "Batsman", category: "C-Tier", costLakh: 400, source: "2025-retention-cost" },
   { teamSlug: "lsg", name: "Mohsin Khan", position: "Bowler", category: "C-Tier", costLakh: 400, source: "2025-retention-cost" },
-  { teamSlug: "lsg", name: "Mitchell Marsh", position: "All-rounder", category: "Elite", costLakh: 150, source: "nominal" },
   { teamSlug: "lsg", name: "Aiden Markram", position: "Batsman", category: "A-Tier", costLakh: 100, source: "nominal" },
   { teamSlug: "lsg", name: "Josh Inglis", position: "Wicketkeeper", category: "A-Tier", costLakh: 100, source: "nominal" },
   { teamSlug: "lsg", name: "Abdul Samad", position: "All-rounder", category: "C-Tier", costLakh: 50, source: "nominal" },
@@ -526,7 +539,10 @@ export type OpenPoolPlayer = {
  * source, nationality per player; unstated nationality within an
  * all-domestic set defaults to India, as the source states explicitly). */
 export const OPEN_POOL_PLAYERS: OpenPoolPlayer[] = [
-  // ₹2 crore tier (Marquee) — 25
+  // ₹2 crore tier (Marquee) — 24 (25 originally published; Jake Fraser-McGurk
+  // signed a one-year Multan Sultans PSL deal and explicitly pulled out of
+  // the IPL auction — ESPNcricinfo, Dec 2026 — removed rather than left as
+  // a ghost pool entry)
   { name: "Adam Milne", position: "Bowler", category: "Marquee", nationality: "New Zealand" },
   { name: "Anrich Nortje", position: "Bowler", category: "Marquee", nationality: "South Africa" },
   { name: "Avesh Khan", position: "Bowler", category: "Marquee", nationality: "India" },
@@ -537,7 +553,6 @@ export const OPEN_POOL_PLAYERS: OpenPoolPlayer[] = [
   { name: "Deepak Chahar", position: "Bowler", category: "Marquee", nationality: "India" },
   { name: "Fazalhaq Farooqi", position: "Bowler", category: "Marquee", nationality: "Afghanistan" },
   { name: "Gerald Coetzee", position: "Bowler", category: "Marquee", nationality: "South Africa" },
-  { name: "Jake Fraser-McGurk", position: "Batsman", category: "Marquee", nationality: "Australia" },
   { name: "Mahli Beardman", position: "Bowler", category: "Marquee", nationality: "Australia" },
   { name: "Matheesha Pathirana", position: "Bowler", category: "Marquee", nationality: "Sri Lanka" },
   { name: "Michael Bracewell", position: "All-rounder", category: "Marquee", nationality: "New Zealand" },
@@ -898,21 +913,27 @@ export const TEAM_STRATEGIES: TeamStrategySeed[] = [
     budgetTargetsByCategory: { Marquee: 480 },
   },
   {
-    // Real gap: the "Travis Head-sized hole" at the top of the order — both
-    // named targets are top-order Marquee batters, the article's own top 2
-    // for SRH.
+    // Real gap: the "Travis Head-sized hole" at the top of the order (Hope)
+    // — the article's own top SRH target. Jake Fraser-McGurk (originally
+    // the second pick here) signed with Multan Sultans and explicitly
+    // pulled out of the IPL auction (ESPNcricinfo, Dec 2026) — Manvanth
+    // Kumar (also named for SRH in the same article) fills in instead, a
+    // cheap domestic depth pick rather than a second top-order name.
     teamSlug: "srh",
-    mustHaveNames: ["Shai Hope", "Jake Fraser-McGurk"],
+    mustHaveNames: ["Shai Hope", "Manvanth Kumar"],
     avoidNames: [],
-    budgetTargetsByCategory: { Marquee: 520 },
+    budgetTargetsByCategory: { Marquee: 520, "E-Tier": 40 },
   },
   {
-    // Real gap: "an opening batter of pedigree to partner KL Rahul" (Hope/
-    // Fraser-McGurk both fit) and seam depth behind Ngidi/Nabi/Mukesh
-    // Kumar (Boult) — all three are DC's own named targets; picking the top
-    // 2 (DC competes with SRH for the same opener names per the article).
+    // Real gap: "an opening batter of pedigree to partner KL Rahul" (Hope)
+    // and seam depth behind Ngidi/Nabi/Mukesh Kumar (Boult) — both DC's own
+    // named targets. Jake Fraser-McGurk (originally the second pick here)
+    // pulled out of the IPL auction entirely (see SRH above) — Boult, DC's
+    // other real named target and a direct fit for its actual stated need,
+    // fills in instead (DC now shares this pursuit with PBKS below — real
+    // contention, not a bug, same convention as Hetmyer across three teams).
     teamSlug: "dc",
-    mustHaveNames: ["Shai Hope", "Jake Fraser-McGurk"],
+    mustHaveNames: ["Shai Hope", "Trent Boult"],
     avoidNames: [],
     budgetTargetsByCategory: { Marquee: 460 },
   },
