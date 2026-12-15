@@ -53,7 +53,7 @@ export function ChatAssistantPanel({
         Answers are grounded in your real budget, strategy, and bid-guidance numbers.
       </p>
 
-      <div className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
+      <div className="flex flex-col gap-2 flex-1 min-h-60 overflow-y-auto">
         {messages.length === 0 && (
           <p className="text-sm text-black/50 dark:text-solarized-base01">
             Try: &quot;Should I bid on &lt;player&gt;?&quot; or &quot;What&apos;s my budget situation?&quot;
