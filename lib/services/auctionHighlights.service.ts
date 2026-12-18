@@ -189,7 +189,13 @@ export async function getAuctionHighlights(token: string): Promise<AuctionHighli
     tournamentId: auction.tournament.id,
     completedAt: auction.completedAt!,
     soldCount: sold.length,
-    unsoldCount: auction.auctionPlayers.length - sold.length,
+    // Real UNSOLD only — not "everything not sold," which would also count
+    // any player still AVAILABLE/IN_PRE_AUCTION_POOL/IN_BIDDING. Those two
+    // counts coincide for any auction concluded the normal way
+    // (concludeAuction UNSOLDs every leftover), but not for one whose
+    // COMPLETED status was set directly to avoid that (see
+    // auctionReplay.service.ts's unresolvedCount).
+    unsoldCount: auction.auctionPlayers.filter((ap) => ap.status === "UNSOLD").length,
     biggestBuyByCategory,
     bestValuePick: bestValue && {
       playerName: bestValue.row.player.name,

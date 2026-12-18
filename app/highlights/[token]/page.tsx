@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getAuctionHighlights } from "@/lib/services/auctionHighlights.service";
 import { listTournamentSponsors } from "@/lib/services/tournamentSponsor.service";
 import { SponsorRibbon } from "@/components/tournament/SponsorRibbon";
@@ -184,9 +185,17 @@ export default async function HighlightsPage({
             </section>
           )}
 
-          <p className="text-center text-[11px] uppercase tracking-[0.3em] text-white/25">
-            Champions are built here
-          </p>
+          <div className="flex flex-col items-center gap-3">
+            <Link
+              href={`/highlights/${token}/replay`}
+              className="text-xs font-medium text-indigo-300 hover:text-indigo-200 transition-colors"
+            >
+              Watch the replay &rarr;
+            </Link>
+            <p className="text-center text-[11px] uppercase tracking-[0.3em] text-white/25">
+              Champions are built here
+            </p>
+          </div>
         </div>
       </div>
     </div>
