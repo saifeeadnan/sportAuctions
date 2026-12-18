@@ -187,17 +187,24 @@ export function AnalyticsV2Dashboard({
         <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-6">
           {tab === "live" && (
             <div className="flex flex-col gap-6 flex-1 min-h-0">
-              <section className="flex flex-col gap-2">
-                <h2 className="text-sm font-medium">On the clock</h2>
-                <LiveBidGuidancePanel
-                  state={liveState}
-                  connected={connected}
-                  myTeamEntryId={myTeamEntryId}
-                  mustHaveIds={strategy.initialMustHaveIds}
-                  avoidIds={strategy.initialAvoidIds}
-                  budgetTargetsByCategoryName={budgetTargetsByCategoryName}
-                />
-              </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-sm font-medium">On the clock</h2>
+                  <LiveBidGuidancePanel
+                    state={liveState}
+                    connected={connected}
+                    myTeamEntryId={myTeamEntryId}
+                    mustHaveIds={strategy.initialMustHaveIds}
+                    avoidIds={strategy.initialAvoidIds}
+                    budgetTargetsByCategoryName={budgetTargetsByCategoryName}
+                  />
+                </section>
+
+                <section className="flex flex-col gap-2">
+                  <h2 className="text-sm font-medium">Wishlist status</h2>
+                  <WishlistStatusBadge summary={wishlistSummary} hasItems={wishlistItems.length > 0} />
+                </section>
+              </div>
 
               <details className={card}>
                 <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
@@ -211,25 +218,22 @@ export function AnalyticsV2Dashboard({
                 </div>
               </details>
 
-              <section className="flex flex-col gap-2">
-                <h2 className="text-sm font-medium">Wishlist status</h2>
-                <WishlistStatusBadge summary={wishlistSummary} hasItems={wishlistItems.length > 0} />
-              </section>
-
-              <section className="flex flex-col gap-2 flex-1 min-h-0">
-                <h2 className="text-sm font-medium">
-                  Ask the assistant
+              <details className={`${card} flex flex-col open:flex-1 open:min-h-0`}>
+                <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
+                  Chat Assistant
                   {chatModelLabel && (
                     <span className="ml-2 text-xs font-normal text-black/50 dark:text-solarized-base01">
                       ({chatModelLabel.providerName} · {chatModelLabel.model})
                     </span>
                   )}
-                </h2>
-                <ChatAssistantPanel
-                  teamAuctionEntryId={myTeamEntryId}
-                  onClockPlayerName={liveState.players.find((p) => p.status === "IN_BIDDING")?.name ?? null}
-                />
-              </section>
+                </summary>
+                <div className="px-4 pb-4 flex-1 min-h-0 flex flex-col">
+                  <ChatAssistantPanel
+                    teamAuctionEntryId={myTeamEntryId}
+                    onClockPlayerName={liveState.players.find((p) => p.status === "IN_BIDDING")?.name ?? null}
+                  />
+                </div>
+              </details>
             </div>
           )}
 
