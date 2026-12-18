@@ -230,6 +230,53 @@ export async function recordSale(
 }
 
 /**
+ * Imports a REAL historical sale result (e.g. backfilling a mock auction
+ * with the actual real-world IPL auction's results once it's concluded) —
+ * not for live play. Unlike recordSale, this never requires the player to
+ * currently be on the clock: there's no live lot to put "on the clock" for
+ * a fact that already happened. soldVia is deliberately "LIVE_BID" (never
+ * "ADMIN_ASSIGNED") — this really was a competitive live-bid result in the
+ * real world, and the chat assistant/wishlist-feasibility/simulation engine
+ * all specifically filter on soldVia === "LIVE_BID" to mean "a real market
+ * price," which these backfilled results genuinely are.
+ */
+export async function backfillHistoricalSale(
+  auctionId: string,
+  auctionPlayerId: string,
+  winningTeamAuctionEntryId: string,
+  price: number,
+  actorUserId: string
+) {
+  const auctionPlayer = await prisma.auctionPlayer.findUnique({ where: { id: auctionPlayerId } });
+  if (!auctionPlayer || auctionPlayer.auctionId !== auctionId) {
+    throw new ValidationError("Player not found in this auction");
+  }
+  if (auctionPlayer.status !== "AVAILABLE") {
+    throw new InvalidStateTransitionError(
+      `Player must be AVAILABLE to backfill a historical sale (current status: ${auctionPlayer.status})`
+    );
+  }
+
+  return allocatePlayerToTeam(
+    auctionId,
+    auctionPlayerId,
+    winningTeamAuctionEntryId,
+    price,
+    "LIVE_BID",
+    actorUserId,
+    "PLAYER_SOLD",
+    // force: true — we're replaying a known-valid real final allocation, applied
+    // one player at a time in a list order that doesn't match the real
+    // chronological order. The base-price and reserve-for-remaining-slots
+    // checks exist to protect a live bidder from themselves; they can false-positive
+    // mid-replay even though the real outcome they're reconstructing was valid.
+    // The literal over-budget and squad-cap checks (never skipped by force) still
+    // guard against a real data/mapping error.
+    { force: true }
+  );
+}
+
+/**
  * Admin directly assigns a roster player to a team at a specified price,
  * bypassing the pre-auction draft and live auction entirely. The player is
  * immediately marked SOLD, so they never appear in a manager's draft pool
@@ -469,6 +516,44 @@ export async function markUnsold(auctionId: string, auctionPlayerId: string, act
   });
 
   return updated;
+}
+
+/**
+ * Imports a REAL historical "went unsold" result — the unsold counterpart
+ * to backfillHistoricalSale, same reasoning: no live lot to put on the
+ * clock for a fact that already happened. No budget/slot change (unsold
+ * never had either), so this is a plain status flip plus an audit record.
+ */
+export async function backfillHistoricalUnsold(auctionId: string, auctionPlayerId: string, actorUserId: string) {
+  const auctionPlayer = await prisma.auctionPlayer.findUnique({
+    where: { id: auctionPlayerId },
+    include: { player: true },
+  });
+  if (!auctionPlayer || auctionPlayer.auctionId !== auctionId) {
+    throw new ValidationError("Player not found in this auction");
+  }
+  if (auctionPlayer.status !== "AVAILABLE") {
+    throw new InvalidStateTransitionError(
+      `Player must be AVAILABLE to backfill a historical unsold result (current status: ${auctionPlayer.status})`
+    );
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.auctionPlayer.update({
+      where: { id: auctionPlayerId },
+      data: { status: "UNSOLD" },
+      include: { player: true },
+    });
+    await writeAuditLog(tx, {
+      entityType: "AuctionPlayer",
+      entityId: auctionPlayerId,
+      auctionId,
+      action: "PLAYER_MARKED_UNSOLD",
+      actorUserId,
+      after: { playerName: updated.player.name },
+    });
+    return updated;
+  });
 }
 
 /**

@@ -123,7 +123,9 @@ export const REAL_REMAINING_PURSE_LAKH: Record<string, number> = {
   kkr: 4165,
   dc: 3950,
   srh: 4015,
-  csk: 2805,
+  // +600L (Cricbuzz: "6 additional crores") for Liam Livingstone's Dec 2026
+  // retirement, same treatment as the other real post-publication changes.
+  csk: 3405,
   rr: 2705,
   mi: 3025,
   rcb: 1415,
@@ -144,7 +146,10 @@ export const OFFICIAL_TEAM_SNAPSHOT: Record<
   string,
   { players: number; overseas: number; spentCr: number; openSlots: number; overseasSlots: number }
 > = {
-  csk: { players: 19, overseas: 6, spentCr: 101.95, openSlots: 6, overseasSlots: 2 },
+  // players/overseas/openSlots/overseasSlots updated for Liam Livingstone's
+  // Dec 2026 retirement (see the "Chennai Super Kings (18 — see note)"
+  // comment above ROSTER_PLAYERS) — his vacated slot was an overseas one.
+  csk: { players: 18, overseas: 5, spentCr: 101.95, openSlots: 7, overseasSlots: 3 },
   dc: { players: 16, overseas: 4, spentCr: 90.5, openSlots: 9, overseasSlots: 4 },
   gt: { players: 22, overseas: 6, spentCr: 121.25, openSlots: 3, overseasSlots: 2 },
   kkr: { players: 17, overseas: 5, spentCr: 88.35, openSlots: 8, overseasSlots: 3 },
@@ -352,7 +357,7 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   { teamSlug: "lsg", name: "Mukul Choudhary", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
   { teamSlug: "lsg", name: "Prince Yadav", position: "Bowler", category: "D-Tier", costLakh: 40, source: "nominal" },
 
-  // ===== Chennai Super Kings (19) =====
+  // ===== Chennai Super Kings (18 — see note) =====
   // Jamie Overton confirmed via outlookindia.com's Nov 17, 2026 CSK
   // retention article (the 19th name — this file previously listed only 18
   // and undercounted). That same article also names Spencer Johnson as a
@@ -364,7 +369,13 @@ export const ROSTER_PLAYERS: RosterPlayer[] = [
   // released lists — an unresolved loose end, not acted on without
   // stronger evidence either way.
   { teamSlug: "csk", name: "Jamie Overton", position: "All-rounder", category: "B-Tier", costLakh: 75, source: "nominal" },
-  { teamSlug: "csk", name: "Liam Livingstone", position: "All-rounder", category: "A-Tier", costLakh: 600, source: "trade", tradedFrom: "srh", photoUrl: IPLT20_ASSET("player/8903/1153/23875.png") },
+  // Liam Livingstone (originally listed here, A-Tier, traded from SRH)
+  // RETIRED from the IPL just before the Dec 16, 2026 auction — the same
+  // BCCI lifetime-ban story as Jansen (PBKS) and Marsh (LSG). Cricbuzz's
+  // live auction-day coverage gives CSK's exact real compensation: "+6
+  // additional crores and another overseas slot" — see
+  // REAL_REMAINING_PURSE_LAKH and OFFICIAL_TEAM_SNAPSHOT below, both
+  // updated to match. Removed rather than kept as a ghost roster slot.
   // Jack Edwards: no real photoUrl — same fallback-silhouette case as Ellis above.
   { teamSlug: "csk", name: "Jack Edwards", position: "All-rounder", category: "C-Tier", costLakh: 300, source: "trade", tradedFrom: "srh" },
   { teamSlug: "csk", name: "Ruturaj Gaikwad", position: "Batsman", category: "Elite", costLakh: 1800, source: "2025-retention-cost" },
@@ -839,6 +850,14 @@ export const OPEN_POOL_PLAYERS: OpenPoolPlayer[] = [
   { name: "Yash Rathod", position: "All-rounder", category: "E-Tier", nationality: "India" },
   { name: "Yudhvir Singh", position: "All-rounder", category: "E-Tier", nationality: "India" },
   { name: "Yuvraj Chaudhary", position: "All-rounder", category: "E-Tier", nationality: "India" },
+
+  // Late additions, after this register's Dec 3, 2026 snapshot — confirmed
+  // by ESPNcricinfo's and Cricbuzz's Dec 16, 2026 real auction-day live
+  // blogs (Bangladesh players were added late amid the PSL/IPL overlap
+  // situation; a couple of recently-released Indians were also late adds).
+  { name: "Nahid Rana", position: "Bowler", category: "Marquee", nationality: "Bangladesh" },
+  { name: "Devon Conway", position: "Batsman", category: "Marquee", nationality: "New Zealand" },
+  { name: "Mayank Agarwal", position: "Batsman", category: "B-Tier", nationality: "India" },
 ];
 
 /**
